@@ -111,8 +111,8 @@
             </button>
           </div>
           <div class="flex items-center bg-slate-50 border border-slate-300 rounded-lg p-1 gap-1.5">
-            <label class="cursor-pointer hover:bg-blue-50 rounded-md px-3 py-1.5 flex items-center gap-2 text-xs transition">
-              <span class="font-bold text-slate-700">🏭 3. 재고량.xlsx (잘넷 재고) 업로드</span>
+            <label class="cursor-pointer hover:bg-blue-50 rounded-md px-3 py-1.5 flex items-center gap-2 text-xs transition" title="벤타잘넷재고현황 엑셀 업로드 시 [잘넷 > 가용창고 > 새상품] 수량만 추출하여 제품리스트에 등록된 품목의 재고만 업데이트합니다">
+              <span class="font-bold text-slate-700">🏭 3. 재고량.xlsx (잘넷 새상품) 업로드</span>
               <span id="statusStock" class="text-slate-500 font-semibold">미업로드 (0건)</span>
               <input type="file" id="fileStock" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleFileUpload(event, 'stock')">
             </label>
@@ -966,7 +966,7 @@
   }
   function findProductByCode(code) {
     if (!code) return null;
-    return _rowByCodeMap.get(code) || _itemByCodeMap.get(code) || findProductByCode(code) || masterProducts.find(m => m.code === code) || null;
+    return _rowByCodeMap.get(code) || _itemByCodeMap.get(code) || masterProducts.find(m => m.code === code) || null;
   }
   function calcDdayInfo(etaDateStr, qty, baseDate) {
     if (!etaDateStr) return { ddayStr: '-', isDelayed: false };
@@ -1247,7 +1247,7 @@
     if (_mfgBadgeCache[cacheKey]) return _mfgBadgeCache[cacheKey];
     const hex = getManufacturerHexColor(label);
     const st = getManufacturerInlineStyle(hex);
-    const safeLabel = label.replace(/'/g, "\'");
+    const safeLabel = label.replace(/'/g, "\\'");
     const clickAttr = clickable ? `onclick="filterByManufacturerQuick('${safeLabel}')" title="클릭 시 [${label}] 제조사 필터링 (왼쪽 컬러점 ● 클릭 시 색상 변경)"` : '';
     const dotClickAttr = `onclick="event.stopPropagation(); openMfgColorModal('${safeLabel}')" title="[${label}] 컬러칩 색상 변경하기"`;
     const cursorCls = clickable ? 'cursor-pointer hover:brightness-95' : '';
@@ -1365,8 +1365,7 @@
     const affectedCount = itemsData.filter(i => (i.manufacturer || '미지정') === name).length;
     openConfirmModal(
       '제조사 삭제 및 미지정 전환 확인',
-      `[${name}] 제조사를 삭제하시겠습니까?
-(해당 제조사에 속한 ${affectedCount}개 품목은 삭제되지 않고 제조사가 '미지정'으로 안전하게 전환됩니다)`,
+      `[${name}] 제조사를 삭제하시겠습니까?\n(해당 제조사에 속한 ${affectedCount}개 품목은 삭제되지 않고 제조사가 '미지정'으로 안전하게 전환됩니다)`,
       () => {
         const delSet = getDeletedManufacturersSet();
         delSet.add(name);
@@ -1418,7 +1417,7 @@
       const hex = (draftHex || savedHex).toUpperCase();
       const isPending = Boolean(draftHex && draftHex.toUpperCase() !== savedHex.toUpperCase());
       const st = getManufacturerInlineStyle(hex);
-      const safeMfg = mfg.replace(/'/g, "\'");
+      const safeMfg = mfg.replace(/'/g, "\\'");
       const isFocused = focusMfg && focusMfg === mfg;
       const prodCount = itemsData.filter(i => (i.manufacturer || '미지정') === mfg).length;
       const swatchesHtml = QUICK_SWATCH_HEXES.map(sw => `
@@ -2028,8 +2027,7 @@
     const targetDesc = selectedCodes.size > 0 ? `체크 선택된 ${targets.length}개 품목` : `현재 조회된 ${targets.length}개 품목`;
     openConfirmModal(
       '발주 수량(개) 일괄 변경 (마스터 입수량 기준 자동 올림)',
-      `${targetDesc}의 발주 수량을 기준값 [${val.toLocaleString()}개]로 일괄 변경하시겠습니까?
-(${val > 0 ? '각 품목의 마스터 입수량 배수에 맞춰 자동 올림되며, 발주일자와 입고예정일이 부여되어 발주 현황판에 등록됩니다.' : '0개로 변경 시 발주 현황판에서 제외됩니다.'})`,
+      `${targetDesc}의 발주 수량을 기준값 [${val.toLocaleString()}개]로 일괄 변경하시겠습니까?\n(${val > 0 ? '각 품목의 마스터 입수량 배수에 맞춰 자동 올림되며, 발주일자와 입고예정일이 부여되어 발주 현황판에 등록됩니다.' : '0개로 변경 시 발주 현황판에서 제외됩니다.'})`,
       () => {
         const saved = getSavedOrders();
         const defaultOrderDate = getBaseDateStr();
@@ -2367,8 +2365,7 @@
     const targetDesc = selectedCodes.size > 0 ? `체크 선택된 ${targets.length}개 품목` : `현재 조회된 ${targets.length}개 품목`;
     openConfirmModal(
       '리드타임(일) 일괄 변경',
-      `${targetDesc}의 리드타임을 모두 [${days}일]로 일괄 변경하시겠습니까?
-(이미 발주일자가 입력된 품목은 입고예정일도 함께 자동 재계산됩니다)`,
+      `${targetDesc}의 리드타임을 모두 [${days}일]로 일괄 변경하시겠습니까?\n(이미 발주일자가 입력된 품목은 입고예정일도 함께 자동 재계산됩니다)`,
       () => {
         const customMap = getSavedLeadTimes();
         const savedOrders = getSavedOrders();
@@ -2665,8 +2662,7 @@
     if (!target) return;
     openConfirmModal(
       '발주 차수 취소 확인',
-      `[${code}] 해당 발주 건(${target.qty.toLocaleString()}개${target.memo ? ' · ' + target.memo : ''})을 취소하시겠습니까?
-(취소 내역은 발주이력 탭에 기록됩니다)`,
+      `[${code}] 해당 발주 건(${target.qty.toLocaleString()}개${target.memo ? ' · ' + target.memo : ''})을 취소하시겠습니까?\n(취소 내역은 발주이력 탭에 기록됩니다)`,
       () => {
         recordOrderHistoryTransition(code, target, 'CANCELED', '');
         const remaining = entryId ? cur.entries.filter(e => e.id !== entryId) : [];
@@ -3093,10 +3089,13 @@
         const data = new Uint8Array(e.target.result);
         const workbook = XLSX.read(data, { type: 'array', cellDates: true });
         const firstSheet = workbook.SheetNames[0];
-        const rows = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheet], { defval: '' });
+        const sheetObj = workbook.Sheets[firstSheet];
         if (type === 'out') {
+          const rows = XLSX.utils.sheet_to_json(sheetObj, { defval: '' });
           processOutUpload(rows, file.name);
-        } else if (type === 'stock') { processStockUpload(rows, file.name); }
+        } else if (type === 'stock') {
+          processStockUpload(sheetObj, file.name);
+        }
         rebuildFromSavedData();
       } catch (err) {
         showToast(`파일 처리 중 오류가 발생했습니다: ${err.message || err}`, 'error');
@@ -3174,30 +3173,232 @@
     if (firstYm) syncYearSelectOptions(firstYm.substring(0, 4));
     showToast(`출고리스트 [${fileName}] ${validCount.toLocaleString()}건 반영 및 저장 완료!`, 'success');
   }
-  function processStockUpload(rows, fileName) {
-    const parsedItems = [];
-    rows.forEach(r => {
-      const code = String(pickField(r, ['품목코드', '제품코드', '상품코드', '코드']) || '').trim();
-      const name = String(pickField(r, ['품   명', '품 명', '품명', '한글품명', '제품명', '상품명']) || '').trim();
-      const spec = String(pickField(r, ['규   격', '규 격', '규격']) || '').trim();
-      const manufacturer = String(pickField(r, ['제조사', '제조원', '공급사', '브랜드']) || '').trim();
-      if (!code && !name) return;
-      const rawStock = pickField(r, [
-        '잘넷재고', '잘넷 재고', '잘넷', '잘넷물류', '잘넷물류센터',
-        '00001.광주물류센터', '광주물류센터', '광주재고', '광주물류',
-        '현재고', '재고수량', '재고량', '정상재고', '수량'
-      ]);
-      const stockGj = parseInt(String(rawStock).replace(/,/g, ''), 10) || 0;
-      parsedItems.push({ code, name, spec, manufacturer, stock_gj: stockGj });
+  function processStockUpload(sheetObj, fileName) {
+    // 1. 제품리스트 등록 여부 확인 (제품리스트에 있는 품목의 재고만 업데이트)
+    if (!Array.isArray(masterProducts) || masterProducts.length === 0) {
+      showToast('먼저 [1. 제품리스트.xlsx]를 업로드해 주세요. 제품리스트에 등록된 품목의 재고만 업데이트됩니다.', 'warning');
+      return;
+    }
+
+    // 2. 제품리스트 매칭용 인덱스 구성 (품목코드 및 공백 제거 품명 기준)
+    const masterByCode = new Map();
+    const masterByCodeUpper = new Map();
+    const masterByName = new Map();
+    masterProducts.forEach(m => {
+      const c = String(m.code || '').trim();
+      const nk = cleanKey(m.name || '');
+      if (c) {
+        masterByCode.set(c, m);
+        masterByCodeUpper.set(c.toUpperCase(), m);
+      }
+      if (nk) masterByName.set(nk, m);
     });
+
+    const findMatchingMaster = (code, name) => {
+      const c = String(code || '').trim();
+      const nk = cleanKey(name || '');
+      if (c && masterByCode.has(c)) return masterByCode.get(c);
+      if (c && masterByCodeUpper.has(c.toUpperCase())) return masterByCodeUpper.get(c.toUpperCase());
+      if (nk && masterByName.has(nk)) return masterByName.get(nk);
+      if (nk && nk.includes('바닐라빈페이스트') && nk.includes('닥터오트커')) {
+        return masterProducts.find(m => cleanKey(m.name).includes('바닐라빈페이스트') && cleanKey(m.name).includes('닥터오트커')) || null;
+      }
+      return null;
+    };
+
+    const parseStockNum = (val) => {
+      if (val === '' || val === null || val === undefined) return 0;
+      if (typeof val === 'number') return Math.round(val) || 0;
+      const num = parseFloat(String(val).replace(/,/g, '').trim());
+      return isNaN(num) ? 0 : Math.round(num);
+    };
+
+    const isSummaryOrHeaderText = (val) => {
+      const ck = cleanKey(val);
+      if (!ck) return false;
+      return ck.includes('총계') || ck.includes('<총계>') || ck === '합계' || ck === '소계' ||
+             ck === '품목코드' || ck === '품명' || ck === '새상품' || ck === '리퍼브' || ck === '총재고량';
+    };
+
+    // 3. 2차원 배열로 읽어 3단 병합 헤더(벤타잘넷재고현황: 잘넷 > 가용창고 > 새상품) 구조 감지
+    const matrix = XLSX.utils.sheet_to_json(sheetObj, { header: 1, defval: '' });
+    let headerRowIdx = -1;
+    let codeCol = -1;
+    let nameCol = -1;
+    let specCol = -1;
+    let mfgCol = -1;
+    let typeCol = -1;
+    let jalnetCol = -1;
+    let jalnetEndCol = -1;
+    let jalnetNewProdCol = -1;
+
+    const maxScanRows = Math.min(matrix.length, 8);
+    for (let r = 0; r < maxScanRows; r++) {
+      const rowArr = matrix[r] || [];
+      let foundCode = -1;
+      let foundName = -1;
+      let foundJalnet = -1;
+      rowArr.forEach((cell, cIdx) => {
+        const ck = cleanKey(cell);
+        if (ck === '품목코드' || ck === '제품코드' || ck === '상품코드') foundCode = cIdx;
+        else if (ck === '품명' || ck === '한글품명' || ck === '제품명' || ck === '상품명') foundName = cIdx;
+        else if (ck === '잘넷' || ck === '잘넷물류' || ck === '잘넷물류센터') foundJalnet = cIdx;
+      });
+      if (foundCode !== -1 || foundName !== -1 || foundJalnet !== -1) {
+        headerRowIdx = r;
+        rowArr.forEach((cell, cIdx) => {
+          const ck = cleanKey(cell);
+          if (ck === '품목구분' || ck === '구분') typeCol = cIdx;
+          else if (ck === '품목코드' || ck === '제품코드' || ck === '상품코드' || ck === '코드') codeCol = cIdx;
+          else if (ck === '품명' || ck === '한글품명' || ck === '제품명' || ck === '상품명') nameCol = cIdx;
+          else if (ck === '규격') specCol = cIdx;
+          else if (ck === '제조사' || ck === '제조원' || ck === '공급사') mfgCol = cIdx;
+          else if (ck === '잘넷' || ck === '잘넷물류' || ck === '잘넷물류센터') jalnetCol = cIdx;
+        });
+        break;
+      }
+    }
+
+    // '잘넷' 병합 헤더 구간 내에서 하위 '새상품' 열(K열) 탐색
+    if (headerRowIdx !== -1 && jalnetCol !== -1) {
+      const topHeader = matrix[headerRowIdx] || [];
+      jalnetEndCol = topHeader.length - 1;
+      for (let c = jalnetCol + 1; c < topHeader.length; c++) {
+        if (cleanKey(topHeader[c]) !== '') {
+          jalnetEndCol = c - 1;
+          break;
+        }
+      }
+      for (let subR = headerRowIdx + 1; subR <= Math.min(matrix.length - 1, headerRowIdx + 3); subR++) {
+        const subRow = matrix[subR] || [];
+        for (let c = jalnetCol; c <= jalnetEndCol; c++) {
+          if (cleanKey(subRow[c]) === '새상품') {
+            jalnetNewProdCol = c;
+            break;
+          }
+        }
+        if (jalnetNewProdCol !== -1) break;
+      }
+      if (jalnetNewProdCol === -1 && jalnetEndCol >= jalnetCol + 1) {
+        jalnetNewProdCol = jalnetCol + 1;
+      }
+    }
+
+    const matchedMap = new Map();
+    let totalExcelRows = 0;
+    let skippedUnlistedCount = 0;
+
+    if (headerRowIdx !== -1 && jalnetNewProdCol !== -1) {
+      for (let r = headerRowIdx + 1; r < matrix.length; r++) {
+        const rowArr = matrix[r] || [];
+        const rawType = typeCol !== -1 ? String(rowArr[typeCol] || '').trim() : '';
+        const rawCode = codeCol !== -1 ? String(rowArr[codeCol] || '').trim() : '';
+        const rawName = nameCol !== -1 ? String(rowArr[nameCol] || '').trim() : '';
+        const rawSpec = specCol !== -1 ? String(rowArr[specCol] || '').trim() : '';
+        const rawMfg  = mfgCol !== -1 ? String(rowArr[mfgCol] || '').trim() : '';
+
+        if (!rawCode && !rawName) continue;
+        if (isSummaryOrHeaderText(rawType) || isSummaryOrHeaderText(rawCode) || isSummaryOrHeaderText(rawName)) continue;
+
+        totalExcelRows++;
+        const stockGj = parseStockNum(rowArr[jalnetNewProdCol]);
+        const matchedMaster = findMatchingMaster(rawCode, rawName);
+
+        if (!matchedMaster) {
+          skippedUnlistedCount++;
+          continue;
+        }
+
+        const mKey = matchedMaster.code || cleanKey(matchedMaster.name);
+        if (matchedMap.has(mKey)) {
+          matchedMap.get(mKey).stock_gj += stockGj;
+        } else {
+          matchedMap.set(mKey, {
+            code: matchedMaster.code || rawCode,
+            name: matchedMaster.name || rawName,
+            spec: matchedMaster.spec || rawSpec || '-',
+            manufacturer: matchedMaster.manufacturer || rawMfg || '',
+            stock_gj: stockGj
+          });
+        }
+      }
+    } else {
+      const rows = XLSX.utils.sheet_to_json(sheetObj, { defval: '' });
+      rows.forEach(r => {
+        const code = String(pickField(r, ['품목코드', '제품코드', '상품코드', '코드']) || '').trim();
+        const name = String(pickField(r, ['품   명', '품 명', '품명', '한글품명', '제품명', '상품명']) || '').trim();
+        const spec = String(pickField(r, ['규   격', '규 격', '규격']) || '').trim();
+        const manufacturer = String(pickField(r, ['제조사', '제조원', '공급사', '브랜드']) || '').trim();
+        if (!code && !name) return;
+        if (isSummaryOrHeaderText(code) || isSummaryOrHeaderText(name)) return;
+
+        totalExcelRows++;
+        const rawStock = pickField(r, [
+          '잘넷새상품', '새상품', '잘넷재고', '잘넷 재고', '잘넷', '잘넷물류', '잘넷물류센터',
+          '00001.광주물류센터', '광주물류센터', '광주재고', '광주물류',
+          '현재고', '재고수량', '재고량', '정상재고', '수량'
+        ]);
+        const stockGj = parseStockNum(rawStock);
+        const matchedMaster = findMatchingMaster(code, name);
+
+        if (!matchedMaster) {
+          skippedUnlistedCount++;
+          return;
+        }
+
+        const mKey = matchedMaster.code || cleanKey(matchedMaster.name);
+        if (matchedMap.has(mKey)) {
+          matchedMap.get(mKey).stock_gj += stockGj;
+        } else {
+          matchedMap.set(mKey, {
+            code: matchedMaster.code || code,
+            name: matchedMaster.name || name,
+            spec: matchedMaster.spec || spec || '-',
+            manufacturer: matchedMaster.manufacturer || manufacturer || '',
+            stock_gj: stockGj
+          });
+        }
+      });
+    }
+
+    // 4. 제품리스트 등록 품목에 한해 기존 재고 유지 후 매칭된 품목의 [잘넷 새상품] 재고만 최신값으로 업데이트
+    const nextStockByMasterKey = new Map();
+    if (savedStockState && Array.isArray(savedStockState.items)) {
+      savedStockState.items.forEach(prev => {
+        const matched = findMatchingMaster(prev.code, prev.name);
+        if (matched) {
+          const mKey = matched.code || cleanKey(matched.name);
+          nextStockByMasterKey.set(mKey, {
+            code: matched.code,
+            name: matched.name,
+            spec: matched.spec || prev.spec || '-',
+            manufacturer: matched.manufacturer || prev.manufacturer || '',
+            stock_gj: parseInt(prev.stock_gj, 10) || 0
+          });
+        }
+      });
+    }
+    matchedMap.forEach((item, mKey) => {
+      nextStockByMasterKey.set(mKey, item);
+    });
+
+    const parsedItems = Array.from(nextStockByMasterKey.values());
     savedStockState = {
       updatedAt: formatNowStr(),
       fileName,
-      rowCount: parsedItems.length,
+      rowCount: matchedMap.size,
       items: parsedItems
     };
     SafeStorage.set(STORAGE_KEY_STOCK, savedStockState);
-    showToast(`잘넷 재고량 [${fileName}] ${parsedItems.length.toLocaleString()}건 반영 및 저장 완료!`, 'success');
+
+    if (matchedMap.size === 0) {
+      showToast(`[${fileName}] 전체 ${totalExcelRows.toLocaleString()}건 중 제품리스트와 일치하는 품목이 0건입니다. 품목코드를 확인해 주세요.`, 'warning');
+    } else {
+      showToast(
+        `잘넷 새상품 재고 업데이트 완료! (엑셀 ${totalExcelRows.toLocaleString()}건 중 제품리스트 일치 ${matchedMap.size.toLocaleString()}품목 반영 · 미등록 ${skippedUnlistedCount.toLocaleString()}건 제외)`,
+        'success'
+      );
+    }
   }
   function resetUploadedData(target) {
     const labelMap = {
@@ -3247,14 +3448,15 @@
       outEl.className = 'text-slate-400 font-semibold';
     }
     if (hasStock) {
-      stockEl.textContent = `✅ ${savedStockState.items.length.toLocaleString()}건 (${savedStockState.updatedAt})`;
+      const matchedDispCnt = savedStockState.rowCount || savedStockState.items.length;
+      stockEl.textContent = `✅ 제품리스트 ${matchedDispCnt.toLocaleString()}품목 반영 (${savedStockState.updatedAt})`;
       stockEl.className = 'text-emerald-600 font-extrabold';
     } else {
       stockEl.textContent = '미업로드 (0건)';
       stockEl.className = 'text-slate-400 font-semibold';
     }
     if (hasMaster || hasOut || hasStock) {
-      topBadge.textContent = `✅ 자동 저장 유지중 | 제품리스트: ${hasMaster ? masterProducts.length + '품목' : '미업로드'} · 출고: ${hasOut ? savedSalesState.updatedAt : '미업로드'} · 잘넷 재고: ${hasStock ? savedStockState.updatedAt : '미업로드'}`;
+      topBadge.textContent = `✅ 자동 저장 유지중 | 제품리스트: ${hasMaster ? masterProducts.length + '품목' : '미업로드'} · 출고: ${hasOut ? savedSalesState.updatedAt : '미업로드'} · 잘넷 새상품 재고: ${hasStock ? savedStockState.updatedAt : '미업로드'}`;
       topBadge.className = 'text-xs bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-bold';
     } else {
       topBadge.textContent = 'ℹ️ 1. 제품리스트.xlsx · 2. 출고리스트.xlsx · 3. 재고량.xlsx 파일을 업로드해 주세요 (업로드 시 브라우저에 자동 보존)';
@@ -3276,7 +3478,10 @@
     stockItems.forEach(r => {
       const c = String(r.code || '').trim();
       const n = cleanKey(r.name || '');
-      if (c) stockByCode[c] = r;
+      if (c) {
+        stockByCode[c] = r;
+        stockByCode[c.toUpperCase()] = r;
+      }
       if (n) stockByName[n] = r;
     });
     const merged = [];
@@ -3284,7 +3489,7 @@
     masterProducts.forEach(m => {
       const mCode = String(m.code || '').trim();
       const mNameKey = cleanKey(m.name || '');
-      let sRow = (mCode && stockByCode[mCode]) || (mNameKey && stockByName[mNameKey]);
+      let sRow = (mCode && (stockByCode[mCode] || stockByCode[mCode.toUpperCase()])) || (mNameKey && stockByName[mNameKey]);
       if (!sRow && mNameKey.includes('바닐라빈페이스트') && mNameKey.includes('닥터오트커')) { sRow = Object.values(stockByName).find(it => cleanKey(it.name).includes('바닐라빈페이스트') && cleanKey(it.name).includes('닥터오트커')); }
       if (sRow) matchedStockRefs.add(sRow);
       const itemSales = {
@@ -3307,42 +3512,44 @@
         sales: itemSales
       });
     });
-    const masterCodes = new Set(masterProducts.map(m => String(m.code || '').trim()).filter(Boolean));
-    const masterNames = new Set(masterProducts.map(m => cleanKey(m.name || '')).filter(Boolean));
-    stockItems.forEach((r, idx) => {
-      if (matchedStockRefs.has(r)) return;
-      const code = String(r.code || '').trim();
-      const name = String(r.name || '').trim();
-      const nameKey = cleanKey(name);
-      if (!code && !name) return;
-      if ((code && masterCodes.has(code)) || (nameKey && masterNames.has(nameKey))) return;
-      const delKey = code || `NAME_${nameKey}`;
-      if (deletedStockKeys.has(delKey) || deletedStockKeys.has(nameKey)) return;
-      const resolvedCode = code || `WH-${idx + 1}`;
-      const resolvedName = name || resolvedCode;
-      const delMfgs = getDeletedManufacturersSet();
-      let resolvedMfg = r.manufacturer || inferManufacturer(resolvedName, resolvedCode);
-      if (delMfgs.has(resolvedMfg)) resolvedMfg = '미지정';
-      const itemSales = {
-        ...(code && salesByCode[code] ? salesByCode[code] : {}),
-        ...(nameKey && salesByName[nameKey] ? salesByName[nameKey] : {})
-      };
-      merged.push({
-        id: r.id || `STK_${resolvedCode}`,
-        code: resolvedCode,
-        manufacturer: resolvedMfg,
-        name: resolvedName,
-        spec: r.spec || '-',
-        manager: r.manager || '미지정',
-        inner: parseInt(r.inner, 10) || 0,
-        master: Math.max(1, parseInt(r.master, 10) || 1),
-        leadTimeDays: resolveLeadTimeDays({ code: resolvedCode, name: resolvedName, manufacturer: resolvedMfg, leadTimeDays: r.leadTimeDays }),
-        barcode: r.barcode || '',
-        stock_gj: parseInt(r.stock_gj, 10) || 0,
-        in_prod_list: false,
-        sales: itemSales
+    if (masterProducts.length === 0) {
+      const masterCodes = new Set(masterProducts.map(m => String(m.code || '').trim()).filter(Boolean));
+      const masterNames = new Set(masterProducts.map(m => cleanKey(m.name || '')).filter(Boolean));
+      stockItems.forEach((r, idx) => {
+        if (matchedStockRefs.has(r)) return;
+        const code = String(r.code || '').trim();
+        const name = String(r.name || '').trim();
+        const nameKey = cleanKey(name);
+        if (!code && !name) return;
+        if ((code && masterCodes.has(code)) || (nameKey && masterNames.has(nameKey))) return;
+        const delKey = code || `NAME_${nameKey}`;
+        if (deletedStockKeys.has(delKey) || deletedStockKeys.has(nameKey)) return;
+        const resolvedCode = code || `WH-${idx + 1}`;
+        const resolvedName = name || resolvedCode;
+        const delMfgs = getDeletedManufacturersSet();
+        let resolvedMfg = r.manufacturer || inferManufacturer(resolvedName, resolvedCode);
+        if (delMfgs.has(resolvedMfg)) resolvedMfg = '미지정';
+        const itemSales = {
+          ...(code && salesByCode[code] ? salesByCode[code] : {}),
+          ...(nameKey && salesByName[nameKey] ? salesByName[nameKey] : {})
+        };
+        merged.push({
+          id: r.id || `STK_${resolvedCode}`,
+          code: resolvedCode,
+          manufacturer: resolvedMfg,
+          name: resolvedName,
+          spec: r.spec || '-',
+          manager: r.manager || '미지정',
+          inner: parseInt(r.inner, 10) || 0,
+          master: Math.max(1, parseInt(r.master, 10) || 1),
+          leadTimeDays: resolveLeadTimeDays({ code: resolvedCode, name: resolvedName, manufacturer: resolvedMfg, leadTimeDays: r.leadTimeDays }),
+          barcode: r.barcode || '',
+          stock_gj: parseInt(r.stock_gj, 10) || 0,
+          in_prod_list: false,
+          sales: itemSales
+        });
       });
-    });
+    }
     itemsData = merged;
     _itemByCodeMap = new Map(itemsData.map(it => [it.code, it]));
     const tabProdBtn = $id('tabProdList');
@@ -4608,7 +4815,8 @@
     if (data.savedSalesState && (typeof data.savedSalesState !== 'object' || !data.savedSalesState.byCode || typeof data.savedSalesState.byCode !== 'object')) return '출고 데이터 구조가 올바르지 않습니다.';
     if (data.savedStockState && (typeof data.savedStockState !== 'object' || (data.savedStockState.items != null && !Array.isArray(data.savedStockState.items)))) return '재고 데이터 구조가 올바르지 않습니다.';
     return '';
-  }  function importAllBackupJson(event) {
+  }
+  function importAllBackupJson(event) {
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
