@@ -1015,6 +1015,169 @@ html body #zalnet-side-logo-dock.has-logo #zalnet-brand-logo-btn .z-logo-hover {
   font-size: 10.5px !important;
 }
 </style>
+
+<style id="zalnet-series-v62-io-btn-css">
+/* ============================================================================
+   ZALNET V6.2 — 8개 앱 업로드(노란색) / 다운로드(초록색) 버튼 색상 통일
+   ============================================================================ */
+
+/* 업로드 관련 버튼: 노란색 (#facc15) + 고대비 다크 텍스트 (#1c1917) */
+html body [data-z-io-btn="upload"],
+html.zalnet-light body [data-z-io-btn="upload"],
+html.zalnet-dark body [data-z-io-btn="upload"] {
+  background-color: #facc15 !important;
+  background-image: none !important;
+  border-color: #eab308 !important;
+  color: #1c1917 !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.15s ease !important;
+}
+html body [data-z-io-btn="upload"] *,
+html.zalnet-light body [data-z-io-btn="upload"] *,
+html.zalnet-dark body [data-z-io-btn="upload"] * {
+  color: #1c1917 !important;
+}
+html body [data-z-io-btn="upload"] svg,
+html.zalnet-light body [data-z-io-btn="upload"] svg,
+html.zalnet-dark body [data-z-io-btn="upload"] svg {
+  color: #1c1917 !important;
+  stroke: currentColor !important;
+}
+html body [data-z-io-btn="upload"]:hover,
+html.zalnet-light body [data-z-io-btn="upload"]:hover,
+html.zalnet-dark body [data-z-io-btn="upload"]:hover {
+  background-color: #eab308 !important;
+  border-color: #ca8a04 !important;
+  color: #1c1917 !important;
+}
+html body [data-z-io-btn="upload"]:active,
+html.zalnet-light body [data-z-io-btn="upload"]:active,
+html.zalnet-dark body [data-z-io-btn="upload"]:active {
+  background-color: #ca8a04 !important;
+  border-color: #a16207 !important;
+}
+
+/* 다운로드 관련 버튼: 초록색 (#16a34a) + 고대비 순백 텍스트 (#ffffff) */
+html body [data-z-io-btn="download"],
+html.zalnet-light body [data-z-io-btn="download"],
+html.zalnet-dark body [data-z-io-btn="download"] {
+  background-color: #16a34a !important;
+  background-image: none !important;
+  border-color: #15803d !important;
+  color: #ffffff !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.15s ease !important;
+}
+html body [data-z-io-btn="download"] *,
+html.zalnet-light body [data-z-io-btn="download"] *,
+html.zalnet-dark body [data-z-io-btn="download"] * {
+  color: #ffffff !important;
+}
+html body [data-z-io-btn="download"] svg,
+html.zalnet-light body [data-z-io-btn="download"] svg,
+html.zalnet-dark body [data-z-io-btn="download"] svg {
+  color: #ffffff !important;
+  stroke: currentColor !important;
+}
+html body [data-z-io-btn="download"]:hover,
+html.zalnet-light body [data-z-io-btn="download"]:hover,
+html.zalnet-dark body [data-z-io-btn="download"]:hover {
+  background-color: #15803d !important;
+  border-color: #166534 !important;
+  color: #ffffff !important;
+}
+html body [data-z-io-btn="download"]:active,
+html.zalnet-light body [data-z-io-btn="download"]:active,
+html.zalnet-dark body [data-z-io-btn="download"]:active {
+  background-color: #166534 !important;
+  border-color: #14532d !important;
+}
+
+html body [data-z-io-btn]:disabled {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+}
+</style>
+
+<style id="zalnet-series-v64-io-fix-css">
+/* ============================================================================
+   ZALNET V6.4 — 업로드/다운로드 버튼 가독성·아이콘 대비·외곽 박스 분리 보정
+   ============================================================================ */
+
+/* 업로드 버튼 (노란색 + 진한 차콜 텍스트 + 뚜렷한 테두리) */
+html body [data-z-io-btn="upload"][data-z-io-btn="upload"],
+html.zalnet-light body [data-z-io-btn="upload"][data-z-io-btn="upload"],
+html.zalnet-dark body [data-z-io-btn="upload"][data-z-io-btn="upload"] {
+  background: #facc15 !important;
+  background-color: #facc15 !important;
+  background-image: none !important;
+  border-color: #ca8a04 !important;
+  color: #1c1917 !important;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.14) !important;
+}
+html body [data-z-io-btn="upload"][data-z-io-btn="upload"] *,
+html.zalnet-light body [data-z-io-btn="upload"][data-z-io-btn="upload"] *,
+html.zalnet-dark body [data-z-io-btn="upload"][data-z-io-btn="upload"] * {
+  color: #1c1917 !important;
+}
+html body [data-z-io-btn="upload"][data-z-io-btn="upload"] svg,
+html.zalnet-light body [data-z-io-btn="upload"][data-z-io-btn="upload"] svg,
+html.zalnet-dark body [data-z-io-btn="upload"][data-z-io-btn="upload"] svg {
+  color: #1c1917 !important;
+  stroke: #1c1917 !important;
+}
+
+/* 다운로드 버튼 (초록색 + 순백 텍스트 — 라이트모드 헤더 배경 덮어쓰기 방지) */
+html body [data-z-io-btn="download"][data-z-io-btn="download"],
+html.zalnet-light body [data-z-io-btn="download"][data-z-io-btn="download"],
+html.zalnet-dark body [data-z-io-btn="download"][data-z-io-btn="download"] {
+  background: #16a34a !important;
+  background-color: #16a34a !important;
+  background-image: none !important;
+  border-color: #15803d !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+}
+html body [data-z-io-btn="download"][data-z-io-btn="download"] *,
+html.zalnet-light body [data-z-io-btn="download"][data-z-io-btn="download"] *,
+html.zalnet-dark body [data-z-io-btn="download"][data-z-io-btn="download"] * {
+  color: #ffffff !important;
+}
+html body [data-z-io-btn="download"][data-z-io-btn="download"] svg,
+html.zalnet-light body [data-z-io-btn="download"][data-z-io-btn="download"] svg,
+html.zalnet-dark body [data-z-io-btn="download"][data-z-io-btn="download"] svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* 노란색 버튼 내부 단색 차콜 폴더 아이콘 */
+.z-v64-folder-ico {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: -2px !important;
+  margin-right: 3px !important;
+  color: #1c1917 !important;
+  line-height: 1 !important;
+}
+.z-v64-folder-ico svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke: #1c1917 !important;
+  fill: none !important;
+}
+
+/* 노란 버튼과 색이 겹치던 외곽 업로드 박스/폴더 영역 중립화 */
+html.zalnet-light body [data-z-io-box="1"],
+html:not(.zalnet-dark) body [data-z-io-box="1"] {
+  background: #f8fafc !important;
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+html.zalnet-dark body [data-z-io-box="1"] {
+  background: #16181e !important;
+  background-color: #16181e !important;
+  border-color: #334155 !important;
+}
+</style>
 </head>
 <body class="text-slate-800">
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
@@ -7229,6 +7392,370 @@ html body #zalnet-side-logo-dock.has-logo #zalnet-brand-logo-btn .z-logo-hover {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initContrastWatcher);
   else initContrastWatcher();
+})();
+</script>
+
+<script id="zalnet-series-v62-io-btn-js">
+(function() {
+  const SKIP_ANCESTOR = '#zalnet-side-logo-dock, #zalnet-brand-logo-modal, .zalnet-theme-switch, .nav-tabs, [role="tablist"], [data-z-io-skip="1"]';
+  const DROPZONE_RE = /dropzone|drop-zone|upload-area|upload-box|file-drop|drag-drop/i;
+
+  const EXCLUDE_TEXT_RE = /폴더\s*열기|경로\s*복원|기본\s*경로|기본값\s*복원|백업\s*관리|업로드\s*이력|다운로드\s*이력|업로드\s*내역|다운로드\s*내역|초기화|삭제|제거|비우기|정리|취소|닫기|로고/;
+  const PRIORITY_DOWNLOAD_RE = /다운로드|내보내기|양식\s*받기|템플릿\s*받기|양식\s*다운|템플릿\s*다운|\bdownload\b|\bexport\b/i;
+  const UPLOAD_TEXT_RE = /업로드|불러오기|가져오기|복구|(?:백업|데이터|json|파일)\s*복원|파일\s*선택|파일선택|엑셀\s*등록|파일\s*등록|파일\s*열기|\bupload\b|\bimport\b/i;
+  const DOWNLOAD_TEXT_RE = /(?:엑셀|excel|xlsx|csv|ppt|pptx|pdf|json|html|파일|보고서|리포트|발주서|견적서|백업)\s*(?:저장|출력|생성|변환|다운)|^백업$|데이터\s*백업|전체\s*백업|백업\s*생성/i;
+
+  const UPLOAD_ATTR_RE = /upload|import|restore|loadBackup|triggerFile|pickFile|openFile/i;
+  const DOWNLOAD_ATTR_RE = /download|export|saveExcel|saveWorkbook|exportExcel|exportPpt|exportJson|backup/i;
+
+  function cleanText(el) {
+    const raw = (el.textContent || el.value || '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, ' ');
+    return raw.replace(/\s+/g, ' ').trim();
+  }
+
+  function isTabLike(el) {
+    if (el.getAttribute('role') === 'tab') return true;
+    const cls = typeof el.className === 'string' ? el.className : '';
+    return /(?:^|\s)(?:nav-tab|tab-btn|tab-item)(?:\s|$)/i.test(cls);
+  }
+
+  function isLargeDropzone(el) {
+    const cls = (typeof el.className === 'string' ? el.className : '') + ' ' + (el.id || '');
+    if (DROPZONE_RE.test(cls)) return true;
+    if (el.tagName !== 'BUTTON' && el.tagName !== 'INPUT') {
+      const rect = el.getBoundingClientRect();
+      if (rect.height > 56 || rect.width > 360) return true;
+    }
+    return false;
+  }
+
+  function isFileInputLabel(el) {
+    if (el.tagName !== 'LABEL') return false;
+    if (el.querySelector('input[type="file"]')) return true;
+    const forId = el.getAttribute('for');
+    if (forId) {
+      const target = document.getElementById(forId);
+      if (target && target.tagName === 'INPUT' && target.type === 'file') return true;
+    }
+    return false;
+  }
+
+  function classifyElement(el) {
+    if (!el || el.nodeType !== 1) return null;
+    if (el.closest(SKIP_ANCESTOR)) return null;
+    if (isTabLike(el) || isLargeDropzone(el)) return null;
+
+    const text = cleanText(el);
+    const meta = ((el.getAttribute('title') || '') + ' ' + (el.getAttribute('aria-label') || '')).trim();
+    const onclick = el.getAttribute('onclick') || '';
+    const checkText = text || meta;
+
+    if (!checkText && !el.hasAttribute('download') && !isFileInputLabel(el)) return null;
+    if (text.length > 34) return null;
+    if (EXCLUDE_TEXT_RE.test(checkText)) return null;
+
+    /* 1순위: 명시적 다운로드 (예: "업로드 양식 다운로드" -> 초록색) */
+    if (el.tagName === 'A' && el.hasAttribute('download')) return 'download';
+    if (PRIORITY_DOWNLOAD_RE.test(checkText)) return 'download';
+
+    /* 2순위: 업로드 / 불러오기 / 복구 (예: "백업 복구" -> 노란색) */
+    if (UPLOAD_TEXT_RE.test(checkText)) return 'upload';
+    if (isFileInputLabel(el)) return 'upload';
+
+    /* 3순위: 백업 / 엑셀·PPT·JSON 저장 등 다운로드 성격 */
+    if (DOWNLOAD_TEXT_RE.test(checkText)) return 'download';
+
+    /* 4순위: 아이콘 전용 짧은 버튼은 title / onclick 속성으로 보조 판별 */
+    if (text.length <= 4) {
+      if (UPLOAD_ATTR_RE.test(onclick) || UPLOAD_ATTR_RE.test(meta)) return 'upload';
+      if (DOWNLOAD_ATTR_RE.test(onclick) || DOWNLOAD_ATTR_RE.test(meta)) return 'download';
+    }
+
+    return null;
+  }
+
+  function applyIoButtonColors(root) {
+    const scope = root && root.nodeType === 1 ? root : document;
+    const selector = 'button, a[download], a[onclick], a[class*="btn"], label, input[type="button"], input[type="submit"]';
+    const nodes = scope.querySelectorAll(selector);
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (el.tagName === 'LABEL' && !isFileInputLabel(el)) {
+        const cls = typeof el.className === 'string' ? el.className : '';
+        if (!/btn|button|cursor-pointer|rounded/i.test(cls)) continue;
+      }
+      const role = classifyElement(el);
+      if (role) {
+        if (el.getAttribute('data-z-io-btn') !== role) {
+          el.setAttribute('data-z-io-btn', role);
+        }
+        if (el.hasAttribute('data-z-cf')) el.removeAttribute('data-z-cf');
+        if (el.hasAttribute('data-z-cb')) el.removeAttribute('data-z-cb');
+      } else if (el.hasAttribute('data-z-io-btn')) {
+        el.removeAttribute('data-z-io-btn');
+      }
+    }
+  }
+
+  let ioTimer = null;
+  function scheduleIoSync(delay) {
+    clearTimeout(ioTimer);
+    ioTimer = setTimeout(() => applyIoButtonColors(document), delay || 70);
+  }
+
+  function initIoButtons() {
+    applyIoButtonColors(document);
+    setTimeout(() => applyIoButtonColors(document), 250);
+    setTimeout(() => applyIoButtonColors(document), 800);
+
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      new MutationObserver((mutations) => {
+        for (let i = 0; i < mutations.length; i++) {
+          if (mutations[i].addedNodes && mutations[i].addedNodes.length > 0) {
+            scheduleIoSync(90);
+            break;
+          }
+        }
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initIoButtons);
+  else initIoButtons();
+})();
+</script>
+
+<script id="zalnet-series-v64-io-fix-js">
+(function() {
+  const MODE = 'balju'; /* 'coupang' | 'balju' */
+  const FOLDER_SVG_HTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#1c1917" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>';
+
+  function parseRgb(str) {
+    const m = String(str || '').match(/rgba?\(\s*([\d.]+)\s*[, ]\s*([\d.]+)\s*[, ]\s*([\d.]+)(?:\s*[,/]\s*([\d.]+))?/);
+    if (!m) return null;
+    return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] === undefined ? 1 : Number(m[4]) };
+  }
+
+  function isYellowishBg(el) {
+    if (!el || el.nodeType !== 1) return false;
+    const cs = window.getComputedStyle(el);
+    const c = parseRgb(cs.backgroundColor);
+    if (!c || c.a < 0.25) return false;
+    return (c.r >= 220 && c.g >= 180 && c.b <= 205 && (c.r - c.b) >= 35);
+  }
+
+  function applyForceColors(el, role) {
+    if (!el || el.nodeType !== 1) return;
+    el.setAttribute('data-z-io-btn', role);
+    if (el.hasAttribute('data-z-cf')) el.removeAttribute('data-z-cf');
+    if (el.hasAttribute('data-z-cb')) el.removeAttribute('data-z-cb');
+
+    const bg     = role === 'upload' ? '#facc15' : '#16a34a';
+    const bgHov  = role === 'upload' ? '#eab308' : '#15803d';
+    const border = role === 'upload' ? '#ca8a04' : '#15803d';
+    const fg     = role === 'upload' ? '#1c1917' : '#ffffff';
+
+    el.style.setProperty('background', bg, 'important');
+    el.style.setProperty('background-color', bg, 'important');
+    el.style.setProperty('background-image', 'none', 'important');
+    el.style.setProperty('border-color', border, 'important');
+    el.style.setProperty('color', fg, 'important');
+
+    el.querySelectorAll('span, strong, b, small, em, i, p, div').forEach((child) => {
+      if (child.classList && child.classList.contains('z-v64-folder-ico')) return;
+      child.style.setProperty('color', fg, 'important');
+    });
+    el.querySelectorAll('svg').forEach((svg) => {
+      svg.style.setProperty('color', fg, 'important');
+      svg.style.setProperty('stroke', fg, 'important');
+    });
+
+    if (!el.dataset.zV64HoverBound) {
+      el.dataset.zV64HoverBound = '1';
+      el.addEventListener('mouseenter', () => {
+        if (el.disabled) return;
+        const r = el.getAttribute('data-z-io-btn');
+        if (!r) return;
+        const h = r === 'upload' ? '#eab308' : '#15803d';
+        el.style.setProperty('background', h, 'important');
+        el.style.setProperty('background-color', h, 'important');
+      });
+      el.addEventListener('mouseleave', () => {
+        const r = el.getAttribute('data-z-io-btn');
+        if (!r) return;
+        const b = r === 'upload' ? '#facc15' : '#16a34a';
+        el.style.setProperty('background', b, 'important');
+        el.style.setProperty('background-color', b, 'important');
+      });
+    }
+  }
+
+  function clearForceColors(el) {
+    if (!el || el.nodeType !== 1) return;
+    el.removeAttribute('data-z-io-btn');
+    ['background', 'background-color', 'background-image', 'border-color', 'color'].forEach((prop) => {
+      el.style.removeProperty(prop);
+    });
+    el.querySelectorAll('span, strong, b, small, em, i, p, div').forEach((child) => {
+      child.style.removeProperty('color');
+    });
+  }
+
+  function replaceFolderEmojiInButton(btn) {
+    if (!btn || btn.nodeType !== 1) return;
+    const walker = document.createTreeWalker(btn, NodeFilter.SHOW_TEXT, null);
+    const targets = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      if (/[📁📂🗂]/.test(node.nodeValue || '')) {
+        targets.push(node);
+      }
+    }
+    targets.forEach((textNode) => {
+      const parent = textNode.parentNode;
+      if (!parent || (parent.classList && parent.classList.contains('z-v64-folder-ico'))) return;
+      const parts = textNode.nodeValue.split(/(📁|📂|🗂️|🗂)/);
+      if (parts.length <= 1) return;
+      const frag = document.createDocumentFragment();
+      parts.forEach((part) => {
+        if (!part) return;
+        if (/^(?:📁|📂|🗂️|🗂)$/.test(part)) {
+          const span = document.createElement('span');
+          span.className = 'z-v64-folder-ico';
+          span.setAttribute('aria-hidden', 'true');
+          span.innerHTML = FOLDER_SVG_HTML;
+          frag.appendChild(span);
+        } else {
+          frag.appendChild(document.createTextNode(part));
+        }
+      });
+      parent.replaceChild(frag, textNode);
+    });
+  }
+
+  function renameInventoryUploadNode(el) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const val = node.nodeValue || '';
+      if (/재고\s*엑셀\s*업로드(?:\s*\(재고\.xlsx\))?/i.test(val)) {
+        node.nodeValue = val.replace(/재고\s*엑셀\s*업로드(?:\s*\(재고\.xlsx\))?/gi, '재고 업로드');
+      } else if (/^\s*\(재고\.xlsx\)\s*$/i.test(val)) {
+        node.nodeValue = '';
+      }
+    }
+  }
+
+  function runV64Fix() {
+    /* 1. 쿠팡 관리: '재고 엑셀 업로드 (재고.xlsx)' 이름 변경 및 노란색 강제 적용 */
+    if (MODE === 'coupang') {
+      const candidates = document.querySelectorAll('button, label, a, [onclick], [role="button"]');
+      for (let i = 0; i < candidates.length; i++) {
+        const el = candidates[i];
+        const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!txt || txt.length > 48) continue;
+        if (/재고\s*(?:엑셀\s*)?업로드/.test(txt)) {
+          /* 상위 컨테이너가 아닌 실제 클릭 대상만 처리 */
+          if (el.querySelector('button, label, a, [onclick]')) continue;
+          renameInventoryUploadNode(el);
+          applyForceColors(el, 'upload');
+          replaceFolderEmojiInButton(el);
+        }
+      }
+    }
+
+    /* 2. 발주 관리: HTML다운로드 가독성 강제 보정 + 업로드 폴더/버튼 색상 겹침 해소 */
+    if (MODE === 'balju') {
+      /* 2-A) 다운로드 관련 버튼(특히 HTML다운로드)에 초록 배경 + 순백 글자 강제 고정 */
+      const dlNodes = document.querySelectorAll('button, a, label, [onclick], [role="button"]');
+      for (let i = 0; i < dlNodes.length; i++) {
+        const el = dlNodes[i];
+        if (el.closest('#zalnet-side-logo-dock, #zalnet-brand-logo-modal, .zalnet-theme-switch, .nav-tabs, [role="tablist"]')) continue;
+        const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!txt || txt.length > 36) continue;
+        if (/폴더\s*열기|경로\s*복원|백업\s*관리|이력|내역|초기화|삭제|취소|닫기/.test(txt)) continue;
+
+        const isHtmlDl = /HTML\s*다운로드/i.test(txt);
+        const isExistingDl = el.getAttribute('data-z-io-btn') === 'download';
+        if (isHtmlDl || isExistingDl) {
+          applyForceColors(el, 'download');
+        }
+      }
+
+      /* 2-B) 업로드 버튼과 외곽 업로드 폴더/박스 겹침 분리 */
+      const uploadNodes = Array.from(document.querySelectorAll('[data-z-io-btn="upload"]'));
+      uploadNodes.forEach((el) => {
+        /* 안에 또 다른 업로드 버튼/클릭 버튼이 있거나 큰 박스(height > 54px)면 외곽 박스로 판정해 노란색 해제 */
+        const hasInnerAction = !!el.querySelector('button, [data-z-io-btn="upload"], a[onclick], [role="button"]');
+        const rect = el.getBoundingClientRect();
+        const isLargeBox = el.tagName !== 'BUTTON' && el.tagName !== 'INPUT' && (rect.height > 54 || rect.width > 340);
+
+        if (hasInnerAction || isLargeBox) {
+          clearForceColors(el);
+          el.setAttribute('data-z-io-box', '1');
+          return;
+        }
+
+        /* 실제 업로드 버튼은 노란색 강제 + 내부 노란 폴더 이모지를 진한 차콜 SVG로 교체 */
+        applyForceColors(el, 'upload');
+        replaceFolderEmojiInButton(el);
+
+        /* 바로 위 부모 업로드 카드/박스가 노란 계열 배경이면 중립화해 버튼이 돋보이게 처리 */
+        let parent = el.parentElement;
+        for (let depth = 0; depth < 3 && parent && parent !== document.body; depth++) {
+          if (parent.matches('header, nav, main')) break;
+          const pCls = typeof parent.className === 'string' ? parent.className : '';
+          if (/\bbg-(?:yellow|amber)-/i.test(pCls) || isYellowishBg(parent)) {
+            if (parent.getAttribute('data-z-io-btn') === 'upload') clearForceColors(parent);
+            parent.setAttribute('data-z-io-box', '1');
+            break;
+          }
+          parent = parent.parentElement;
+        }
+      });
+    }
+
+    /* 공통: 모든 노란색 업로드 버튼 안의 노란 폴더 이모지 대비 개선 */
+    document.querySelectorAll('[data-z-io-btn="upload"]').forEach((btn) => {
+      if (btn.getAttribute('data-z-io-box') === '1') return;
+      applyForceColors(btn, 'upload');
+      replaceFolderEmojiInButton(btn);
+    });
+    document.querySelectorAll('[data-z-io-btn="download"]').forEach((btn) => {
+      applyForceColors(btn, 'download');
+    });
+  }
+
+  let fixTimer = null;
+  function scheduleFix(delay) {
+    clearTimeout(fixTimer);
+    fixTimer = setTimeout(runV64Fix, delay || 80);
+  }
+
+  function initV64() {
+    scheduleFix(60);
+    setTimeout(runV64Fix, 260);
+    setTimeout(runV64Fix, 750);
+
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(() => scheduleFix(60))
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-zalnet-theme'] });
+
+      if (document.body) {
+        new MutationObserver((mutations) => {
+          for (let i = 0; i < mutations.length; i++) {
+            if (mutations[i].addedNodes && mutations[i].addedNodes.length > 0) {
+              scheduleFix(110);
+              break;
+            }
+          }
+        }).observe(document.body, { childList: true, subtree: true });
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV64);
+  else initV64();
 })();
 </script>
 </body>
