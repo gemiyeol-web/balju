@@ -1178,6 +1178,617 @@ html.zalnet-dark body [data-z-io-box="1"] {
   border-color: #334155 !important;
 }
 </style>
+
+
+
+
+
+
+
+
+
+<style id="zalnet-series-v93-design-system-css">
+/* ==========================================================================
+   ZALNET Design System V9.3 — 8개 앱 통합 UI/UX 표준 (balju)
+   • 앱 이름~메뉴탭 가로 구분선 제거 + 메뉴탭 상하·하단 본문 여백 8px 타이트 통일
+   • 발주/마진 스타일 프레임리스 메뉴탭 + 라이트/다크 고대비 가독성
+   • 문서 관리 허브 폴더 칩 원상복구 · 쿠팡 관리 납품 리스트 렌더링 경량화
+   ========================================================================== */
+:root {
+  --z-v93-accent: #14b8a6;
+  --z-v93-accent-rgb: 20, 184, 166;
+  --z-v93-accent-fg: #ffffff;
+  --z-v93-tab-h: 30px;
+  --z-v93-h-md: 34px;
+  --z-v93-h-sm: 30px;
+  --z-v93-h-xs: 26px;
+  --z-v93-input-h: 32px;
+  --z-v93-r-md: 8px;
+  --z-v93-r-sm: 7px;
+  --z-v93-r-xs: 6px;
+  --z-v93-canvas: #f8fafc;
+  --z-v93-surface: #ffffff;
+  --z-v93-surface-sub: #f1f5f9;
+  --z-v93-border: #cbd5e1;
+  --z-v93-border-soft: #e2e8f0;
+  --z-v93-text: #0f172a;
+  --z-v93-text-sec: #334155;
+  --z-v93-text-muted: #64748b;
+}
+
+html.dark, html.zalnet-dark, body.dark, body.zalnet-dark, [data-theme="dark"] {
+  --z-v93-canvas: #0b1120;
+  --z-v93-surface: #111827;
+  --z-v93-surface-sub: #1e293b;
+  --z-v93-border: rgba(148, 163, 184, 0.28);
+  --z-v93-border-soft: rgba(148, 163, 184, 0.16);
+  --z-v93-text: #f1f5f9;
+  --z-v93-text-sec: #cbd5e1;
+  --z-v93-text-muted: #94a3b8;
+}
+
+/* 1) 공통 슬림 스크롤바 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.42) transparent;
+}
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.40); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.65); }
+
+/* 2) 헤더 내부 가로 구분선 완전 제거 + 메뉴탭 상하 여백 타이트 압축 (8개 앱 공통) */
+html body [data-z-v93-header="1"][data-z-v93-header="1"],
+html body #zalnet-fullbleed-header-shell {
+  padding-top: 5px !important;
+  padding-bottom: 4px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+html body #zalnet-fullbleed-header-shell > header {
+  padding-top: 0 !important;
+  padding-bottom: 2px !important;
+  margin-bottom: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+html body [data-z-v93-header-inner="1"][data-z-v93-header-inner="1"] {
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  row-gap: 3px !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+html body [data-z-v93-hdr-top="1"][data-z-v93-hdr-top="1"] {
+  border-bottom: 0 !important;
+  border-bottom-width: 0 !important;
+  padding-top: 1px !important;
+  padding-bottom: 2px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+html body [data-z-v93-tab-row="1"][data-z-v93-tab-row="1"] {
+  border-top: 0 !important;
+  border-top-width: 0 !important;
+  border-bottom: 0 !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  min-height: 0 !important;
+}
+html body [data-z-v93-hide-divider="1"] {
+  display: none !important;
+}
+html body [data-z-v93-tab-shell="1"][data-z-v93-tab-shell="1"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* 3) 메뉴탭 바 (발주/마진 스타일 프레임리스 + 가로줄 0 + 상하 콤팩트) */
+html body [data-z-v93-tab-bar="strip"][data-z-v93-tab-bar="strip"],
+html body #zalnet-fullbleed-header-shell [data-z-v93-tab-bar="strip"][data-z-v93-tab-bar="strip"],
+html body #zalnet-fullbleed-header-shell .nav-tabs,
+html body header [data-z-v93-tab-bar="strip"][data-z-v93-tab-bar="strip"] {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none !important;
+  gap: 5px !important;
+  width: 100% !important;
+  min-height: 32px !important;
+  height: auto !important;
+  padding: 1px 0 2px !important;
+  margin-top: 2px !important;
+  margin-bottom: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  grid-template-columns: none !important;
+}
+html body [data-z-v93-tab-bar="strip"]::-webkit-scrollbar,
+html body [data-z-v93-tab-bar="inline"]::-webkit-scrollbar {
+  display: none !important;
+}
+html body [data-z-v93-tab-bar="inline"][data-z-v93-tab-bar="inline"],
+html body #zalnet-fullbleed-header-shell [data-z-v93-tab-bar="inline"][data-z-v93-tab-bar="inline"],
+html body header [data-z-v93-tab-bar="inline"][data-z-v93-tab-bar="inline"] {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 5px !important;
+  min-height: 30px !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+}
+
+/* 비활성 메뉴탭 — 프레임리스 투명 + 라이트/다크 고대비 가독성 */
+html body [data-z-v93-tab-bar][data-z-v93-tab-bar] [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"],
+html body #zalnet-fullbleed-header-shell [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"],
+html body > header nav [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"] {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: max-content !important;
+  height: var(--z-v93-tab-h) !important;
+  min-height: var(--z-v93-tab-h) !important;
+  max-height: var(--z-v93-tab-h) !important;
+  padding: 0 11px !important;
+  margin: 0 !important;
+  gap: 5px !important;
+  border-radius: var(--z-v93-r-md) !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #334155 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+html.dark body [data-z-v93-tab-bar][data-z-v93-tab-bar] [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"],
+html.zalnet-dark body [data-z-v93-tab-bar][data-z-v93-tab-bar] [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"],
+html.zalnet-dark body #zalnet-fullbleed-header-shell [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"],
+html.zalnet-dark body > header nav [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"],
+body.dark [data-z-v93-tab-bar][data-z-v93-tab-bar] [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"],
+[data-theme="dark"] [data-z-v93-tab-bar][data-z-v93-tab-bar] [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: #cbd5e1 !important;
+}
+html body [data-z-v93-tab-bar][data-z-v93-tab-bar] [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"]:hover,
+html body #zalnet-fullbleed-header-shell [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"]:hover,
+html body > header nav [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"]:hover {
+  background: rgba(var(--z-v93-accent-rgb), 0.10) !important;
+  background-color: rgba(var(--z-v93-accent-rgb), 0.10) !important;
+  border-color: rgba(var(--z-v93-accent-rgb), 0.24) !important;
+  color: #0f172a !important;
+}
+html.dark body [data-z-v93-tab-bar][data-z-v93-tab-bar] [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"]:hover,
+html.zalnet-dark body [data-z-v93-tab-bar][data-z-v93-tab-bar] [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"]:hover,
+html.zalnet-dark body #zalnet-fullbleed-header-shell [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"]:hover,
+html.zalnet-dark body > header nav [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="0"]:hover {
+  background: rgba(var(--z-v93-accent-rgb), 0.20) !important;
+  background-color: rgba(var(--z-v93-accent-rgb), 0.20) !important;
+  border-color: rgba(var(--z-v93-accent-rgb), 0.42) !important;
+  color: #ffffff !important;
+}
+
+/* 활성 메뉴탭 — 앱 시그니처 컬러 솔리드 필 */
+html body [data-z-v93-tab-bar][data-z-v93-tab-bar] [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="1"],
+html body #zalnet-fullbleed-header-shell [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="1"],
+html body > header nav [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="1"],
+html.dark body [data-z-v93-tab-bar][data-z-v93-tab-bar] [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="1"],
+html.zalnet-dark body [data-z-v93-tab-bar][data-z-v93-tab-bar] [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="1"],
+html.zalnet-dark body #zalnet-fullbleed-header-shell [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="1"],
+html.zalnet-dark body > header nav [data-z-v93-tab="1"][data-z-v93-tab="1"][data-z-v93-tab-active="1"] {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: max-content !important;
+  height: var(--z-v93-tab-h) !important;
+  min-height: var(--z-v93-tab-h) !important;
+  max-height: var(--z-v93-tab-h) !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  gap: 5px !important;
+  border-radius: var(--z-v93-r-md) !important;
+  background: var(--z-v93-accent) !important;
+  background-color: var(--z-v93-accent) !important;
+  background-image: none !important;
+  border: 1px solid var(--z-v93-accent) !important;
+  color: var(--z-v93-accent-fg) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 7px rgba(var(--z-v93-accent-rgb), 0.28) !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+}
+
+/* 탭 내부 1줄 강제 & 배지 통일 */
+html body [data-z-v93-tab="1"] > div,
+html body [data-z-v93-tab="1"] > span:not([data-z-v93-tab-badge="1"]) {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+html body [data-z-v93-tab="1"] * { color: inherit !important; }
+html body [data-z-v93-tab="1"] svg,
+html body [data-z-v93-tab="1"] i {
+  font-size: 12px !important;
+  width: 13px !important;
+  height: 13px !important;
+  flex-shrink: 0 !important;
+}
+html body [data-z-v93-tab="1"] [data-z-v93-tab-badge="1"][data-z-v93-tab-badge="1"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 17px !important;
+  min-width: 17px !important;
+  padding: 0 5px !important;
+  margin-left: 2px !important;
+  border-radius: 9999px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  font-variant-numeric: tabular-nums !important;
+  background: rgba(15, 23, 42, 0.08) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  color: #334155 !important;
+}
+html.dark body [data-z-v93-tab="1"] [data-z-v93-tab-badge="1"][data-z-v93-tab-badge="1"],
+html.zalnet-dark body [data-z-v93-tab="1"] [data-z-v93-tab-badge="1"][data-z-v93-tab-badge="1"] {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #e2e8f0 !important;
+}
+html body [data-z-v93-tab="1"][data-z-v93-tab-active="1"] [data-z-v93-tab-badge="1"][data-z-v93-tab-badge="1"] {
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: var(--z-v93-accent-fg) !important;
+}
+
+/* 4) 메뉴탭 하단 ~ 본문 첫 영역 간격 8px로 통일 (보이러·문의·쿠팡·매출·발주·마진·광고 공통) */
+html body [data-z-v93-main="1"][data-z-v93-main="1"] {
+  padding-top: 8px !important;
+  margin-top: 0 !important;
+}
+html body [data-z-v93-main-wrap="1"][data-z-v93-main-wrap="1"] {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+html body [data-z-v93-first-block="1"][data-z-v93-first-block="1"] {
+  margin-top: 0 !important;
+}
+html body .tab-view,
+html body [id^="tabSection_"],
+html body #consultView,
+html body #manageView,
+html body #storageView,
+html body #converterTab,
+html body #dateSummaryTab,
+html body #masterTab,
+html body #logisticsTab {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* 5) 마진관리 버전 배지 통일 */
+html body [data-z-v93-ver-badge="1"][data-z-v93-ver-badge="1"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 22px !important;
+  padding: 0 9px !important;
+  margin-left: 6px !important;
+  border-radius: 9999px !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  background: rgba(var(--z-v93-accent-rgb), 0.11) !important;
+  border: 1px solid rgba(var(--z-v93-accent-rgb), 0.36) !important;
+  color: var(--z-v93-accent) !important;
+  box-shadow: none !important;
+}
+html.dark body [data-z-v93-ver-badge="1"][data-z-v93-ver-badge="1"],
+html.zalnet-dark body [data-z-v93-ver-badge="1"][data-z-v93-ver-badge="1"] {
+  background: rgba(var(--z-v93-accent-rgb), 0.18) !important;
+  border-color: rgba(var(--z-v93-accent-rgb), 0.48) !important;
+  color: #6ee7b7 !important;
+}
+
+/* 6) 버튼 공통 규격 및 3단계 사이즈 (display 미변경 -> .hidden 100% 보존) */
+html body [data-z-v93-role] {
+  box-sizing: border-box !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, transform 0.10s ease !important;
+}
+html body [data-z-v93-role]:active:not(:disabled) { transform: scale(0.97) !important; }
+html body [data-z-v93-role]:disabled { opacity: 0.48 !important; cursor: not-allowed !important; }
+
+html body [data-z-v93-size="md"] {
+  height: var(--z-v93-h-md) !important;
+  min-height: var(--z-v93-h-md) !important;
+  padding: 0 12px !important;
+  border-radius: var(--z-v93-r-md) !important;
+  font-size: 12px !important;
+}
+html body [data-z-v93-size="sm"] {
+  height: var(--z-v93-h-sm) !important;
+  min-height: var(--z-v93-h-sm) !important;
+  padding: 0 10px !important;
+  border-radius: var(--z-v93-r-sm) !important;
+  font-size: 11.5px !important;
+}
+html body [data-z-v93-size="xs"] {
+  height: var(--z-v93-h-xs) !important;
+  min-height: var(--z-v93-h-xs) !important;
+  padding: 0 8px !important;
+  border-radius: var(--z-v93-r-xs) !important;
+  font-size: 11px !important;
+}
+
+/* 7) 버튼 기능별 시맨틱 컬러 5종 */
+html body [data-z-v93-role="upload"],
+html.dark body [data-z-v93-role="upload"],
+html.zalnet-dark body [data-z-v93-role="upload"] {
+  background: #facc15 !important;
+  background-color: #facc15 !important;
+  border: 1px solid #eab308 !important;
+  color: #1c1917 !important;
+  box-shadow: 0 1px 2px rgba(202, 138, 4, 0.22) !important;
+}
+html body [data-z-v93-role="upload"]:hover,
+html.dark body [data-z-v93-role="upload"]:hover,
+html.zalnet-dark body [data-z-v93-role="upload"]:hover {
+  background: #eab308 !important;
+  background-color: #eab308 !important;
+  border-color: #ca8a04 !important;
+  color: #0f172a !important;
+}
+html body [data-z-v93-role="upload"] svg,
+html body [data-z-v93-role="upload"] i,
+html body [data-z-v93-role="upload"] span { color: #1c1917 !important; }
+
+html body [data-z-v93-role="download"],
+html.dark body [data-z-v93-role="download"],
+html.zalnet-dark body [data-z-v93-role="download"] {
+  background: #16a34a !important;
+  background-color: #16a34a !important;
+  border: 1px solid #15803d !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(21, 128, 61, 0.24) !important;
+}
+html body [data-z-v93-role="download"]:hover,
+html.dark body [data-z-v93-role="download"]:hover,
+html.zalnet-dark body [data-z-v93-role="download"]:hover {
+  background: #15803d !important;
+  background-color: #15803d !important;
+  border-color: #166534 !important;
+  color: #ffffff !important;
+}
+html body [data-z-v93-role="download"] svg,
+html body [data-z-v93-role="download"] i,
+html body [data-z-v93-role="download"] span { color: #ffffff !important; }
+
+html body [data-z-v93-role="primary"],
+html.dark body [data-z-v93-role="primary"],
+html.zalnet-dark body [data-z-v93-role="primary"] {
+  background: var(--z-v93-accent) !important;
+  background-color: var(--z-v93-accent) !important;
+  border: 1px solid var(--z-v93-accent) !important;
+  color: var(--z-v93-accent-fg) !important;
+  box-shadow: 0 1px 3px rgba(var(--z-v93-accent-rgb), 0.28) !important;
+}
+html body [data-z-v93-role="primary"]:hover,
+html.dark body [data-z-v93-role="primary"]:hover,
+html.zalnet-dark body [data-z-v93-role="primary"]:hover {
+  filter: brightness(0.92) !important;
+  box-shadow: 0 3px 10px rgba(var(--z-v93-accent-rgb), 0.35) !important;
+}
+html body [data-z-v93-role="primary"] svg,
+html body [data-z-v93-role="primary"] i,
+html body [data-z-v93-role="primary"] span { color: var(--z-v93-accent-fg) !important; }
+
+html body [data-z-v93-role="danger"],
+html body table tbody button.btn-danger {
+  background: rgba(225, 29, 72, 0.08) !important;
+  background-color: rgba(225, 29, 72, 0.08) !important;
+  border: 1px solid rgba(225, 29, 72, 0.32) !important;
+  color: #be123c !important;
+  box-shadow: none !important;
+}
+html body [data-z-v93-role="danger"]:hover,
+html body table tbody button.btn-danger:hover {
+  background: #e11d48 !important;
+  background-color: #e11d48 !important;
+  border-color: #be123c !important;
+  color: #ffffff !important;
+}
+html body [data-z-v93-role="danger"] svg,
+html body [data-z-v93-role="danger"] i,
+html body [data-z-v93-role="danger"] span { color: inherit !important; }
+html.dark body [data-z-v93-role="danger"],
+html.zalnet-dark body [data-z-v93-role="danger"],
+html.dark body table tbody button.btn-danger,
+html.zalnet-dark body table tbody button.btn-danger {
+  background: rgba(244, 63, 94, 0.14) !important;
+  background-color: rgba(244, 63, 94, 0.14) !important;
+  border-color: rgba(244, 63, 94, 0.42) !important;
+  color: #fda4af !important;
+}
+html.dark body [data-z-v93-role="danger"]:hover,
+html.zalnet-dark body [data-z-v93-role="danger"]:hover,
+html.dark body table tbody button.btn-danger:hover,
+html.zalnet-dark body table tbody button.btn-danger:hover {
+  background: #e11d48 !important;
+  background-color: #e11d48 !important;
+  border-color: #f43f5e !important;
+  color: #ffffff !important;
+}
+
+html body [data-z-v93-role="secondary"] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #334155 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+html body [data-z-v93-role="secondary"]:hover {
+  background: #f1f5f9 !important;
+  background-color: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+}
+html body [data-z-v93-role="secondary"] svg,
+html body [data-z-v93-role="secondary"] i,
+html body [data-z-v93-role="secondary"] span { color: inherit !important; }
+html.dark body [data-z-v93-role="secondary"],
+html.zalnet-dark body [data-z-v93-role="secondary"],
+body.dark [data-z-v93-role="secondary"],
+[data-theme="dark"] [data-z-v93-role="secondary"] {
+  background: rgba(255, 255, 255, 0.07) !important;
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #e2e8f0 !important;
+}
+html.dark body [data-z-v93-role="secondary"]:hover,
+html.zalnet-dark body [data-z-v93-role="secondary"]:hover,
+body.dark [data-z-v93-role="secondary"]:hover,
+[data-theme="dark"] [data-z-v93-role="secondary"]:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+
+/* 8) 입력폼 · 테이블 · KPI · 모달 · 토스트 통일 */
+html body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="range"]):not([type="hidden"]),
+html body select,
+html body textarea {
+  border-radius: var(--z-v93-r-sm) !important;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+html body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="range"]):not([type="hidden"]):focus,
+html body select:focus,
+html body textarea:focus {
+  outline: none !important;
+  border-color: var(--z-v93-accent) !important;
+  box-shadow: 0 0 0 3px rgba(var(--z-v93-accent-rgb), 0.18) !important;
+}
+html body [data-z-v93-input="md"] {
+  height: var(--z-v93-input-h) !important;
+  min-height: var(--z-v93-input-h) !important;
+  font-size: 12px !important;
+  box-sizing: border-box !important;
+}
+html body table tbody td input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="range"]):not([type="hidden"]),
+html body table tbody td select {
+  height: var(--z-v93-h-xs) !important;
+  min-height: var(--z-v93-h-xs) !important;
+  border-radius: var(--z-v93-r-xs) !important;
+  font-size: 11.5px !important;
+  box-sizing: border-box !important;
+}
+html body table tbody td button.btn-xs,
+html body table tbody td button.btn-sm {
+  height: var(--z-v93-h-xs) !important;
+  min-height: var(--z-v93-h-xs) !important;
+  border-radius: var(--z-v93-r-xs) !important;
+  font-size: 11px !important;
+}
+html body [data-z-v93-kpi="1"] {
+  border-radius: 12px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+html body table { font-variant-numeric: tabular-nums; }
+html body table thead th { font-size: 11.5px !important; font-weight: 700 !important; letter-spacing: -0.01em !important; }
+html body table tbody td { padding-top: 6px; padding-bottom: 6px; }
+html body table tbody tr:hover { background-color: rgba(var(--z-v93-accent-rgb), 0.045); }
+html.dark body table tbody tr:hover,
+html.zalnet-dark body table tbody tr:hover { background-color: rgba(var(--z-v93-accent-rgb), 0.10); }
+html.dark body, html.zalnet-dark body, body.dark, body.zalnet-dark { background-color: var(--z-v93-canvas); }
+html body .modal-overlay,
+html body .modal-backdrop { backdrop-filter: blur(4px) !important; }
+html body .modal-card,
+html body .logistics-modal-card,
+html body .modal:not(.modal-overlay):not(.hidden) {
+  border-radius: 14px !important;
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.28) !important;
+}
+html body #toastContainer,
+html body #toast-container,
+html body #toastMsg,
+html body #toastBox { z-index: 99990 !important; }
+html body #toastContainer > *,
+html body #toast-container > *,
+html body #toastMsg,
+html body #toastBox {
+  border-radius: 10px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.24) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+</style>
 </head>
 <body class="text-slate-800">
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
@@ -7760,5 +8371,508 @@ html.zalnet-dark body [data-z-io-box="1"] {
 </script>
 
 
+
+
+
+
+
+
+
+
+
+<script id="zalnet-series-v93-design-system-js">
+(function() {
+  const APP_ID = 'balju';
+  const FALLBACK_COLOR = '#14b8a6';
+  const FALLBACK_RGB = '20, 184, 166';
+
+  let isApplying = false;
+  let debounceTimer = null;
+  let bodyObserver = null;
+  const observedTabBars = new WeakSet();
+
+  /* 1) 앱 시그니처 컬러 실시간 동기화 */
+  function parseRgb(str) {
+    if (!str) return null;
+    const s = String(str).trim();
+    const hexM = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (hexM) {
+      let h = hexM[1];
+      if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+      return { r: parseInt(h.slice(0,2),16), g: parseInt(h.slice(2,4),16), b: parseInt(h.slice(4,6),16) };
+    }
+    const triM = s.match(/^(\d+)\s*,\s*(\d+)\s*,\s*(\d+)$/);
+    if (triM) return { r: Number(triM[1]), g: Number(triM[2]), b: Number(triM[3]) };
+    const rgbM = s.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+    if (rgbM) return { r: Number(rgbM[1]), g: Number(rgbM[2]), b: Number(rgbM[3]) };
+    return null;
+  }
+
+  function luminance(rgb) {
+    const lin = (c) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * lin(rgb.r) + 0.7152 * lin(rgb.g) + 0.0722 * lin(rgb.b);
+  }
+
+  function applyAccentTokens(accentHex, accentRgb) {
+    const root = document.documentElement;
+    const rgb = parseRgb(accentRgb) || parseRgb(accentHex) || parseRgb(FALLBACK_RGB);
+    if (!rgb) return;
+    const hex = accentHex || FALLBACK_COLOR;
+    const rgbStr = rgb.r + ', ' + rgb.g + ', ' + rgb.b;
+    const fg = luminance(rgb) > 0.62 ? '#0f172a' : '#ffffff';
+    root.style.setProperty('--z-v93-accent', hex);
+    root.style.setProperty('--z-v93-accent-rgb', rgbStr);
+    root.style.setProperty('--z-v93-accent-fg', fg);
+  }
+
+  function syncAccentFromRoot() {
+    const cs = window.getComputedStyle(document.documentElement);
+    const existingAccent = (cs.getPropertyValue('--zalnet-accent') || cs.getPropertyValue('--z-accent') || cs.getPropertyValue('--accent-color') || '').trim();
+    const existingRgb = (cs.getPropertyValue('--zalnet-accent-rgb') || cs.getPropertyValue('--z-accent-rgb') || '').trim();
+    applyAccentTokens(existingAccent || FALLBACK_COLOR, existingRgb || FALLBACK_RGB);
+  }
+
+  window.addEventListener('message', function(ev) {
+    const d = ev && ev.data;
+    if (d && d.type === 'ZALNET_THEME_SYNC' && (d.accent || d.accentRgb)) {
+      applyAccentTokens(d.accent || FALLBACK_COLOR, d.accentRgb || FALLBACK_RGB);
+    }
+  });
+
+  /* 2) 8개 앱 메인 메뉴탭 탐색 & 활성 상태 동기화 */
+  function collectMainTabs() {
+    if (APP_ID === 'docs') return [];
+    if (APP_ID === 'margin')  return Array.from(document.querySelectorAll('button[id^="mainTabBtn_"]'));
+    if (APP_ID === 'ad')      return Array.from(document.querySelectorAll('#navTabDashboard, #navTabProducts'));
+    if (APP_ID === 'balju')   return Array.from(document.querySelectorAll('.zalnet-balju-tab-btn'));
+    if (APP_ID === 'beurer')  return Array.from(document.querySelectorAll('header nav .tab-btn'));
+    if (APP_ID === 'qna')     return Array.from(document.querySelectorAll('.nav-tabs > .nav-tab'));
+    if (APP_ID === 'coupang') return Array.from(document.querySelectorAll('.nav-tabs > .tab-btn'));
+    return Array.from(document.querySelectorAll('.tab-btn')).filter(function(el) {
+      return !el.closest('.category-tabs, .ui-subtab-group, table, .zalnet-logo-modal-backdrop');
+    });
+  }
+
+  function isMainTabActive(t) {
+    const cls = String(t.className || '');
+    if (APP_ID === 'margin') {
+      const m = String(t.id || '').match(/^mainTabBtn_(.+)$/);
+      if (m) {
+        const sec = document.getElementById('tabSection_' + m[1]);
+        if (sec) return !sec.classList.contains('hidden') && sec.style.display !== 'none';
+      }
+      return /\b(?:bg-blue-600|bg-indigo-600|bg-emerald-600|active|is-active)\b/.test(cls);
+    }
+    if (APP_ID === 'ad') {
+      if (t.classList.contains('active') || t.classList.contains('is-active') || t.getAttribute('aria-selected') === 'true') return true;
+      return /\b(?:bg-white|shadow-sm|bg-blue-600|bg-indigo-600|bg-violet-600)\b/.test(cls) && !/\b(?:text-slate-600|text-slate-500|text-slate-400)\b/.test(cls);
+    }
+    if (APP_ID === 'beurer') {
+      return t.getAttribute('aria-current') === 'page' || /\bbg-gradient-to-r\b/.test(cls) || t.classList.contains('active') || t.classList.contains('is-active');
+    }
+    return t.classList.contains('active') || t.classList.contains('is-active') || t.getAttribute('aria-current') === 'page' || t.getAttribute('aria-selected') === 'true';
+  }
+
+  function tagBadgesInsideTab(tab) {
+    const spans = tab.querySelectorAll('span');
+    for (let i = 0; i < spans.length; i++) {
+      const sp = spans[i];
+      if (sp.children.length > 0) continue;
+      const cls = String(sp.className || '');
+      const id = String(sp.id || '');
+      const txt = (sp.textContent || '').trim();
+      const isBadge = /z-tab-pill|badge|pill|rounded-full/i.test(cls) ||
+                      /count|badge|pill/i.test(id) ||
+                      (/^\d+(?:품목|건|종|일)?$/.test(txt) && sp.previousSibling) ||
+                      (APP_ID === 'beurer' && /납품·재고·매출/.test(txt));
+      if (isBadge && sp.getAttribute('data-z-v93-tab-badge') !== '1') {
+        sp.setAttribute('data-z-v93-tab-badge', '1');
+      }
+    }
+  }
+
+  function syncNavTabs() {
+    const tabs = collectMainTabs();
+    if (!tabs || tabs.length === 0) return null;
+
+    const parents = new Set();
+    for (let i = 0; i < tabs.length; i++) {
+      const t = tabs[i];
+      if (!t || t.classList.contains('tab-close') || t.classList.contains('tab-btn-manage')) continue;
+      if (t.getAttribute('data-z-v93-tab') !== '1') t.setAttribute('data-z-v93-tab', '1');
+      const actStr = isMainTabActive(t) ? '1' : '0';
+      if (t.getAttribute('data-z-v93-tab-active') !== actStr) t.setAttribute('data-z-v93-tab-active', actStr);
+      tagBadgesInsideTab(t);
+      if (t.parentElement) parents.add(t.parentElement);
+    }
+
+    let primaryBar = null;
+    parents.forEach(function(bar) {
+      if (!primaryBar) primaryBar = bar;
+      let mode = 'strip';
+      if (APP_ID === 'ad') {
+        mode = 'inline';
+      } else if (APP_ID === 'margin') {
+        const p = bar.parentElement;
+        const siblings = p ? Array.from(p.children).filter(function(c) { return c.nodeType === 1 && !c.classList.contains('hidden'); }).length : 1;
+        mode = siblings > 1 ? 'inline' : 'strip';
+      }
+      if (bar.getAttribute('data-z-v93-tab-bar') !== mode) {
+        bar.setAttribute('data-z-v93-tab-bar', mode);
+      }
+
+      /* 광고 분석기 등 탭을 한 겹 감싸는 단독 흰색 박스 테두리 제거 */
+      const p = bar.parentElement;
+      if (p && p.tagName === 'DIV' && p.closest('header')) {
+        const visKids = Array.from(p.children).filter(function(c) { return c.nodeType === 1 && !c.classList.contains('hidden'); });
+        if (visKids.length === 1 && visKids[0] === bar) {
+          p.setAttribute('data-z-v93-tab-shell', '1');
+        }
+      }
+
+      if (!observedTabBars.has(bar) && typeof MutationObserver !== 'undefined') {
+        observedTabBars.add(bar);
+        new MutationObserver(function() {
+          if (!isApplying) syncNavTabs();
+        }).observe(bar, {
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['class', 'aria-current', 'aria-selected']
+        });
+      }
+    });
+    return primaryBar;
+  }
+
+  /* 3) 헤더 가로줄 제거 + 메뉴탭 상하 & 본문 간격 8px 통일 */
+  function syncHeaderAndSpacing(primaryTabBar) {
+    const shell = document.getElementById('zalnet-fullbleed-header-shell');
+    const hdr = document.querySelector('body > header') || document.querySelector('header');
+    const outerHeader = shell || hdr;
+
+    if (shell) shell.setAttribute('data-z-v93-header', '1');
+    if (hdr) hdr.setAttribute('data-z-v93-header', '1');
+
+    if (outerHeader) {
+      /* 헤더 안의 타이틀 행과 메뉴탭 행을 찾아 내부 가로 구분선/과다 패딩 제거 */
+      const titleEl = outerHeader.querySelector('h1, .header-title-row, .header-title-wrap');
+      const tabBar = primaryTabBar || outerHeader.querySelector('[data-z-v93-tab-bar]');
+
+      if (titleEl && tabBar && outerHeader.contains(tabBar)) {
+        /* titleEl과 tabBar의 최소 공통 조상(innerContainer) 탐색 */
+        let common = titleEl.parentElement;
+        while (common && !common.contains(tabBar)) {
+          common = common.parentElement;
+        }
+        if (common && common !== document.body) {
+          if (common !== outerHeader) common.setAttribute('data-z-v93-header-inner', '1');
+          let cur = common.parentElement;
+          while (cur && cur !== outerHeader && cur !== document.body) {
+            cur.setAttribute('data-z-v93-header-inner', '1');
+            cur = cur.parentElement;
+          }
+
+          /* common 직계 자식 중 title 행, tab 행, 중간 가로 구분선(hr/빈 div) 태깅 */
+          const rows = Array.from(common.children).filter(function(c) { return c.nodeType === 1; });
+          for (let i = 0; i < rows.length; i++) {
+            const r = rows[i];
+            if (r === titleEl || r.contains(titleEl)) {
+              r.setAttribute('data-z-v93-hdr-top', '1');
+            } else if (r === tabBar || r.contains(tabBar)) {
+              r.setAttribute('data-z-v93-tab-row', '1');
+            } else if (r.tagName === 'HR' || ((r.textContent || '').trim() === '' && r.querySelectorAll('button, input, select, svg').length === 0)) {
+              r.setAttribute('data-z-v93-hide-divider', '1');
+            }
+          }
+        }
+      } else if (hdr) {
+        /* 헤더 직계 내부 래퍼 상하 패딩 압축 */
+        const firstInner = hdr.querySelector(':scope > div');
+        if (firstInner) firstInner.setAttribute('data-z-v93-header-inner', '1');
+      }
+    }
+
+    /* 메뉴탭 하단 ~ 본문 첫 영역 간격 8px로 통일 */
+    let mainEl = document.querySelector('body > main') || document.getElementById('main-content') || document.querySelector('main');
+    if (!mainEl && outerHeader) {
+      let sib = outerHeader.nextElementSibling;
+      while (sib) {
+        if (sib.nodeType === 1 && !sib.matches('script, style, #toastContainer, #toast-container, #toastMsg, #toastBox, .modal-overlay, .modal-backdrop') && !sib.classList.contains('hidden')) {
+          mainEl = sib;
+          break;
+        }
+        sib = sib.nextElementSibling;
+      }
+    }
+    if (!mainEl) {
+      const cont = document.querySelector('body > .container, body > .app-container');
+      if (cont && cont !== outerHeader) mainEl = cont;
+    }
+
+    if (mainEl) {
+      mainEl.setAttribute('data-z-v93-main', '1');
+
+      /* 본문 내부 투명 레이아웃 래퍼 및 첫 블록 상단 마진 제거 */
+      const kids = Array.from(mainEl.children).filter(function(c) {
+        return c.nodeType === 1 && !c.matches('script, style, .modal-overlay, .modal-backdrop');
+      });
+      for (let i = 0; i < kids.length; i++) {
+        const k = kids[i];
+        const cls = String(k.className || '');
+        const isLayoutWrap = k.classList.contains('tab-view') ||
+                             /^tabSection_|^view-|^consultView|^manageView|^storageView|^converterTab|^dateSummaryTab|^masterTab|^logisticsTab/.test(k.id || '') ||
+                             /\b(?:max-w-|container|space-y-)\b/.test(cls);
+        if (isLayoutWrap && !/\b(?:bg-white|shadow-sm|border\s|card)\b/.test(cls)) {
+          k.setAttribute('data-z-v93-main-wrap', '1');
+          const firstGrand = Array.from(k.children).find(function(gc) {
+            return gc.nodeType === 1 && !gc.matches('script, style') && !gc.classList.contains('hidden');
+          });
+          if (firstGrand) firstGrand.setAttribute('data-z-v93-first-block', '1');
+        } else if (i === 0) {
+          k.setAttribute('data-z-v93-first-block', '1');
+        }
+      }
+    }
+  }
+
+  /* 4) 마진관리 버전 배지 통일 */
+  function syncMarginVersionBadge() {
+    if (APP_ID !== 'margin') return;
+    const header = document.querySelector('header');
+    if (!header || header.querySelector('[data-z-v93-ver-badge="1"]')) return;
+
+    const spans = header.querySelectorAll('span, small, em');
+    for (let i = 0; i < spans.length; i++) {
+      const sp = spans[i];
+      if (sp.closest('button, [data-z-v93-tab-bar]')) continue;
+      const t = (sp.textContent || '').trim();
+      if (/^(?:v|ver\.?)\s*\d+(?:\.\d+)*$/i.test(t)) {
+        sp.textContent = t.replace(/^ver\.?\s*/i, 'V').replace(/^v\s*/i, 'V');
+        sp.setAttribute('data-z-v93-ver-badge', '1');
+        return;
+      }
+    }
+
+    const headings = header.querySelectorAll('h1, h2');
+    for (let i = 0; i < headings.length; i++) {
+      const h = headings[i];
+      const nodes = Array.from(h.childNodes);
+      for (let j = nodes.length - 1; j >= 0; j--) {
+        const n = nodes[j];
+        if (n.nodeType !== 3) continue;
+        const m = (n.nodeValue || '').match(/^([\s\S]*?)\s+((?:v|ver\.?)\s*\d+(?:\.\d+)*)\s*$/i);
+        if (m) {
+          n.nodeValue = m[1];
+          const badge = document.createElement('span');
+          badge.setAttribute('data-z-v93-ver-badge', '1');
+          badge.textContent = m[2].replace(/^ver\.?\s*/i, 'V').replace(/^v\s*/i, 'V');
+          if (n.nextSibling) h.insertBefore(badge, n.nextSibling);
+          else h.appendChild(badge);
+          return;
+        }
+      }
+    }
+  }
+
+  /* 5) 버튼 5종 시맨틱 컬러 (문서관리 카드뷰 폴더 칩 완전 보호 + tbody Zero-Reflow) */
+  const SKIP_CLASS_RE = /\b(?:tab-btn|zalnet-balju-tab-btn|nav-tab|tab-close|year-pill|month-pill|goal-strap-seg|goal-grp-btn|goal-unit-btn|gran-mode-btn|btn-expand-chart|zalnet-logo|color-swatch)\b/i;
+  const BIG_BOX_CLASS_RE = /\b(?:drop-?zone|upload-?zone|py-6|py-8|p-6|p-8|h-24|h-28|h-32)\b/i;
+
+  const FOLDER_OPEN_RE = /(폴더|디렉토리|탐색기|경로\s*열기|폴더\s*열기|바로가기)/i;
+  const FOLDER_ATTR_RE = /(openFolder|openDir|openPath|openDownload|folder|explorer|filterFolder|selectFolder)/i;
+  const DOCS_FOLDER_NAME_RE = /^(?:[📁📂🗂️⬇️📥]\s*)?(?:다운로드|바탕화면|문서|업무보고|계약)(?:\s*폴더)?(?:\s*열기)?$/i;
+
+  const DOWNLOAD_RE = /(다운로드|다운|내보내기|엑셀↓|PPT|통합\s*백업|JSON\s*백업|백업\s*파일\s*저장|^백업$|양식\s*(?:받기|다운|다운로드)|업로드\s*양식|HTML\s*(?:저장|다운)|export)/i;
+  const DOWNLOAD_EXCLUDE_RE = /(복원|불러오기|가져오기|초기화|삭제|비우기|양식\s*관리|양식\s*적용|양식\s*선택|폴더|경로|열기|탐색기)/i;
+
+  const UPLOAD_RE = /(업로드|불러오기|가져오기|복원|임포트|import|엑셀\s*파일\s*선택)/i;
+  const UPLOAD_EXCLUDE_RE = /(초기화|삭제|비우기|양식)/i;
+
+  const FILTER_RESET_RE = /(필터\s*초기화|검색\s*\/?\s*필터\s*초기화|입력칸\s*비우기|입력\s*초기화)/i;
+  const DANGER_RE = /(삭제|비우기|제거|초기화)/i;
+
+  const PRIMARY_TEXT_RE = /^(?:[+➕💾⚡🌐✓✔📝✨]\s*)?(?:저장|저장하기|저장\/반영|즉시\s*저장|변경사항\s*저장(?:하기)?(?:\s*\(Ctrl\+S\))?|전체\s*수정사항\s*저장|적용|적용하기|적용\s*및\s*닫기|등록|추가|경로\s*추가|신규\s*(?:상품|제품).*등록|신규\s*제품\s*저장하기|새\s*질문\s*(?:등록|추가)|제품\s*리스트에\s*등록하기|자동\s*변환기\s*실행|목표\s*매출\s*저장.*|확인|생성)$/i;
+  const SECONDARY_TEXT_RE = /^(?:[↺🔄⚙️✏️📋🔍✖✕📁📂]\s*)?(?:취소|닫기|수정|복사|설정|관리|미리보기|인쇄|양식\s*선택|양식\s*적용|상품등록\s*양식\s*관리|참고업체\s*추가|과거\s*발주이력\s*수동추가|공급가\s*행\s*추가|거래처\s*목록\s*관리.*)$/i;
+
+  function isFolderOpenButton(el, txt) {
+    if (FOLDER_OPEN_RE.test(txt)) return true;
+    const meta = (el.getAttribute('onclick') || '') + ' ' + (el.getAttribute('title') || '') + ' ' + (el.id || '') + ' ' + (el.getAttribute('data-path') || '') + ' ' + (el.getAttribute('data-folder') || '');
+    if (FOLDER_ATTR_RE.test(meta) && !/export|backup|excel|xlsx|ppt|json/i.test(meta + ' ' + txt)) return true;
+    if (APP_ID === 'docs' && (/[📁📂]/.test(txt) || DOCS_FOLDER_NAME_RE.test(txt))) return true;
+    return false;
+  }
+
+  function clearStaleIoStyling(el) {
+    el.removeAttribute('data-z-v93-role');
+    el.removeAttribute('data-z-v93-size');
+    el.removeAttribute('data-z-v92-role');
+    el.removeAttribute('data-z-v92-size');
+    el.removeAttribute('data-zalnet-io');
+    el.classList.remove('zalnet-io-download', 'zalnet-io-upload', 'zalnet-v62-download', 'zalnet-v62-upload');
+  }
+
+  function shouldSkipButton(el) {
+    if (!el || el.nodeType !== 1) return true;
+    if (el.getAttribute('data-z-v93-ignore') === '1' || el.getAttribute('data-z-v93-tab') === '1') return true;
+    if (el.closest('.zalnet-logo-modal-backdrop, #zalnet-logo-modal, .ui-subtab-group, #quickTabsBar')) return true;
+
+    const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+
+    /* 문서 관리 허브: 카드뷰 상단 폴더 칩(📁 다운로드, 📁 업무보고 등)은 원래 모양 100% 보존 */
+    if (APP_ID === 'docs') {
+      if (el.closest('[class*="editor"], [id*="toolbar"], [id*="format"]')) return true;
+      if (isFolderOpenButton(el, txt)) {
+        clearStaleIoStyling(el);
+        return true;
+      }
+      if (/^OPEN$/i.test(txt)) return true;
+    }
+
+    const cls = String(el.className || '');
+    if (SKIP_CLASS_RE.test(cls) || BIG_BOX_CLASS_RE.test(cls)) return true;
+
+    const isLabel = el.tagName === 'LABEL';
+    if (isLabel && !el.querySelector('input[type="file"]') && !/\bbtn\b/i.test(cls)) return true;
+
+    const alphaNumKor = txt.replace(/[^0-9A-Za-z가-힣]/g, '');
+    if (alphaNumKor.length === 0 || txt.length > 36) return true;
+    if (el.querySelector('h1, h2, h3, h4, p, table')) return true;
+
+    if (/\brounded-full\b/.test(cls) && !/\bbtn\b/i.test(cls)) {
+      if (!UPLOAD_RE.test(txt) && !DOWNLOAD_RE.test(txt) && !DANGER_RE.test(txt)) return true;
+    }
+    return false;
+  }
+
+  function detectRole(el) {
+    const cls = String(el.className || '');
+    const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+
+    if (isFolderOpenButton(el, txt)) return 'secondary';
+    if (FILTER_RESET_RE.test(txt) || /\bbtn-reset-filter\b/i.test(cls)) return 'secondary';
+    if (DANGER_RE.test(txt) || /\bbtn-danger\b/i.test(cls)) return 'danger';
+    if (DOWNLOAD_RE.test(txt) && !DOWNLOAD_EXCLUDE_RE.test(txt)) return 'download';
+    if ((UPLOAD_RE.test(txt) || el.querySelector('input[type="file"]')) && !UPLOAD_EXCLUDE_RE.test(txt)) return 'upload';
+    if (/\bbtn-primary\b/i.test(cls) || PRIMARY_TEXT_RE.test(txt)) return 'primary';
+    if (/\b(?:btn-secondary|btn-outline)\b/i.test(cls) || SECONDARY_TEXT_RE.test(txt) || el.hasAttribute('data-close-modal')) return 'secondary';
+    return '';
+  }
+
+  function detectSize(el) {
+    const cls = String(el.className || '');
+    if (el.closest('table, tbody, td, tr') || /\bbtn-xs\b/i.test(cls)) return 'xs';
+    if (/\b(?:btn-sm|!h-8|h-7|h-8)\b/i.test(cls)) return 'sm';
+    if (el.closest('header, .modal-actions, .modal-footer')) return 'md';
+    if (/\b(?:btn-std|btn-lg|h-9|h-10)\b/i.test(cls)) return 'md';
+    return 'sm';
+  }
+
+  function syncButtons() {
+    const els = document.querySelectorAll('button, label');
+    for (let i = 0; i < els.length; i++) {
+      const el = els[i];
+      if (el._zV93Done) continue;
+      el._zV93Done = true;
+
+      if (el.closest('tbody')) continue;
+      if (shouldSkipButton(el)) continue;
+
+      const role = detectRole(el);
+      if (!role) continue;
+
+      el.setAttribute('data-z-v93-role', role);
+      const cls = String(el.className || '');
+      if (!/\bw-full\b/.test(cls)) {
+        el.setAttribute('data-z-v93-size', detectSize(el));
+      }
+    }
+  }
+
+  function syncInputsAndKpis() {
+    const inputs = document.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="range"]):not([type="hidden"]), select');
+    for (let i = 0; i < inputs.length; i++) {
+      const inp = inputs[i];
+      if (inp._zV93InpDone) continue;
+      inp._zV93InpDone = true;
+
+      if (inp.closest('tbody, .zalnet-logo-modal-backdrop, #zalnet-logo-modal, .btn-header-date-wrap')) continue;
+      if (inp.id === 'leadTimeInput' || /\bw-(?:10|11|12|14|16)\b/.test(String(inp.className || ''))) continue;
+      inp.setAttribute('data-z-v93-input', 'md');
+    }
+
+    const kpiNums = document.querySelectorAll('[id^="kpi"], [class*="kpi-card"]');
+    for (let i = 0; i < kpiNums.length; i++) {
+      const el = kpiNums[i];
+      if (el._zV93KpiDone) continue;
+      el._zV93KpiDone = true;
+      const card = el.classList.contains('kpi-card') ? el : el.closest('.rounded-xl, .rounded-2xl, .card, .kpi-card');
+      if (card && !card.querySelector('table')) {
+        card.setAttribute('data-z-v93-kpi', '1');
+      }
+    }
+  }
+
+  function applyAll() {
+    if (isApplying) return;
+    isApplying = true;
+    try {
+      syncAccentFromRoot();
+      const primaryBar = syncNavTabs();
+      syncHeaderAndSpacing(primaryBar);
+      syncMarginVersionBadge();
+      syncButtons();
+      syncInputsAndKpis();
+    } finally {
+      if (bodyObserver) bodyObserver.takeRecords();
+      isApplying = false;
+    }
+  }
+
+  function scheduleDebouncedApply() {
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(function() {
+      debounceTimer = null;
+      applyAll();
+    }, 150);
+  }
+
+  function initV93() {
+    applyAll();
+    setTimeout(applyAll, 220);
+
+    document.addEventListener('click', function(e) {
+      if (e.target && e.target.closest && e.target.closest('[data-z-v93-tab], .tab-btn, .nav-tab, .zalnet-balju-tab-btn, button[id^="mainTabBtn_"], #navTabDashboard, #navTabProducts')) {
+        setTimeout(function() {
+          const bar = syncNavTabs();
+          syncHeaderAndSpacing(bar);
+        }, 25);
+      }
+    }, true);
+
+    if (typeof MutationObserver !== 'undefined') {
+      bodyObserver = new MutationObserver(function(mutations) {
+        if (isApplying) return;
+        for (let i = 0; i < mutations.length; i++) {
+          const m = mutations[i];
+          if (m.type === 'childList' && m.addedNodes.length > 0) {
+            if (m.target && (m.target.tagName === 'TBODY' || (m.target.closest && m.target.closest('tbody')))) continue;
+            scheduleDebouncedApply();
+            return;
+          }
+        }
+      });
+      bodyObserver.observe(document.body, { childList: true, subtree: true });
+
+      new MutationObserver(syncAccentFromRoot).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['style', 'class', 'data-theme']
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV93);
+  else initV93();
+})();
+</script>
 </body>
 </html>
