@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<style>@layer deskNoLogo{html body :is(#zalnet-side-logo-dock,#zalnet-brand-logo-modal,#brand-logo-button,#btnLogoSlot,#zalnet-coupang-logo-modal){display:none!important}}</style>
+
 <style id="zalnet-series-v910-boot-guard-css">html.zalnet-v910-booting{background-color:#f8fafc}html.zalnet-v910-booting.zalnet-v910-boot-dark{background-color:#0b1120}html.zalnet-v910-booting body{opacity:0;pointer-events:none;animation:zalnetV910FailSafe 0.10s ease-out 0.72s forwards}html.zalnet-v910-revealing body{opacity:1;pointer-events:auto;transition:opacity 0.10s ease-out}@keyframes zalnetV910FailSafe{to{opacity:1;pointer-events:auto}}</style>
 <script id="zalnet-series-v910-boot-guard-js">
 (function() {
@@ -81,7 +81,7 @@ setTimeout(reveal, 700);
 body{--ink:#172238;--muted:#50617b;--accent:#0f766e;--line:#5675a126;--rim:#ffffffbd;--hover:#ffffff42;--face:linear-gradient(135deg,#ffffffac,#ffffff55);--lens:linear-gradient(145deg,#fffffff5,#ffffff63);--shade:0 4px 12px #29497717,inset 0 1px 0 var(--rim);--panel:#ffffff42;--wall:linear-gradient(135deg,#cfe6ff,#90c4fc 45%,#79bdca);--space:14px;--top:0px;--bottom:0px;
 font:14px/1.5 Pretendard,system-ui,sans-serif!important;background:var(--zalnet-desktop-wallpaper,var(--wall)) center/cover fixed!important;color:var(--ink)!important;padding:var(--space)!important;min-height:calc(100dvh - var(--top) - var(--bottom))!important;margin:0!important}
 .dark body{color-scheme:dark;--ink:#f1f4ff;--muted:#bfcee7;--accent:#67e8cf;--line:#cbd5ff26;--rim:#ffffff30;--hover:#ffffff0b;--face:linear-gradient(140deg,#243556cf,#1c2949a8);--lens:linear-gradient(145deg,#ffffff36,#ffffff13);--panel:#0d1a39ad;--wall:linear-gradient(125deg,#12182e,#333568,#19375c)}
-#toastContainer{bottom:calc(var(--bottom) + 20px)!important}
+
 body .fixed.inset-0{top:var(--top)!important;bottom:var(--bottom)!important;backdrop-filter:blur(9px);background:#111b3544!important}
 body .fixed.inset-0>div{border-radius:24px!important;max-height:100%!important;background:color-mix(in srgb,var(--panel),white 81%)!important;border:1px solid var(--rim)!important;box-shadow:0 18px 70px #121b3744!important}
 .dark body .fixed.inset-0>div{background:#101a32f7!important}
@@ -96,7 +96,7 @@ body .fixed.inset-0>div{border-radius:24px!important;max-height:100%!important;b
 #odRail small{flex:0 0 21px;font:600 12px/21px Pretendard,sans-serif;color:var(--muted);padding-inline:12px}
 .od-nav{display:flex;align-items:center;flex:none;height:40px;padding:0 13px;gap:12px;font-size:14px;font-weight:570;border-radius:40px;white-space:nowrap}
 .od-nav b,.od-state{margin-left:auto;background:var(--face);font-size:11px;border:1px solid var(--rim);padding:0 6px;border-radius:40px}
-.od-state{margin:0}
+
 .od-nav[aria-current=page]{font-weight:740}
 .od-nav:not([aria-current=page]):hover,#odFold:hover,.od-track button:hover{background:var(--hover)!important}
 #odRail svg{width:18px;height:18px;stroke-width:1.8}
@@ -228,7 +228,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 #odInventory .sticky-col-name{max-width:310px;white-space:normal;overflow-wrap:anywhere}
 </style></head>
 <body>
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+  
   <div id="confirmModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[115] p-4">
     <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4 border border-slate-200">
       <div class="flex items-start gap-3">
@@ -2129,12 +2129,12 @@ return history;
   }
   const pendingOrderDrafts = {};
   const pendingStockDrafts = {};
-  const pendingLeadTimeDrafts = {};
+
   function updatePendingDraftBadge() {
     const codes = new Set([
       ...Object.keys(pendingOrderDrafts),
       ...Object.keys(pendingStockDrafts),
-      ...Object.keys(pendingLeadTimeDrafts)
+
     ]);
     const cnt = codes.size;
     const badge = $id('pendingDraftCountBadge');
@@ -2153,7 +2153,7 @@ return history;
   function discardAllPendingDrafts() {
     Object.keys(pendingOrderDrafts).forEach(k => delete pendingOrderDrafts[k]);
     Object.keys(pendingStockDrafts).forEach(k => delete pendingStockDrafts[k]);
-    Object.keys(pendingLeadTimeDrafts).forEach(k => delete pendingLeadTimeDrafts[k]);
+
     updatePendingDraftBadge();
     renderTable();
     showToast('입력 중이던 미반영 값을 원래대로 되돌렸습니다.', 'info');
@@ -2367,26 +2367,26 @@ return history;
       }
     );
   }
-  function onLeadTimeDraftInput(code, val) {
-    pendingLeadTimeDrafts[code] = val;
-    const el = $id(`leadTimeInput_${code}`);
-    if (el) el.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50');
-    updatePendingDraftBadge();
-  }
+
+
+
+
+
+
   function onStockDraftInput(code, val) {
     pendingStockDrafts[code] = val;
     const el = $id(`stockInput_${code}`);
     if (el) el.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50');
     updatePendingDraftBadge();
   }
-  function handleLeadTimeKeydown(event, code, value) {
-    if (event.isComposing) return;
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      pendingLeadTimeDrafts[code] = value;
-      commitAllPendingDrafts(code);
-    }
-  }
+
+
+
+
+
+
+
+
   function handleStockKeydown(event, code, value) {
     if (event.isComposing) return;
     if (event.key === 'Enter') {
@@ -2509,9 +2509,9 @@ return history;
       showToast(`[${code}] 입고예정일(${autoEta})이 자동 계산되었습니다. 엔터(Enter) 또는 [선택 제품 일괄 반영]을 누르면 발주 현황판에 등록됩니다.`, 'info');
     }
   }
-  function handleEtaDateChange(code, newEtaDate) {
-    onOrderDraftInput(code);
-  }
+
+
+
   function commitAllPendingDrafts(singleTargetCode = false) {
     let filterFn;
     if (typeof singleTargetCode === 'string' && singleTargetCode) {
@@ -2523,34 +2523,34 @@ return history;
       }
       filterFn = (code) => selectedCodes.has(code);
     }
-    const ltCodes = Object.keys(pendingLeadTimeDrafts).filter(filterFn);
+
     const stkCodes = Object.keys(pendingStockDrafts).filter(filterFn);
     const ordCodes = Object.keys(pendingOrderDrafts).filter(filterFn);
-    if (ltCodes.length === 0 && stkCodes.length === 0 && ordCodes.length === 0) {
+    if (stkCodes.length === 0 && ordCodes.length === 0) {
       showToast(singleTargetCode ? '해당 품목에 새로 입력된 대기 중인 변경사항이 없습니다.' : '선택한 제품 중 새로 입력된 변경사항이 없습니다.', 'info');
       return;
     }
     const customLtMap = getSavedLeadTimes();
     const savedOrders = getSavedOrders();
-    ltCodes.forEach(code => {
-      const days = Math.max(1, parseInt(pendingLeadTimeDrafts[code], 10) || 90);
-      customLtMap[code] = days;
-      const mIdx = masterProducts.findIndex(p => p.code === code);
-      if (mIdx > -1) masterProducts[mIdx].leadTimeDays = days;
-      const iIdx = itemsData.findIndex(i => i.code === code);
-      if (iIdx > -1) itemsData[iIdx].leadTimeDays = days;
-      if (savedOrders[code] && Array.isArray(savedOrders[code].entries)) {
-        savedOrders[code].entries.forEach(e => {
-          if (e.orderDate) e.etaDate = calcEtaFromOrderDate(e.orderDate, days);
-        });
-        savedOrders[code] = normalizeOrderRecord({ entries: savedOrders[code].entries }, '', days);
-      }
-      delete pendingLeadTimeDrafts[code];
-    });
-    if (ltCodes.length > 0) {
-      SafeStorage.set(STORAGE_KEY_LEADTIMES, customLtMap);
-      saveMasterProductsToStorage(masterProducts);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (!savedStockState.items) savedStockState.items = [];
     stkCodes.forEach(code => {
       const newStock = Math.max(0, parseInt(pendingStockDrafts[code], 10) || 0);
@@ -2612,7 +2612,7 @@ return history;
     if (roundedNoticeList.length > 0) {
       showToast(`마스터 입수량 배수 자동 올림 및 발주 현황판 반영: ${roundedNoticeList.join(', ')}`, 'info');
     } else {
-      showToast(`발주 현황판 반영 완료! (재고 ${stkCodes.length}건 · 발주 ${ordCodes.length}건 · 리드타임 ${ltCodes.length}건)`, 'success');
+      showToast(`발주 현황판 반영 완료! (재고 ${stkCodes.length}건 · 발주 ${ordCodes.length}건)`, 'success');
     }
   }
   function getBatchTargetRows() {
@@ -2646,7 +2646,7 @@ return history;
             });
             savedOrders[r.code] = normalizeOrderRecord({ entries: savedOrders[r.code].entries }, '', days);
           }
-          delete pendingLeadTimeDrafts[r.code];
+
         });
         SafeStorage.set(STORAGE_KEY_LEADTIMES, customMap);
         saveMasterProductsToStorage(masterProducts);
@@ -5600,7 +5600,7 @@ const DEFAULT_ACCENT_RGB = '20, 184, 166';
 const DEFAULT_ICON_BG = 'linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%)';
 const DEFAULT_LIGHT_TEXT = '#0f766e';
 const DEFAULT_DARK_TEXT = '#2dd4bf';
-const APP_SVG_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" fill="rgba(255,255,255,0.18)"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>';
+
 const PALETTE_BY_HEX = {
 '#f97316': { iconBg: 'linear-gradient(135deg, #fb923c 0%, #ea580c 100%)', lightText: '#c2410c', darkText: '#fb923c' },
 '#0ea5e9': { iconBg: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)', lightText: '#0369a1', darkText: '#38bdf8' },
@@ -5797,7 +5797,12 @@ const observer=new ResizeObserver(()=>sync());
 [rail,...document.querySelectorAll('.od-track')].forEach(el=>observer.observe(el));
 window.addEventListener('resize',layout);
 window.addEventListener('load',layout);
-new MutationObserver(layout).observe(document.head,{childList:true,subtree:true});
+// Only the host inset stylesheet can change the launcher offsets.
+let insetFrame=0;
+new MutationObserver(records=>{
+ if(insetFrame||!records.some(r=>r.target.id==='z-v70-child-pad'||r.target.parentElement?.id==='z-v70-child-pad'||[...r.addedNodes,...r.removedNodes].some(el=>el.id==='z-v70-child-pad')))return;
+ insetFrame=requestAnimationFrame(()=>{insetFrame=0;layout()})
+}).observe(document.head,{childList:true,subtree:true,characterData:true});
 show('write',false);layout()
 })();</script><style>
 @layer sheetPaste{
