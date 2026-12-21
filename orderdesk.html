@@ -553,7 +553,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <div id="dashboardSubtotalsBar" class="od-panel hidden"></div><div id="odInfo" class="od-panel"><span id="dataStatusBadge"></span></div></div></main></div><dialog id="odSettings" aria-labelledby="odPrefsTitle"><div class="od-title"><h2 id="odPrefsTitle">설정</h2><button onclick="this.closest('dialog').close()" aria-label="닫기"><i data-lucide="x"></i></button></div>
 <h3>출고 업로드 방식</h3>          <select id="outUploadMode" onchange="onSettingChange()" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-slate-50 font-semibold text-slate-700 focus:outline-none">
             <option value="MERGE_MONTH">기간(날짜)별 덮어쓰기 병합 (업로드 날짜 구간만 교체·기존 타기간 유지)</option>
-            <option value="REPLACE_ALL">전체 덮어쓰기 (기존 출고 초기화 후 업로드 파일로 대체)</option>
+            <option value="REPLACE_ALL">전체 교체 (1회만 · 모든 연도 출고 삭제 후 교체)</option>
             <option value="ADD_SUM">수량 누적 합산 (일별 출고 파일 추가 합산 시)</option>
           </select>
 <h3>저장된 자료</h3><div id="odSaved"><p>제품 목록 <span id="statusMaster"></span></p><p>출고 내역 <span id="statusOut"></span></p><p>잘넷 재고 <span id="statusStock"></span></p></div>
@@ -2053,7 +2053,7 @@ return history;
     $id('safetyDaysInput').value = s.safetyDays !== undefined ? s.safetyDays : 15;
     if (s.avgPeriod) $id('avgPeriodSelect').value = s.avgPeriod;
     if (s.recFormula) $id('recFormulaSelect').value = s.recFormula;
-    if (s.outUploadMode) $id('outUploadMode').value = s.outUploadMode;
+    $id('outUploadMode').value = s.outUploadMode==='ADD_SUM'?'ADD_SUM':'MERGE_MONTH';
     if (typeof s.isMonthlyExpanded === 'boolean') isMonthlyExpanded = s.isMonthlyExpanded;
     const baseYear = ($id('baseDateInput').value || todayIso).substring(0, 4);
     syncYearSelectOptions(s.selectedYear || baseYear);
@@ -2077,7 +2077,7 @@ return history;
     const safetyDays = parseInt($id('safetyDaysInput').value, 10) || 0;
     const avgPeriod = $id('avgPeriodSelect').value;
     const recFormula = $id('recFormulaSelect').value;
-    const outUploadMode = $id('outUploadMode').value;
+    const outUploadMode = $id('outUploadMode').value==='ADD_SUM'?'ADD_SUM':'MERGE_MONTH';
     const selectedYear = $id('yearSelect').value;
     SafeStorage.set(STORAGE_KEY_SETTINGS, {
       baseDate,
@@ -3390,6 +3390,15 @@ function handleFileUpload(event,type){
       const sheetObj=workbook.Sheets[firstSheet];
       if(type==="out"){
         const rows=XLSX.utils.sheet_to_json(sheetObj,{defval:""});
+        if($id('outUploadMode').value==='REPLACE_ALL'){
+          const range=processOutUpload(rows,file.name,true);
+          if(!range)throw Error('교체할 출고 자료가 없습니다.');
+          openConfirmModal('전체 출고 내역 교체',range+'만 남기고 다른 연도와 월의 출고 내역도 모두 삭제합니다. 계속할까요?',()=>{
+            if($id('outUploadMode').value!=='REPLACE_ALL')return;
+            processOutUpload(rows,file.name);rebuildFromSavedData();
+          });
+          return;
+        }
         processOutUpload(rows,file.name);
       }else if(type==="stock"){
         processStockUpload(sheetObj,file.name);
@@ -3552,6 +3561,10 @@ if(preview){
     savedSalesState={updatedAt:formatNowStr(),fileName,rowCount:validCount,byCode:cRes.resM,byName:nRes.resM,dailyByCode:cRes.resD,dailyByName:nRes.resD,coveredMonths:Array.from(prevCovered),lastDateRange:minDate?`${minDate} ~ ${maxDate}`:""};
   }
   SafeStorage.set(STORAGE_KEY_SALES,savedSalesState);
+  if(mode==='REPLACE_ALL'){
+    $id('outUploadMode').value='MERGE_MONTH';
+    $id('outUploadMode').dispatchEvent(new Event('change'));
+  }
   const firstYm=Array.from(affectedMonths).sort()[0];
   if(firstYm)syncYearSelectOptions(firstYm.substring(0,4));
   const rangeMsg=minDate?` (${minDate} ~ ${maxDate} 구간 덮어쓰기 · 기존 타기간 유지)`:" (업로드 월만 갱신 · 기존 타월 유지)";
@@ -3720,7 +3733,7 @@ rows.forEach((r,index)=>{
         const rawStock = pickField(r, [
           '잘넷새상품', '새상품', '잘넷재고', '잘넷 재고', '잘넷', '잘넷물류', '잘넷물류센터',
           '00001.광주물류센터', '광주물류센터', '광주재고', '광주물류',
-          '현재고', '재고수량', '재고량', '정상재고', '수량'
+          '현재고', '재고수량', '재고량', '정상재고', '재고', '현재가용재고', '수량'
         ]);
 const stockGj=preview?Math.round(sheetNumber(rawStock,(index+2)+'행 잘넷 재고')):parseStockNum(rawStock);
         const matchedMaster = findMatchingMaster(code, name);
@@ -5867,6 +5880,54 @@ function dateCell(v){
 function validDay(s){const d=new Date(s+'T00:00:00Z');return !isNaN(+d)&&d.toISOString().slice(0,10)===s}
 window.sheetNumber=(v,label)=>{if(!/^[-+]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:[.][0-9]+)?$/.test(String(v).trim())&&v!=="-")throw Error(label+" 값을 숫자로 확인해 주세요.");return number(v,label)};window.sheetValidDay=validDay;
 const makeSheet=rows=>XLSX.utils.aoa_to_sheet(rows);
+function shipmentForSales(rows,header,year){
+ const date=header.indexOf('출고일자');
+ if(date<0||!header.includes('출고수량')||!header.includes('금액(공급가)')||header.some(h=>/^\d+월(출고)?$/.test(h)))return null;
+ const matrix=[header];
+ for(const original of rows.slice(1)){
+  const r=original.slice();
+  if([r[date],r[0],r[header.indexOf('반품')]].some(x=>/^<?(총계|합계|소계)>?$/.test(clean(x))))continue;
+  r[date]=parseFullDate(dateCell(r[date]),year);
+  if(!validDay(r[date]))return null;
+  try{
+   for(const label of ['출고수량','금액(공급가)','금액(부가세포함)','단가']){
+    const col=header.indexOf(label);
+    if(col>=0)r[col]=number(r[col],label,col!==header.indexOf('출고수량')&&label!=='금액(공급가)');
+   }
+  }catch{return null}
+  matrix.push(r);
+ }
+ return matrix.length>1?matrix:null;
+}
+function stockForCoupang(rows,header){
+ const h=header.slice(),code=h.findIndex(x=>['품목코드','제품코드','상품코드','코드'].includes(x));
+ if(code<0)return null;
+ h[code]='품목코드';
+ if(h.includes('잘넷')&&h.includes('벤타코리아'))return rows.slice(1,6).some(r=>r.filter(v=>clean(v)==='새상품').length>=2)?[h,...rows.slice(1)]:null;
+ const col=['잘넷새상품','새상품','잘넷재고','잘넷','잘넷물류','잘넷물류센터','00001.광주물류센터','광주물류센터','광주재고','광주물류','현재고','재고수량','재고량','정상재고','재고','현재가용재고','수량'].map(x=>h.indexOf(x)).find(i=>i>=0);
+ if(col===undefined)return null;
+ const venta=h.findIndex(x=>['벤타','벤타재고','벤타코리아재고','벤타새상품'].includes(x));
+ const fields=[code,col],names=['품목코드','현재고'];
+ if(venta>=0){fields.push(venta);names.push('벤타재고')}
+ for(const name of ['품명','규격','위치','안전재고','미처리','출고요청미처리']){
+  if(h.includes(name)){fields.push(h.indexOf(name));names.push(name)}
+ }
+ return [names,...rows.slice(1).map(r=>fields.map(i=>r[i]))];
+}
+function sharePaste(matrix,kind){
+ const inventory=kind==='inventory'||kind==='stock';
+ const id=inventory?'fileStock':'fileOut';
+ const wb=XLSX.utils.book_new();
+ const name=inventory?(!matrix[0].includes('벤타재고')&&!matrix[0].includes('벤타코리아')?'잘넷재고_붙여넣기':'재고'):'납품출고처리현황';
+ XLSX.utils.book_append_sheet(wb,makeSheet(matrix),name);
+ const arrayBuffer=XLSX.write(wb,{type:'array',bookType:'xlsx',compression:true});
+ const size=arrayBuffer.byteLength;
+ if(size>35*1024*1024)throw Error('공용 엑셀은 35MB까지 지원합니다.');
+ window.parent.postMessage({type:'ZALNET_EXCEL_FILE_CAPTURED',appId:'balju',
+  fileName:(inventory?'재고':'납품출고')+'_붙여넣기.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',size,arrayBuffer,extraFileCount:0,
+  descriptor:{inputKey:'id:'+id,id,inputLabel:inventory?'재고 표 붙여넣기':'출고 표 붙여넣기',name:'',explicitSlot:''}
+ },'*',[arrayBuffer]);
+}
 function prepare(kind,rows){
 
  const h=rows.slice(0,10).findIndex(row=>row.some(v=>/^(품목코드|제품코드|상품코드|코드|품명|한글품명|제품명|상품명)$/.test(clean(v))));
@@ -5882,7 +5943,8 @@ function prepare(kind,rows){
   const result=processOutUpload(list,'표 붙여넣기',true);
   check(result,'유효한 출고일자와 출고수량 또는 월별 수량을 확인해 주세요.');
   const how=mode==='ADD_SUM'?'기존 수량에 더합니다.':mode==='REPLACE_ALL'?'기존 출고 내역 전체를 교체합니다.':'해당 기간을 덮어씁니다.';
-  return {summary:result+' · '+how,commit:()=>{check(mode===by('outUploadMode').value&&year===(by('yearSelect').value||'2026'),'출고 설정이 변경되었습니다. 표를 다시 확인해 주세요.');processOutUpload(list,'표 붙여넣기');rebuildFromSavedData()}}
+  const shared=shipmentForSales(rows,header,year);
+  return {shared,replaceAll:mode==='REPLACE_ALL',summary:result+' · '+how+(shared?'':' · 매출용 일별 출고·공급가 표가 아니므로 오더데스크에만 반영됩니다.'),commit:()=>{check(mode===by('outUploadMode').value&&year===(by('yearSelect').value||'2026'),'출고 설정이 변경되었습니다. 표를 다시 확인해 주세요.');processOutUpload(list,'표 붙여넣기');rebuildFromSavedData()}}
  }
  check(masterProducts.length,'제품 목록을 먼저 등록해 주세요.');
  if(header.includes('잘넷')&&header.includes('벤타코리아')){
@@ -5891,7 +5953,8 @@ function prepare(kind,rows){
  }
  const sheet=makeSheet(rows),summary=processStockUpload(sheet,'표 붙여넣기',true);
  check(summary,'등록된 제품과 일치하는 재고가 없습니다.');
- return {summary,commit:()=>{processStockUpload(sheet,'표 붙여넣기');rebuildFromSavedData()}};
+ const shared=stockForCoupang(rows,header);
+ return {shared,summary:summary+(shared?'':' · 쿠팡 연동용 품목코드와 재고 열이 없어 오더데스크에만 반영됩니다.'),commit:()=>{processStockUpload(sheet,'표 붙여넣기');rebuildFromSavedData()}};
 }
 const config={"out":["출고 내역","품목코드 또는 품명과 출고일자·출고수량을 복사하세요. 월별 표는 선택한 연도에 반영됩니다."],"stock":["잘넷 재고","품목코드 또는 품명과 잘넷 재고를 복사하세요. 통합 재고표는 새상품까지 머리글을 모두 포함하세요."]};
 function reset(){
@@ -5912,10 +5975,14 @@ apply.onclick=async()=>{
  try{
   if(!plan){
    plan=prepare(kind,readTable(area.value));
-   info.dataset.error='false';info.textContent=plan.summary;apply.textContent='반영하기';return;
+   info.dataset.error='false';info.textContent=plan.summary;apply.textContent=plan.replaceAll?'모든 연도 삭제 후 교체':'반영하기';return;
   }
   busy=apply.disabled=cancel.disabled=area.readOnly=true;
-  await plan.commit();box.close();
+  const done=plan;
+  await done.commit();box.close();
+  if(done.shared&&window.parent!==window&&window.__ZALNET_INITIAL_THEME__){
+   try{sharePaste(done.shared,kind)}catch(e){showToast('이 앱에는 반영했지만 공용 엑셀 전송 실패 · '+e.message,'warning')}
+  }
  }catch(e){reset();info.dataset.error='true';info.textContent=e.message||'표를 처리하지 못했습니다.'}
  finally{busy=apply.disabled=cancel.disabled=area.readOnly=false}
 };
