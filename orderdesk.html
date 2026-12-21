@@ -62,7 +62,7 @@ setTimeout(reveal, 700);
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OrderDesk · 발주 관리 V4.4</title>
+  <title>OrderDesk · 발주 관리 V4.5</title>
   <link id="zalnet-font-jbmono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -135,7 +135,7 @@ body{display:flex;flex-direction:column}
 #odTools{display:grid;gap:6px}
 #odTools small{margin:5px 0 0}
 #odTools :is(button,label){display:flex;align-items:center;gap:7px;font-size:12px;font-weight:620;padding:0 10px;height:34px;border-radius:14px;background:var(--panel);border:1px solid var(--rim);cursor:pointer;white-space:nowrap}
-#odTools label,#odSummary,.od-buttons>button,.od-batch summary,#odBoardPanel button:not(.od-track button,.absolute),#odFilter button:not(.od-track button,.absolute),#odSettings button{background:var(--face)!important;color:var(--ink)!important;border:1px solid var(--rim)!important;box-shadow:var(--shade)!important;border-radius:30px!important;min-height:34px;font:650 12px Pretendard,system-ui;padding:6px 12px;cursor:pointer}
+#odTools .od-paste,#odTools label,#odSummary,.od-buttons>button,.od-batch summary,#odBoardPanel button:not(.od-track button,.absolute),#odFilter button:not(.od-track button,.absolute),#odSettings button{background:var(--face)!important;color:var(--ink)!important;border:1px solid var(--rim)!important;box-shadow:var(--shade)!important;border-radius:30px!important;min-height:34px;font:650 12px Pretendard,system-ui;padding:6px 12px;cursor:pointer}
 #odTools label{height:34px}
 #odTools b,#odTools label svg:last-of-type{margin-left:auto;color:var(--accent)}
 #odTools svg,main svg,dialog svg{height:16px;width:16px;flex:none}
@@ -201,7 +201,7 @@ body{display:flex;flex-direction:column}
 body .fixed.inset-0>div{overflow:auto}
 </style><script src="https://unpkg.com/lucide@latest"></script>
 
-</head>
+<style></style></head>
 <body>
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
   <div id="confirmModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[115] p-4">
@@ -227,7 +227,7 @@ body .fixed.inset-0>div{overflow:auto}
 <div id="odTools"><small>업무 현황</small>
 <button onclick="orderView('write');setStatusFilter('URGENT')" aria-label="발주 필요"><i data-lucide="triangle-alert"></i><span>발주 필요</span><b id="odUrgent">0건</b></button>
 <button onclick="orderView('board');setOrderBoardTab('ACTIVE')" aria-label="입고 대기"><i data-lucide="truck"></i><span>입고 대기</span><b id="odWaiting">0건</b></button>
-<small>파일 업로드</small><label class="od-file" tabindex="0" role="button" aria-label="제품 목록 엑셀 업로드"><i data-lucide="boxes"></i><span>제품 목록</span><i data-lucide="upload"></i>              <input type="file" id="fileMasterTop" accept=".xlsx,.xls,.csv" class="hidden" onchange="importMasterFromExcel(event)"></label><label class="od-file" tabindex="0" role="button" aria-label="출고 내역 엑셀 업로드"><i data-lucide="truck"></i><span>출고 내역</span><i data-lucide="upload"></i>              <input type="file" id="fileOut" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleFileUpload(event, 'out')"></label><label class="od-file" tabindex="0" role="button" aria-label="잘넷 재고 엑셀 업로드"><i data-lucide="warehouse"></i><span>잘넷 재고</span><i data-lucide="upload"></i>              <input type="file" id="fileStock" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleFileUpload(event, 'stock')"></label><button id="odMode" onclick="openOrderSettings()" aria-label="출고 업로드 방식"><i data-lucide="settings-2"></i><span></span></button></div>
+<small>자료 입력</small><label class="od-file" tabindex="0" role="button" aria-label="제품 목록 엑셀 업로드"><i data-lucide="boxes"></i><span>제품 목록</span><i data-lucide="upload"></i>              <input type="file" id="fileMasterTop" accept=".xlsx,.xls,.csv" class="hidden" onchange="importMasterFromExcel(event)"></label><label class="od-file" tabindex="0" role="button" aria-label="출고 내역 엑셀 업로드"><i data-lucide="truck"></i><span>출고 내역</span><i data-lucide="upload"></i>              <input type="file" id="fileOut" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleFileUpload(event, 'out')"></label><label class="od-file" tabindex="0" role="button" aria-label="잘넷 재고 엑셀 업로드"><i data-lucide="warehouse"></i><span>잘넷 재고</span><i data-lucide="upload"></i>              <input type="file" id="fileStock" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleFileUpload(event, 'stock')"></label><button type="button" class="od-paste"  data-paste="out" onclick="openSheetPaste('out')" aria-label="출고 내역 붙여넣기" title="출고 내역 붙여넣기"><i data-lucide="clipboard-paste" class="w-4 h-4"></i><span>출고 내역 붙여넣기</span></button><button type="button" class="od-paste"  data-paste="stock" onclick="openSheetPaste('stock')" aria-label="잘넷 재고 붙여넣기" title="잘넷 재고 붙여넣기"><i data-lucide="clipboard-list" class="w-4 h-4"></i><span>잘넷 재고 붙여넣기</span></button><button id="odMode" onclick="openOrderSettings()" aria-label="출고 업로드 방식"><i data-lucide="settings-2"></i><span></span></button></div>
 <div class="od-divider"></div><button class="od-nav" data-view="master" aria-label="제품 관리"><i data-lucide="boxes"></i><span>제품 관리</span><b id="masterCountBadge">0</b></button><button class="od-nav" data-view="settings" aria-label="설정"><i data-lucide="settings"></i><span>설정</span></button>
 <div id="odTheme" class="od-track"><button class="zalnet-theme-opt" data-theme-pref="sync" aria-label="런처 연동" onclick="setZalnetAppThemePref('sync')"><i data-lucide="monitor"></i></button><button class="zalnet-theme-opt" data-theme-pref="light" aria-label="라이트" onclick="setZalnetAppThemePref('light')"><i data-lucide="sun"></i></button><button class="zalnet-theme-opt" data-theme-pref="dark" aria-label="다크" onclick="setZalnetAppThemePref('dark')"><i data-lucide="moon"></i></button></div></aside>
 <main>
@@ -3260,7 +3260,7 @@ function handleFileUpload(event,type){
   };
   reader.readAsArrayBuffer(file);
 }
-function processOutUpload(rows,fileName){
+function processOutUpload(rows,fileName,preview=false){
   const mode=$id("outUploadMode")?.value||"MERGE_MONTH";
   const selectedYear=$id("yearSelect")?.value||"2026";
   const incDailyByCode={},incDailyByName={};
@@ -3272,7 +3272,7 @@ function processOutUpload(rows,fileName){
   const isSummaryText=(s)=>/^(?:<\s*총\s*계\s*>|총\s*계|합\s*계|소\s*계|total|sum)$/i.test(String(s||"").trim());
   const addMonthly=(map,k,ym,q)=>{if(!k)return;if(!map[k])map[k]={};map[k][ym]=(map[k][ym]||0)+q;};
   const addDaily=(map,k,ymd,q)=>{if(!k)return;if(!map[k])map[k]={};map[k][ymd]=(map[k][ymd]||0)+q;};
-  rows.forEach(r=>{
+rows.forEach((r,index)=>{
     const code=String(pickField(r,["품목코드","제품코드","상품코드","코드"])||"").trim();
     const name=String(pickField(r,["품   명","품 명","품명","한글품명","제품명","상품명"])||"").trim();
     if(!code&&!name)return;
@@ -3284,7 +3284,7 @@ function processOutUpload(rows,fileName){
       if(mVal!==""&&mVal!==undefined){
         rowHasMonthlyCols=true;hasAnyMonthlyCols=true;
         const ym=`${selectedYear}-${String(m).padStart(2,"0")}`;
-        const q=parseFloat(String(mVal).replace(/,/g,""))||0;
+        const q=preview?sheetNumber(mVal,(index+2)+'행 '+m+'월'):parseFloat(String(mVal).replace(/,/g,""))||0;
         if(q!==0)monthlyColNonZero[ym]=(monthlyColNonZero[ym]||0)+1;
         addMonthly(incMonthlyByCode,code,ym,q);
         addMonthly(incMonthlyByName,ck,ym,q);
@@ -3293,8 +3293,10 @@ function processOutUpload(rows,fileName){
     if(rowHasMonthlyCols){validCount++;return;}
     const rawQty=pickField(r,["출고수량","납품수량","판매수량","수량","출고량","매출수량"]);
     const rawDate=pickField(r,["출고일자","납품일자","납품일","일자","거래일자","판매일자","출고일","날짜","년월"]);
-    const q=parseFloat(String(rawQty).replace(/,/g,""))||0;
-    const ymd=parseFullDate(rawDate,selectedYear);
+const q=preview?sheetNumber(rawQty,(index+2)+'행 출고수량'):parseFloat(String(rawQty).replace(/,/g,""))||0;
+const d=rawDate;
+const ymd=parseFullDate(d,selectedYear);
+if(preview&&ymd&&!sheetValidDay(ymd))throw Error((index+2)+'행 출고일자를 확인해 주세요.');
     if(ymd){
       const ym=ymd.slice(0,7);
       uploadedDates.add(ymd);uploadedMonths.add(ym);validCount++;
@@ -3302,12 +3304,13 @@ function processOutUpload(rows,fileName){
       addMonthly(incMonthlyByCode,code,ym,q);addMonthly(incMonthlyByName,ck,ym,q);
       return;
     }
-    const ym=parseYearMonth(rawDate,selectedYear);
-    if(!ym)return;
+const ym=parseYearMonth(d,selectedYear);
+if(preview&&(!ym||!sheetValidDay(ym+'-01')))throw Error((index+2)+'행의 날짜나 월을 확인해 주세요.');if(!ym)return;
     uploadedMonths.add(ym);validCount++;
     addMonthly(incMonthlyByCode,code,ym,q);addMonthly(incMonthlyByName,ck,ym,q);
   });
   if(validCount===0){
+if(preview)return;
     showToast(`엑셀 [${fileName}]에서 유효한 출고/납품 데이터(일자·수량)를 찾지 못했습니다. 기존 데이터는 유지됩니다.`,"warning");
     return;
   }
@@ -3342,6 +3345,11 @@ function processOutUpload(rows,fileName){
   const minDate=sortedDates[0]||"";
   const maxDate=sortedDates[sortedDates.length-1]||"";
   const affectedMonths=new Set([...uploadedMonths,...listMonthsBetween(minDate,maxDate)]);
+if(preview){
+ if(!affectedMonths.size&&mode!=='REPLACE_ALL')throw Error('반영할 월별 수량이 없습니다.');
+ if(hasAnyMonthlyCols&&minDate)throw Error('일별 표와 월별 표는 별도로 반영해 주세요.');
+ return validCount+'건 · '+(minDate?minDate+' ~ '+maxDate:[...affectedMonths].sort().join(', ')||selectedYear+'년');
+}
   const mergeDailyRange=(oldM,oldD,incM,incD)=>{
     const resM=cloneNested(oldM);
     const resD=cloneNested(oldD);
@@ -3407,7 +3415,7 @@ function processOutUpload(rows,fileName){
   const rangeMsg=minDate?` (${minDate} ~ ${maxDate} 구간 덮어쓰기 · 기존 타기간 유지)`:" (업로드 월만 갱신 · 기존 타월 유지)";
   showToast(`출고리스트 [${fileName}] ${validCount.toLocaleString()}건 반영 완료!${mode==="REPLACE_ALL"?" (전체 교체)":rangeMsg}`,"success");
 }
-function processStockUpload(sheetObj, fileName) {
+function processStockUpload(sheetObj,fileName,preview=false){
     // 1. 제품리스트 등록 여부 확인 (제품리스트에 있는 품목의 재고만 업데이트)
     if (!Array.isArray(masterProducts) || masterProducts.length === 0) {
       showToast('먼저 [1. 제품리스트.xlsx]를 업로드해 주세요. 제품리스트에 등록된 품목의 재고만 업데이트됩니다.', 'warning');
@@ -3513,7 +3521,7 @@ function processStockUpload(sheetObj, fileName) {
         }
         if (jalnetNewProdCol !== -1) break;
       }
-      if (jalnetNewProdCol === -1 && jalnetEndCol >= jalnetCol + 1) {
+      if (fileName!=='표 붙여넣기' && jalnetNewProdCol === -1 && jalnetEndCol >= jalnetCol + 1) {
         jalnetNewProdCol = jalnetCol + 1;
       }
     }
@@ -3535,7 +3543,7 @@ function processStockUpload(sheetObj, fileName) {
         if (isSummaryOrHeaderText(rawType) || isSummaryOrHeaderText(rawCode) || isSummaryOrHeaderText(rawName)) continue;
 
         totalExcelRows++;
-        const stockGj = parseStockNum(rowArr[jalnetNewProdCol]);
+const stockGj=preview?Math.round(sheetNumber(rowArr[jalnetNewProdCol],(r+1)+'행 잘넷 새상품')):parseStockNum(rowArr[jalnetNewProdCol]);
         const matchedMaster = findMatchingMaster(rawCode, rawName);
 
         if (!matchedMaster) {
@@ -3558,7 +3566,7 @@ function processStockUpload(sheetObj, fileName) {
       }
     } else {
       const rows = XLSX.utils.sheet_to_json(sheetObj, { defval: '' });
-      rows.forEach(r => {
+rows.forEach((r,index)=>{
         const code = String(pickField(r, ['품목코드', '제품코드', '상품코드', '코드']) || '').trim();
         const name = String(pickField(r, ['품   명', '품 명', '품명', '한글품명', '제품명', '상품명']) || '').trim();
         const spec = String(pickField(r, ['규   격', '규 격', '규격']) || '').trim();
@@ -3572,7 +3580,7 @@ function processStockUpload(sheetObj, fileName) {
           '00001.광주물류센터', '광주물류센터', '광주재고', '광주물류',
           '현재고', '재고수량', '재고량', '정상재고', '수량'
         ]);
-        const stockGj = parseStockNum(rawStock);
+const stockGj=preview?Math.round(sheetNumber(rawStock,(index+2)+'행 잘넷 재고')):parseStockNum(rawStock);
         const matchedMaster = findMatchingMaster(code, name);
 
         if (!matchedMaster) {
@@ -3594,7 +3602,7 @@ function processStockUpload(sheetObj, fileName) {
         }
       });
     }
-
+if(preview)return matchedMap.size?matchedMap.size+'개 품목 재고 갱신 · 미등록 '+skippedUnlistedCount+'행 제외 · 나머지 재고 유지':null;
     // 4. 제품리스트 등록 품목에 한해 기존 재고 유지 후 매칭된 품목의 [잘넷 새상품] 재고만 최신값으로 업데이트
     const nextStockByMasterKey = new Map();
     if (savedStockState && Array.isArray(savedStockState.items)) {
@@ -5630,4 +5638,121 @@ window.addEventListener('resize',layout);
 window.addEventListener('load',layout);
 new MutationObserver(layout).observe(document.head,{childList:true,subtree:true});
 show('write',false);layout()
-})();</script></body></html>
+})();</script><style>
+@layer sheetPaste{
+#sheetPaste{--sp-ink:#142942;--sp-edge:#ffffffcd;--sp-fill:#ffffff86;--sp-btn:#225bd5;--sp-error:#af173e;color:var(--sp-ink)!important;position:fixed!important;inset:0!important;margin:auto!important;width:min(610px,94vw)!important;max-height:calc(100dvh - 124px)!important;overflow:auto!important;background:linear-gradient(130deg,#f7fcfff7,#dcecffed 60%,#ddfcfbf2)!important;border:1px solid var(--sp-edge)!important;box-shadow:0 20px 80px #13294849,inset 0 1px white!important;backdrop-filter:blur(26px);border-radius:24px!important;padding:22px!important;text-align:left;box-sizing:border-box;font:500 13px/1.6 Pretendard,system-ui,sans-serif!important}
+#sheetPaste:not([open]){display:none!important}
+:is(.dark,.zalnet-dark) #sheetPaste{--sp-ink:#eff6ff;--sp-fill:#ffffff12;--sp-edge:#ffffff33;--sp-error:#ffa6ac;background:linear-gradient(135deg,#19243bf7,#19334df7)!important;color-scheme:dark}
+#sheetPaste::backdrop{background:#0b1e3b55;backdrop-filter:blur(6px)}
+#sheetPaste h2{font-size:19px!important;font-weight:750!important;margin:0 0 8px!important;color:inherit!important}
+#sheetPaste textarea{box-sizing:border-box!important;width:100%!important;height:clamp(130px,29vh,300px)!important;min-height:100px!important;padding:12px!important;margin:14px 0 6px!important;tab-size:14;white-space:pre;overflow:auto;resize:vertical!important;font:12px/1.65 Consolas,monospace!important}
+#sheetPaste :is(textarea,button){background:var(--sp-fill)!important;color:var(--sp-ink)!important;border:1px solid var(--sp-edge)!important;border-radius:14px!important}
+#sheetPaste footer{margin-top:16px!important;display:flex!important;position:static!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;background:none!important;padding:0!important}
+#sheetPaste button{height:36px!important;padding:0 17px!important;font:650 13px Pretendard,system-ui,sans-serif!important;cursor:pointer;border-radius:22px!important}
+#sheetPaste #spApply{background:var(--sp-btn)!important;color:white!important}
+#sheetPaste #spInfo{font-weight:650;overflow-wrap:anywhere}
+#sheetPaste #spInfo[data-error=true]{color:var(--sp-error)!important}
+#sheetPaste button:disabled{opacity:.5;cursor:default}
+#sheetPaste :focus-visible{outline:2px solid #409eff!important}
+}
+</style>
+<dialog id="sheetPaste" aria-labelledby="spTitle">
+<h2 id="spTitle"></h2><div id="spHint"></div>
+<textarea id="spText" aria-label="엑셀 표 붙여넣기" spellcheck="false" wrap="off" placeholder="엑셀에서 열 제목과 데이터 행을 복사한 뒤 여기에 붙여넣으세요 (Ctrl+V)"></textarea>
+<div id="spInfo" role="status"></div>
+<footer><button type="button" id="spCancel">취소</button><button type="button" id="spApply">표 확인</button></footer>
+</dialog>
+<script>
+(()=>{
+const by=id=>document.getElementById(id),box=by('sheetPaste'),area=by('spText'),info=by('spInfo'),apply=by('spApply'),cancel=by('spCancel');
+let kind,plan,busy=false;
+function check(ok,msg){if(!ok)throw new Error(msg)}
+function readTable(input){
+ const rows=[];let row=[],field='',quoted=false;
+ const text=input.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+ for(let i=0;i<=text.length;i++){
+  const c=text[i]??'\n';
+  if(quoted){
+   if(c!=='"')field+=c;
+   else if(text[i+1]==='"'){field+='"';i++}
+   else quoted=false;
+  }else if(c==='"'&&!field)quoted=true;
+  else if(c==='\t'||c==='\n'){
+   row.push(field.trim());field='';
+   if(c==='\n'){if(row.some(Boolean))rows.push(row);row=[]}
+  }else field+=c;
+ }
+ check(!quoted,'셀의 따옴표가 닫히지 않았습니다. 표 전체를 다시 복사해 주세요.');
+ check(rows.length>1&&rows.some(r=>r.length>1),'열 제목과 데이터 행을 포함해 엑셀에서 두 열 이상 복사해 주세요.');
+ return rows;
+}
+const clean=v=>String(v??'').replace(/\s/g,'');
+function number(v,label,optional=false){
+ let s=clean(v).replace(/[₩원]/g,'').replace(/^\((.*)\)$/,'-$1');
+ if(s==='-'||(!s&&optional))return 0;
+ check(/^[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/.test(s),label+' 값을 숫자로 확인해 주세요.');
+ const n=Number(s.replace(/,/g,''));check(Number.isFinite(n),label+' 값이 너무 큽니다.');return n;
+}
+function dateCell(v){
+ const d=clean(v).replace(/년|월/g,'-').replace(/일$/,'').replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3');
+ if(/^\d{5}$/.test(d))return Number(d);
+ return d;
+}
+function validDay(s){const d=new Date(s+'T00:00:00Z');return !isNaN(+d)&&d.toISOString().slice(0,10)===s}
+window.sheetNumber=(v,label)=>{if(!/^[-+]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:[.][0-9]+)?$/.test(String(v).trim())&&v!=="-")throw Error(label+" 값을 숫자로 확인해 주세요.");return number(v,label)};window.sheetValidDay=validDay;
+const makeSheet=rows=>XLSX.utils.aoa_to_sheet(rows);
+function prepare(kind,rows){
+
+ const h=rows.slice(0,10).findIndex(row=>row.some(v=>/^(품목코드|제품코드|상품코드|코드|품명|한글품명|제품명|상품명)$/.test(clean(v))));
+ check(h>=0,'품목코드 또는 품명 열이 필요합니다.');
+ rows=rows.slice(h);const header=rows[0].map(clean);
+ if(kind==='out'){
+  const list=XLSX.utils.sheet_to_json(makeSheet(rows),{defval:''});
+  for(const r of list)for(const key of Object.keys(r)){
+  if(/^(출고일자|납품일자|납품일|일자|거래일자|판매일자|출고일|날짜|년월)$/.test(clean(key)))r[key]=dateCell(r[key]);
+  if(/^(출고수량|납품수량|판매수량|수량|출고량|매출수량|\d{1,2}월(출고)?)$/.test(clean(key))&&r[key]!=='')r[key]=number(r[key],key);
+ }
+ const mode=by('outUploadMode').value,year=by('yearSelect').value||'2026';
+  const result=processOutUpload(list,'표 붙여넣기',true);
+  check(result,'유효한 출고일자와 출고수량 또는 월별 수량을 확인해 주세요.');
+  const how=mode==='ADD_SUM'?'기존 수량에 더합니다.':mode==='REPLACE_ALL'?'기존 출고 내역 전체를 교체합니다.':'해당 기간을 덮어씁니다.';
+  return {summary:result+' · '+how,commit:()=>{check(mode===by('outUploadMode').value&&year===(by('yearSelect').value||'2026'),'출고 설정이 변경되었습니다. 표를 다시 확인해 주세요.');processOutUpload(list,'표 붙여넣기');rebuildFromSavedData()}}
+ }
+ check(masterProducts.length,'제품 목록을 먼저 등록해 주세요.');
+ if(header.includes('잘넷')&&header.includes('벤타코리아')){
+   const z=header.indexOf('잘넷');
+   check(rows.slice(1,4).some(r=>r.slice(z).some(x=>clean(x)==='새상품')),'잘넷 새상품 열이 있는 머리글까지 포함해 주세요.');
+ }
+ const sheet=makeSheet(rows),summary=processStockUpload(sheet,'표 붙여넣기',true);
+ check(summary,'등록된 제품과 일치하는 재고가 없습니다.');
+ return {summary,commit:()=>{processStockUpload(sheet,'표 붙여넣기');rebuildFromSavedData()}};
+}
+const config={"out":["출고 내역","품목코드 또는 품명과 출고일자·출고수량을 복사하세요. 월별 표는 선택한 연도에 반영됩니다."],"stock":["잘넷 재고","품목코드 또는 품명과 잘넷 재고를 복사하세요. 통합 재고표는 새상품까지 머리글을 모두 포함하세요."]};
+function reset(){
+ plan=null;apply.textContent='표 확인';info.dataset.error='false';info.textContent='표를 확인한 뒤 반영할 수 있습니다.';
+}
+window.openSheetPaste=key=>{
+ kind=key;const [title,hint]=config[key];
+ by('spTitle').textContent=title+' · 엑셀 표 붙여넣기';by('spHint').textContent=hint;
+ reset();area.value='';box.showModal();area.focus();
+};
+area.oninput=reset;
+cancel.onclick=()=>box.close();
+box.oncancel=e=>{if(busy)e.preventDefault()};
+box.onclose=()=>{area.value='';plan=null};
+box.addEventListener('keydown',e=>e.stopPropagation());
+apply.onclick=async()=>{
+ if(busy)return;
+ try{
+  if(!plan){
+   plan=prepare(kind,readTable(area.value));
+   info.dataset.error='false';info.textContent=plan.summary;apply.textContent='반영하기';return;
+  }
+  busy=apply.disabled=cancel.disabled=area.readOnly=true;
+  await plan.commit();box.close();
+ }catch(e){reset();info.dataset.error='true';info.textContent=e.message||'표를 처리하지 못했습니다.'}
+ finally{busy=apply.disabled=cancel.disabled=area.readOnly=false}
+};
+})();
+</script>
+</body></html>
