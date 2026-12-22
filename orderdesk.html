@@ -62,7 +62,7 @@ setTimeout(reveal, 700);
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OrderDesk · 발주 관리 V4.6</title>
+  <title>OrderDesk · 발주 관리 V4.7</title>
   <link id="zalnet-font-jbmono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -135,7 +135,7 @@ body{display:flex;flex-direction:column}
 #odTools{display:grid;gap:6px}
 #odTools small{margin:5px 0 0}
 #odTools :is(button,label){display:flex;align-items:center;gap:7px;font-size:12px;font-weight:620;padding:0 10px;height:34px;border-radius:14px;background:var(--panel);border:1px solid var(--rim);cursor:pointer;white-space:nowrap}
-#odTools .od-paste,#odTools label,#odSummary,.od-buttons>button,.od-batch summary,#odBoardPanel button:not(.od-track button,.absolute),#odFilter button:not(.od-track button,.absolute),#odSettings button{background:var(--face)!important;color:var(--ink)!important;border:1px solid var(--rim)!important;box-shadow:var(--shade)!important;border-radius:30px!important;min-height:34px;font:650 12px Pretendard,system-ui;padding:6px 12px;cursor:pointer}
+#odTools .od-paste,#odTools label,#odSummary,.od-buttons>button,.od-batch summary,#odBoardPanel button:not(.od-track button,.absolute,td button),#odFilter button:not(.od-track button,.absolute),#odSettings button{background:var(--face)!important;color:var(--ink)!important;border:1px solid var(--rim)!important;box-shadow:var(--shade)!important;border-radius:30px!important;min-height:34px;font:650 12px Pretendard,system-ui;padding:6px 12px;cursor:pointer}
 #odTools label{height:34px}
 #odTools b,#odTools label svg:last-of-type{margin-left:auto;color:var(--accent)}
 #odTools svg,main svg,dialog svg{height:16px;width:16px;flex:none}
@@ -169,9 +169,8 @@ body{display:flex;flex-direction:column}
 
 
 #odInventory{overflow:hidden;padding:0}
-#odInventory:has(#inventoryTableBody td[colspan="25"]:only-child) thead{display:none}
-#odShell #inventoryTableHead th,#odShell #activeOrdersBody th{background:#eef7ffed;color:var(--muted);backdrop-filter:blur(14px)}
-#odShell #inventoryTableFoot td{background:#233e56}
+#odInventory:has(#inventoryTableBody td[colspan="26"]:only-child) thead{display:none}
+#odShell #inventoryTableHead th,#odShell #activeOrdersBody th{background:#eef7ffed;color:var(--muted)}
 #odInfo{color:var(--muted);padding:9px 14px}
 #odBoardPanel .od-track span,#batchTargetBadge{background:var(--panel);color:var(--muted);border-radius:16px;border:0}
 #odShell #activeOrdersSummaryText{color:var(--muted)}
@@ -192,8 +191,8 @@ body{display:flex;flex-direction:column}
 #odBoardPanel #activeOrdersBody{padding:0;background:transparent!important}
 #odBoardPanel #activeOrdersBody>div{border-radius:14px;border-color:var(--rim);background:var(--panel)}
 #odFilter .od-buttons button>span:has(svg){display:inline-flex;align-items:center;gap:6px}
-#odSettings label,#odInventory td[colspan="25"] :is(button,label){border-radius:30px;background:var(--lens);border:1px solid var(--rim);box-shadow:var(--shade);color:var(--accent)}
-#odInventory td[colspan="25"]>div{background:transparent;border:0;padding:10px}
+#odSettings label,#odInventory td[colspan="26"] :is(button,label){border-radius:30px;background:var(--lens);border:1px solid var(--rim);box-shadow:var(--shade);color:var(--accent)}
+#odInventory td[colspan="26"]>div{background:transparent;border:0;padding:10px}
 #odInventory :is(input,button){border-radius:10px}
 #odShell #odFilters button{white-space:nowrap}
 #odRail .od-track{flex-shrink:0}
@@ -201,7 +200,7 @@ body{display:flex;flex-direction:column}
 body .fixed.inset-0>div{overflow:auto}
 </style><script src="https://unpkg.com/lucide@latest"></script>
 
-<style></style><style>
+<style>
 input[type=number]{appearance:textfield}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 #odBase #safetyDaysInput{width:28px;padding:0;text-align:center}
@@ -219,13 +218,124 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 #odBulk,#odFilter .od-bar+.od-bar,#odCriteria+.od-bar{margin-top:8px}
 #odFilters button{border:0!important}
 #odShell #odInventory .od-qty{position:relative;display:inline-flex;align-items:center;vertical-align:middle}
-#odShell #odInventory .od-qty input{width:94px;padding:4px 28px 4px 6px;height:36px;border-radius:13px}
+#odShell #odInventory .od-qty input{width:91px;padding:4px 28px 4px 6px;font-weight:700}
 .od-qty>div{position:absolute;right:3px;display:grid;gap:1px}
-#odShell #odInventory .od-step{display:grid;place-items:center;width:22px;height:15px;padding:0;min-height:0;font-size:0;background:var(--face);border:1px solid var(--rim);border-radius:9px;color:var(--muted)}
+#odShell #odInventory .od-step{display:grid;place-items:center;width:22px;height:15px;padding:0;min-height:0;font-size:0;background:none;border:none;border-radius:9px;color:var(--muted)}
 .od-qty .od-step:before{content:"";width:6px;height:6px;border-top:1.6px solid currentColor;border-left:1.6px solid currentColor;transform:translateY(1px) rotate(45deg)}
 .od-qty .od-step:last-child:before{transform:translateY(-1px) rotate(225deg)}
-#odShell #odInventory .od-step:hover{color:var(--accent)}
 #odInventory .sticky-col-name{max-width:310px;white-space:normal;overflow-wrap:anywhere}
+/* Shared order grids */
+#odShell{
+  --od-paper:#f8fcff99;--od-row:#f9fcff50;--od-hot:#fff9;--od-selected:#d6f6f4;
+  --od-sticky:#f2f8ff;--od-field:#ffffffa1;--od-edge:#6d91ad42;
+  --od-good:#06715c;--od-blue:#2356b7;--od-warn:#ad4007;--od-bad:#be2340;
+}
+.dark #odShell{
+  --od-paper:#101f39ad;--od-row:#d3e8ff08;--od-hot:#91bfff21;--od-selected:#17464d;
+  --od-sticky:#1b2c47;--od-field:#afcaff16;--od-edge:#c1dcff30;
+  --od-good:#64e8c0;--od-blue:#9cc2ff;--od-warn:#ffbe7d;--od-bad:#ff99a8;
+}
+#odRail .od-nav b{min-width:21px;line-height:17px;text-align:center;font-variant-numeric:tabular-nums}
+#odInventory .table-container,#odBoardPanel #activeOrdersBody>.overflow-x-auto{
+  background:var(--od-paper)!important;scrollbar-color:var(--od-edge) transparent;scrollbar-width:thin;
+}
+#odShell :is(#odInventory,#activeOrdersBody) table{
+  border-collapse:separate;border-spacing:0;font-size:12px;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink)
+}
+#odShell :is(#inventoryTableHead,#activeOrdersBody thead) th{
+  font-size:12px;font-weight:700;height:40px;padding:8px;color:var(--muted);border-bottom:1px solid var(--line);backdrop-filter:none;background:var(--od-sticky)!important;box-shadow:none
+}
+#odShell :is(#inventoryTableHead,#activeOrdersBody thead) th[onclick]:hover{color:var(--accent)!important}
+#odShell :is(#inventoryTableBody,#activeOrdersBody tbody) tr{
+  background:transparent!important;transition:none
+}
+#odShell :is(#inventoryTableBody,#activeOrdersBody tbody) tr:nth-child(even){background:var(--od-row)!important}
+#odShell :is(#inventoryTableBody,#activeOrdersBody tbody) td:not([colspan]){
+  background:transparent!important;color:var(--ink);border-width:0 0 1px;border-style:solid;padding:7px 8px;height:54px;vertical-align:middle
+}
+#odShell :is(#inventoryTableBody,#activeOrdersBody tbody) tr:is(:hover,:focus-within){background:var(--od-hot)!important}
+#odShell #inventoryTableBody tr:has(input:checked){background:var(--od-selected)!important}
+#odShell #inventoryTableBody .sticky-col-name:not([colspan]){background:var(--od-sticky)!important;box-shadow:1px 0 var(--line)}
+#odShell #inventoryTableBody tr:is(:hover,:focus-within,:has(input:checked)) .sticky-col-name{background:var(--od-selected)!important}
+#odInventory input[type=checkbox]{accent-color:#0f8076;width:14px;height:14px;vertical-align:middle;cursor:pointer}
+#odShell :is(#inventoryTableBody,#activeOrdersBody tbody) .od-mfg>span{
+  background:var(--panel)!important;border-color:var(--rim)!important;color:var(--ink)!important;font-weight:600;width:max-content;max-width:110px;white-space:normal;overflow-wrap:anywhere;padding:3px 8px
+}
+#odShell .od-item{font-weight:700;color:var(--ink);text-align:left;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+#odShell .od-item:hover{color:var(--accent);text-decoration:underline}
+#odShell .od-code,#odShell .od-note{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:2px}
+#odShell .od-note{white-space:normal;max-width:124px;text-align:center;text-wrap:pretty}
+#odInventory .od-daily{color:var(--od-blue)!important;font-weight:700}
+#odInventory .od-muted{color:var(--muted)!important}
+#odInventory .od-urgent{color:var(--od-bad)!important;font-weight:650}
+#odShell #odInventory :is(.od-qty input,.balju-date-input){
+  background:var(--od-field)!important;border:1px solid var(--od-edge)!important;border-radius:11px!important;box-shadow:inset 0 1px 2px #1343690b!important;
+  height:34px;font-size:12px;color:var(--ink)!important;font-variant-numeric:tabular-nums
+}
+#odShell #odInventory .balju-date-input{width:124px;padding:0 7px}
+#odShell #odInventory .od-qty .od-step:hover{color:var(--accent);background:var(--lens)!important}
+#odShell #odInventory input.ring-2{border-color:var(--od-warn)!important}
+#odShell #odInventory :is(input,button):focus-visible,#odShell #activeOrdersBody button:focus-visible{outline:2px solid var(--accent)!important;outline-offset:1px}
+#odShell #odInventory .od-action,#odShell #odBoardPanel #activeOrdersBody td .od-management button{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:4px 9px;
+  border-radius:20px!important;color:var(--ink)!important;font:650 11.5px/1.35 Pretendard,system-ui,sans-serif;
+  background:var(--face)!important;border:1px solid var(--rim)!important;box-shadow:0 1px 4px #153d6317!important;white-space:nowrap
+}
+#odShell #odInventory .od-action:hover,#odShell #odBoardPanel #activeOrdersBody td .od-management button:hover{border-color:var(--accent)!important;background:var(--lens)!important}
+#odShell #odInventory .od-hist{min-width:69px;min-height:30px}
+.od-hist small{color:var(--accent);font-size:11px}
+.od-hist svg{width:13px;height:13px;color:var(--muted)}
+#odShell #odInventory .od-add{padding-inline:7px;color:var(--od-blue)!important}
+#odShell #odInventory .od-apply{color:var(--accent)!important;min-height:23px;padding:2px 9px;margin-top:3px}
+.od-recommend{font-weight:750;font-size:13px}
+.od-recommend small{font-size:11px;font-weight:550;color:var(--muted)}
+.od-pill{
+  --tone:var(--muted);display:inline-flex;justify-content:center;align-items:center;gap:6px;
+  font-weight:700;font-size:11.5px;white-space:nowrap;line-height:16px;padding:5px 10px;border-radius:22px;
+  background:color-mix(in srgb,var(--tone) 10%,var(--od-field));color:var(--tone);
+}
+.od-pill:before{content:"";border-radius:50%;background:currentColor;width:6px;height:6px;flex:none}
+.od-pill[data-kind=SAFE]{--tone:var(--od-good)}
+.od-pill[data-kind=TRANSIT]{--tone:var(--od-blue)}
+.od-pill[data-kind=URGENT]{--tone:var(--od-bad)}
+.od-pill[data-kind=DELAY]{--tone:var(--od-warn)}
+#odShell :is(#inventoryTableFoot,#activeOrdersBody tfoot) tr{background:none!important}
+#odShell :is(#inventoryTableFoot,#activeOrdersBody tfoot) td{font-weight:700;background:var(--od-sticky)!important;color:var(--ink)!important;border-top:1px solid var(--line);padding:10px 8px;white-space:nowrap}
+#odShell #inventoryTableFoot td:first-child{color:var(--accent)!important}
+#odShell #activeOrdersBody .od-product{min-width:150px;max-width:240px;white-space:normal;overflow-wrap:anywhere}
+#odShell #activeOrdersBody .od-when{display:block;margin:2px auto 0;font-size:11px;color:var(--accent);font-weight:700}
+#odShell #activeOrdersBody .od-when.late,#odShell #odBoardPanel #activeOrdersBody td .od-management button.od-danger{color:var(--od-bad)!important}
+#odShell #odBoardPanel #activeOrdersBody td .od-management button.od-receive{color:var(--od-good)!important}
+#odShell #activeOrdersBody .od-management{display:flex;justify-content:center;align-items:center;gap:5px}
+#odShell #activeOrdersSummaryText b{color:var(--accent)!important}
+#odFilterCount:not(:empty){color:var(--accent);font-size:11px;background:var(--face);border-radius:12px;padding:0 6px}
+#odShell .od-memo{color:var(--accent);font-weight:600}
+#odShell .od-memo:hover{text-decoration:underline}
+#odShell #activeOrdersBody .od-product .od-item{display:block;white-space:normal;max-width:230px}
+@media(max-width:1680px){
+  #odShell :is(#inventoryTableHead,#activeOrdersBody thead) th,#odShell :is(#inventoryTableBody,#activeOrdersBody tbody) td:not([colspan]),#odShell #inventoryTableFoot td{padding-inline:5px}
+  #odShell #odInventory .sticky-col-name{min-width:162px;max-width:216px}
+}
+@media(max-width:1610px){
+  #odShell #odInventory .od-qty input{width:80px;padding-right:24px;padding-left:3px}
+  #odShell #odInventory .balju-date-input{width:111px;padding-inline:4px;font-size:11px}
+  #odShell #odInventory .od-hist{min-width:56px;padding-inline:6px}
+  #odShell #odInventory .od-hist svg{display:none}
+  #odShell #odInventory .od-recommend small{font-size:10px}
+  #odShell #odInventory .od-recommend{font-size:12px}
+  #odShell #odInventory .od-add{padding-inline:5px}
+  #odShell #odInventory .od-pill{padding-inline:7px}
+  #odShell #odInventory .od-mfg>span{padding-inline:4px}
+  #odShell #odInventory .od-item{font-size:12px}
+  #odShell :is(#inventoryTableHead th,#inventoryTableBody td:not([colspan]),#inventoryTableFoot td){padding-inline:4px}
+  #odShell #odInventory .od-mfg>span{gap:4px}
+  #odShell #odInventory .od-recommend{display:inline-flex;gap:3px;align-items:baseline}
+  #odShell #odInventory .od-apply{display:flex;margin-left:auto}
+}
+@media(max-width:640px){
+  #odShell #odInventory .sticky-col-name{min-width:144px;max-width:164px;left:auto}
+}
+
 </style></head>
 <body>
   
@@ -247,7 +357,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <div id="odShell" data-page="write"><aside id="odRail">
 <div class="od-brand"><strong>Order<span>Desk</span></strong><button id="odFold" aria-label="사이드바 접기" aria-expanded="true"><i data-lucide="menu"></i></button></div>
 <small>워크스페이스</small><div id="odLens"></div>
-<button class="od-nav" data-view="write" aria-label="발주서 작성"><i data-lucide="file-pen-line"></i><span>발주서 작성</span></button><button class="od-nav" data-view="board" aria-label="발주 현황"><i data-lucide="clipboard-list"></i><span>발주 현황</span><b id="odCount">0</b></button>
+<button class="od-nav" data-view="write" aria-label="발주서 작성"><i data-lucide="file-pen-line"></i><span>발주서 작성</span></button><button class="od-nav" data-view="board" aria-label="발주 현황"><i data-lucide="clipboard-list"></i><span>발주 현황</span><b id="odCount" hidden>0</b></button>
 <div class="od-space"></div>
 <div id="odTools"><small>업무 현황</small>
 <button onclick="orderView('write');setStatusFilter('URGENT')" aria-label="발주 필요"><i data-lucide="triangle-alert"></i><span>발주 필요</span><b id="odUrgent">0건</b></button>
@@ -343,7 +453,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
               <option value="2026" selected>2026년</option>
               <option value="2027">2027년</option>
             </select>
-<button class="od-more" aria-controls="odCriteria" aria-expanded="false"><i data-lucide="sliders-horizontal"></i>상세 필터 · 계산 기준<span id="odCount"></span></button>
+<button class="od-more" aria-controls="odCriteria" aria-expanded="false"><i data-lucide="sliders-horizontal"></i>상세 필터 · 계산 기준<span id="odFilterCount"></span></button>
 <button onclick="resetAllTableFilters()" title="필터 초기화" aria-label="필터 초기화"><i data-lucide="rotate-ccw"></i></button>
 <div class="od-buttons">          <button type="button" onclick="openPoModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow-sm flex items-center gap-1.5 transition">
             <span><i data-lucide="file-spreadsheet"></i> 발주서 엑셀</span>
@@ -496,7 +606,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
         <table class="w-full text-left border-collapse text-xs">
           <thead id="inventoryTableHead">
             <tr class="border-b border-slate-200 text-slate-600 font-bold whitespace-nowrap">
-              <th class="p-2 text-center w-8"><input type="checkbox" id="checkAll" onchange="toggleSelectAll(this)"></th>
+              <th class="p-2 text-center w-8"><input type="checkbox" id="checkAll" aria-label="조회 품목 전체 선택" onchange="toggleSelectAll(this)"></th>
 
               <th class="p-2">제조사</th>
               <th class="p-2 min-w-[220px] sticky-col-name">품목명 / 코드</th>
@@ -542,7 +652,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
               <th onclick="openColumnBatchModal('REC_TO_ORDER')" class="p-2 text-right bg-amber-50/90 hover:bg-amber-100 text-amber-900 font-extrabold cursor-pointer transition select-none group" title="클릭하면 추천발주 수량(또는 박스배수)을 발주 수량으로 일괄 반영합니다">
                 <span class="inline-flex items-center justify-end gap-1 group-hover:underline">추천발주 수량</span>
               </th>
-              <th class="p-2 text-center">상태 및 관리</th>
+<th class="p-2 text-center">발주 상태</th><th class="p-2 text-center">발주 이력</th>
             </tr>
           </thead>
           <tbody id="inventoryTableBody" class="divide-y divide-slate-200"></tbody>
@@ -1488,7 +1598,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     const clickAttr = clickable ? `onclick="filterByManufacturerQuick('${safeLabel}')" title="클릭 시 [${label}] 제조사 필터링 (왼쪽 컬러점 ● 클릭 시 색상 변경)"` : '';
     const dotClickAttr = `onclick="event.stopPropagation(); openMfgColorModal('${safeLabel}')" title="[${label}] 컬러칩 색상 변경하기"`;
     const cursorCls = clickable ? 'cursor-pointer hover:brightness-95' : '';
-    const html = `<span ${clickAttr} style="${st.badgeStyle}" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${cursorCls} transition shadow-2xs"><span ${dotClickAttr} style="${st.dotStyle}" class="w-2.5 h-2.5 rounded-full shrink-0 cursor-pointer ring-1 ring-black/15 hover:scale-125 transition"></span><span>${label}</span></span>`;
+    const html = `<span ${clickAttr} style="${st.badgeStyle}" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${cursorCls} transition shadow-2xs"><span ${dotClickAttr} style="${st.dotStyle}" class="w-2.5 h-2.5 rounded-full shrink-0 cursor-pointer ring-1 ring-black/15 hover:scale-125 transition"></span><span>${escapeHtml(label)}</span></span>`;
     _mfgBadgeCache[cacheKey] = html;
     return html;
   }
@@ -4198,7 +4308,10 @@ subtotalEl.classList.add('hidden');
     const delayed=allOrderEntries.filter(item=>item.entDelayed);
     const received=historyList.filter(h=>h.status==='RECEIVED');
     const count=allOrderEntries.length;
-    $id('odCount').textContent=count;
+    const boardCount = $id('odCount');
+    boardCount.hidden = count === 0;
+    boardCount.textContent = count.toLocaleString('ko-KR');
+    boardCount.parentElement.setAttribute('aria-label', '발주 현황, 진행 중 ' + count + '건');
     $id('odWaiting').textContent=count+'건';
     $id('odUrgent').textContent=urgentCnt+'건';
     const fmt=n=>Number(n).toLocaleString('ko-KR');
@@ -4258,7 +4371,7 @@ subtotalEl.classList.add('hidden');
                 <tr class="bg-slate-200 text-slate-950 font-extrabold border-b-2 border-slate-400 whitespace-nowrap select-none">
                   <th class="p-2.5">품목코드</th>
                   <th onclick="toggleActiveOrderHeaderSort('MFG')" class="p-2.5 hover:bg-slate-300 cursor-pointer transition">제조사 ↕</th>
-                  <th onclick="toggleActiveOrderHeaderSort('NAME')" class="p-2.5 hover:bg-slate-300 cursor-pointer transition">품목명 / 규격 (클릭시 품목별 상세이력) ↕</th>
+                  <th onclick="toggleActiveOrderHeaderSort('NAME')" class="p-2.5 hover:bg-slate-300 cursor-pointer transition">품목명 / 규격 ↕</th>
                   <th class="p-2.5 text-center bg-indigo-100 text-indigo-950">발주차수</th>
                   <th class="p-2.5 text-center">담당자</th>
                   <th class="p-2.5 text-center">상태 구분</th>
@@ -4266,7 +4379,7 @@ subtotalEl.classList.add('hidden');
                   <th onclick="toggleActiveOrderHeaderSort('ORDER_DATE')" class="p-2.5 hover:bg-slate-300 text-center cursor-pointer transition">발주일자 ↕</th>
                   <th class="p-2.5 text-center">입고예정일</th>
                   <th onclick="toggleActiveOrderHeaderSort('ETA')" class="p-2.5 hover:bg-slate-300 text-center cursor-pointer transition">실제입고일 ↕</th>
-                  <th class="p-2.5 text-center">실제 소요일 (설정 리드타임 대비)</th>
+                  <th class="p-2.5 text-center">소요일 / 차이</th>
                   <th class="p-2.5">비고 (메모)</th>
                   <th class="p-2.5 text-center">관리</th>
                 </tr>
@@ -4276,28 +4389,28 @@ subtotalEl.classList.add('hidden');
                   <tr><td colspan="13" class="p-6 text-center text-slate-400">검색 조건에 일치하는 발주 이력이 없습니다.</td></tr>
                 ` : filteredHist.map((h, hIdx) => `
                   <tr class="odd:bg-white even:bg-slate-50/90 hover:bg-indigo-50/50 transition whitespace-nowrap">
-                    <td class="p-2.5 font-mono text-slate-600 font-semibold">${h.code}</td>
-                    <td class="p-2.5">${renderManufacturerBadge(h.manufacturer)}</td>
-                    <td class="p-2.5 font-extrabold text-slate-900">
-                      <span onclick="openProductHistoryModal('${h.code}')" class="hover:text-indigo-700 hover:underline cursor-pointer" title="클릭하여 이 품목의 전체 발주이력 타임라인 열기">${escapeHtml(h.name)}</span>
-                      <span class="text-slate-400 font-normal">(${h.spec || '-'})</span>
+                    <td class="p-2.5 font-mono text-slate-600 font-semibold">${escapeHtml(h.code)}</td>
+                    <td class="od-mfg">${renderManufacturerBadge(h.manufacturer)}</td>
+                    <td class="od-product">
+                      <button type="button" onclick="openProductHistoryModal('${h.code}')" class="od-item">${escapeHtml(h.name)}</button>
+<span class="od-code">${escapeHtml(h.spec || "-")}</span>
                     </td>
                     <td class="p-2.5 text-center">
                       <span class="inline-block bg-indigo-100 text-indigo-900 border border-indigo-300 font-extrabold px-2 py-0.5 rounded-md text-[11px]">${escapeHtml(formatBatchSeqLabel(h.batchSeqLabel,h.orderDate,1))}</span>
                     </td>
-                    <td class="p-2.5 text-center font-semibold text-slate-700">${h.manager || '-'}</td>
-                    <td class="p-2.5 text-center">${renderHistoryStatusBadge(h.status)}</td>
+                    <td class="p-2.5 text-center font-semibold text-slate-700">${escapeHtml(h.manager || "-")}</td>
+<td class="text-center"><span class="od-pill" data-kind="${h.status==="RECEIVED"?"SAFE":h.status==="CANCELED"?"CANCELED":"TRANSIT"}">${h.status==="RECEIVED"?"입고 완료":h.status==="CANCELED"?"발주 취소":"발주 진행"}</span></td>
                     <td class="p-2.5 text-right font-extrabold text-slate-900 bg-amber-50/60">${(h.qty || 0).toLocaleString()}개</td>
                     <td class="p-2.5 text-center font-semibold text-slate-700">${h.orderDate || '-'}</td>
                     <td class="p-2.5 text-center text-slate-600">${h.etaDate || '-'}</td>
                     <td class="p-2.5 text-center font-extrabold ${h.receivedDate ? 'text-emerald-700' : 'text-slate-400'}">${h.receivedDate || (h.status === 'ACTIVE' ? '입고대기' : '-')}</td>
                     <td class="p-2.5 text-center">${renderLeadTimeDiffBadge(h.plannedLeadTimeDays, h.actualLeadTimeDays)}</td>
-                    <td class="p-2.5 max-w-[200px] truncate text-slate-700" title="${(h.memo || '').replace(/"/g, '&quot;')}">${h.memo ? `📝 ${h.memo}` : '<span class="text-slate-300">-</span>'}</td>
-                    <td class="p-2.5 text-center space-x-1 whitespace-nowrap">
-                      <button type="button" onclick="openProductHistoryModal('${h.code}')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-2 py-1 rounded font-bold text-[11px] transition" title="해당 품목 발주이력 상세 타임라인 보기">품목이력</button>
-                      <button type="button" onclick="openProductHistoryModal('${h.code}', '${h.id}')" class="bg-slate-200 hover:bg-blue-600 text-slate-700 hover:text-white px-2 py-1 rounded font-bold text-[11px] transition">✏️ 수정</button>
-                      <button type="button" onclick="deletePhHistoryRecord('${h.id}')" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 px-2 py-1 rounded font-bold text-[11px] transition">삭제</button>
-                    </td>
+                    <td class="p-2.5 max-w-[200px] truncate text-slate-700" title="${escapeHtml(h.memo)}">${h.memo ? escapeHtml(h.memo) : '<span class="text-slate-300">-</span>'}</td>
+<td><div class="od-management">
+                      <button type="button" onclick="openProductHistoryModal('${h.code}')" title="해당 품목 발주이력 상세 타임라인 보기">품목이력</button>
+                      <button type="button" onclick="openProductHistoryModal('${h.code}', '${h.id}')">수정</button>
+                      <button type="button" onclick="deletePhHistoryRecord('${h.id}')" class="od-danger">삭제</button>
+</div></td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -4364,7 +4477,7 @@ summaryTextEl.textContent='진행 중인 발주가 없습니다.';
                 <th onclick="toggleActiveOrderHeaderSort('QTY')" class="p-2.5 bg-amber-300 hover:bg-amber-400 text-slate-950 font-extrabold text-right cursor-pointer transition" title="클릭하여 발주수량순 정렬">발주 수량(개) ↕</th>
                 <th onclick="toggleActiveOrderHeaderSort('ORDER_DATE')" class="p-2.5 bg-slate-200 hover:bg-slate-300 text-slate-950 font-extrabold text-center cursor-pointer transition" title="클릭하여 발주일자순 정렬">발주일자 ↕</th>
                 <th onclick="toggleActiveOrderHeaderSort('ETA')" class="p-2.5 bg-slate-200 hover:bg-slate-300 text-slate-950 font-extrabold text-center cursor-pointer transition" title="클릭하여 입고예정일순 정렬">입고예정일 ↕</th>
-                <th class="p-2.5 bg-slate-200 text-slate-950 font-extrabold text-right">품목 총가용재고</th>
+                <th class="p-2.5 bg-slate-200 text-slate-950 font-extrabold text-right">가용 재고</th>
                 <th onclick="toggleActiveOrderHeaderSort('DEPLETION')" class="p-2.5 bg-slate-200 hover:bg-slate-300 text-slate-950 font-extrabold text-center cursor-pointer transition" title="클릭하여 예상소진일순 정렬">예상 소진일 ↕</th>
                 <th class="p-2.5 bg-slate-200 text-slate-950 font-extrabold">비고 (메모)</th>
                 <th class="p-2.5 bg-slate-200 text-slate-950 font-extrabold text-center">관리</th>
@@ -4379,18 +4492,18 @@ summaryTextEl.textContent='진행 중인 발주가 없습니다.';
                 const itemBatchLabel=formatBatchSeqLabel(item.entry&&item.entry.batchSeqLabel,item.entry&&item.entry.orderDate,item.batchSeq);
 const seqBadge=`<span class="inline-block bg-indigo-100 text-indigo-900 border border-indigo-300 text-[11px] font-extrabold px-2 py-0.5 rounded-md">${escapeHtml(itemBatchLabel)}</span>`;
                 const memoDisplay = ent.memo
-                  ? `<span onclick="openOrderMemoModal('${r.code}', '${ent.id}')" class="inline-flex items-center gap-1 bg-yellow-50 hover:bg-yellow-100 text-yellow-950 border border-yellow-300 px-2 py-0.5 rounded font-semibold cursor-pointer max-w-[200px] truncate" title="${ent.memo.replace(/"/g, '&quot;')}">📝 ${escapeHtml(ent.memo)}</span>`
-                  : `<span onclick="openOrderMemoModal('${r.code}', '${ent.id}')" class="text-slate-400 hover:text-slate-600 cursor-pointer text-[11px] underline">메모 입력...</span>`;
+                  ? `<button type="button" onclick="openOrderMemoModal('${r.code}', '${ent.id}')" class="od-memo inline-block max-w-[160px] truncate" title="${escapeHtml(ent.memo)}">${escapeHtml(ent.memo)}</button>`
+                  : `<button type="button" onclick="openOrderMemoModal('${r.code}', '${ent.id}')" class="od-memo">+ 메모</button>`;
                 return `
                   <tr class="odd:bg-white even:bg-slate-50/90 hover:bg-amber-50/70 transition whitespace-nowrap">
-                    <td class="p-2.5 font-mono text-slate-600 font-semibold">${r.code}</td>
-                    <td class="p-2.5">${renderManufacturerBadge(r.manufacturer)}</td>
-                    <td class="p-2.5 font-extrabold text-slate-900">
-                      <span onclick="openProductOrderDetailModal('${r.code}')" class="hover:text-indigo-700 hover:underline cursor-pointer" title="클릭하여 [${r.name}] 차수별 발주 상세·추가발주·이력 팝업 열기">${escapeHtml(r.name)}</span>
-                      <span class="text-slate-500 font-normal">(${r.spec})</span>
+                    <td class="p-2.5 font-mono text-slate-600 font-semibold">${escapeHtml(r.code)}</td>
+                    <td class="od-mfg">${renderManufacturerBadge(r.manufacturer)}</td>
+                    <td class="od-product">
+                      <button type="button" onclick="openProductOrderDetailModal('${r.code}')" class="od-item">${escapeHtml(r.name)}</button>
+<span class="od-code">${escapeHtml(r.spec || "-")}</span>
                     </td>
                     <td class="p-2.5 text-center bg-indigo-50/40">${seqBadge}</td>
-                    <td class="p-2.5 text-center font-semibold text-slate-700">${r.manager}</td>
+                    <td class="p-2.5 text-center font-semibold text-slate-700">${escapeHtml(r.manager || "-")}</td>
                     <td class="p-2.5 text-right font-bold text-slate-700">${r.stock_gj.toLocaleString()}개</td>
                     <td class="p-2.5 text-right font-extrabold text-amber-950 bg-amber-100/70 text-sm">
                       ${ent.qty.toLocaleString()}개
@@ -4399,16 +4512,16 @@ const seqBadge=`<span class="inline-block bg-indigo-100 text-indigo-900 border b
                     <td class="p-2.5 text-center font-medium text-slate-700">${ent.orderDate || '-'}</td>
                     <td class="p-2.5 text-center">
                       <span class="font-semibold text-slate-800">${ent.etaDate || '미지정'}</span>
-                      <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-bold ${item.entDelayed ? 'bg-red-600 text-white' : 'bg-amber-100 text-amber-900 border border-amber-300'}">${item.entDdayStr}</span>
+<span class="od-when ${item.entDelayed ? "late" : ""}">${item.entDdayStr}</span>
                     </td>
                     <td class="p-2.5 text-right font-extrabold text-emerald-700 bg-emerald-50/50">${r.totalAvailable.toLocaleString()}개</td>
                     <td class="p-2.5 text-center font-semibold text-slate-700">${r.depletionDateStr}</td>
                     <td class="p-2.5">${memoDisplay}</td>
                     <td class="p-2.5 text-center whitespace-nowrap">
-                      <div class="inline-flex items-center justify-center gap-1">
-                        <button type="button" onclick="markOrderReceived('${r.code}', '${ent.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-1 rounded-md font-bold text-[11px] shadow-2xs transition" title="입고완료 처리 및 잘넷 재고 합산">입고완료</button>
-                        <button type="button" onclick="openPoModalForEntry('${r.code}', '${ent.id}')" class="px-2.5 py-1 rounded bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] transition" title="이 차수 수량만 사내 표준 발주서로 출력">발주서</button> <button type="button" onclick="openOrderEditModal('${r.code}', '${ent.id}', false)" class="bg-blue-600 hover:bg-blue-700 text-white px-2 py-1 rounded-md font-bold text-[11px] shadow-2xs transition" title="수량, 발주일, 입고예정일, 비고(메모) 수정">✏️ 수정</button>
-                        <button type="button" onclick="cancelOrderEntry('${r.code}', '${ent.id}')" class="bg-slate-200 hover:bg-red-600 text-slate-700 hover:text-white px-2 py-1 rounded-md font-semibold text-[11px] transition" title="해당 발주 차수 취소">취소</button>
+<div class="od-management">
+                        <button type="button" onclick="markOrderReceived('${r.code}', '${ent.id}')" class="od-receive" title="입고완료 처리 및 잘넷 재고 합산">입고완료</button>
+                        <button type="button" onclick="openPoModalForEntry('${r.code}', '${ent.id}')" title="이 차수 수량만 사내 표준 발주서로 출력">발주서</button> <button type="button" onclick="openOrderEditModal('${r.code}', '${ent.id}', false)" title="수량, 발주일, 입고예정일, 비고(메모) 수정">수정</button>
+                        <button type="button" onclick="cancelOrderEntry('${r.code}', '${ent.id}')" class="od-danger" title="해당 발주 차수 취소">취소</button>
                       </div>
                     </td>
                   </tr>
@@ -4923,6 +5036,8 @@ function resetPhHistoryForm() {
   }
   function renderTable() {
     updateMonthlyColumnsUI();
+    const filterCount = ['manufacturerSelect', 'managerSelect'].filter(id => $id(id).value && $id(id).value !== 'ALL').length;
+    $id('odFilterCount').textContent = filterCount ? filterCount : '';
     const winScrollX = window.scrollX;
     const winScrollY = window.scrollY;
     const tableContainer = document.querySelector('.table-container');
@@ -4936,7 +5051,7 @@ function resetPhHistoryForm() {
       if (currentScope === 'PROD_LIST' && masterProducts.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="25" class="p-10 text-center">
+            <td colspan="26" class="p-10 text-center">
               <div class="max-w-lg mx-auto bg-indigo-50/70 border border-indigo-200 rounded-2xl p-6 space-y-3">
 <div class="text-sm font-bold">발주할 제품을 등록하세요</div>
 <p class="text-xs mt-2">사이드바에서 제품 목록, 출고 내역, 잘넷 재고를 차례로 업로드하세요.</p>
@@ -4954,7 +5069,7 @@ function resetPhHistoryForm() {
           </tr>
         `;
       } else {
-        tbody.innerHTML = `<tr><td colspan="25" class="p-8 text-center text-slate-400">조건에 해당하는 품목이 없습니다. (검색어, 제조사, 상태 필터를 확인하거나 [필터 초기화]를 눌러주세요)</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="26" class="p-8 text-center text-slate-400">조건에 해당하는 품목이 없습니다. (검색어, 제조사, 상태 필터를 확인하거나 [필터 초기화]를 눌러주세요)</td></tr>`;
       }
       tfoot.innerHTML = '';
       return;
@@ -4979,38 +5094,32 @@ function resetPhHistoryForm() {
       const checked = selectedCodes.has(r.code) ? 'checked' : '';
 
 
-      let statusBadge="";
-if(r.statusKey==="URGENT"){
-  statusBadge=`<span class="balju-status-pill bg-red-100 text-red-700 font-bold">${r.statusLabel}</span>`;
-}else if(r.statusKey==="TRANSIT"){
-  statusBadge=`<span class="balju-status-pill ${r.isDelayed?"bg-red-600 text-white":"bg-indigo-100 text-indigo-700"} font-bold">${r.statusLabel}</span>`;
-}else if(r.statusKey==="UNMANAGED"){
-  statusBadge=`<span class="balju-status-pill bg-slate-200 text-slate-600 border border-slate-300 font-bold">${r.statusLabel}</span>`;
-}else if(r.statusKey==="SEASON_OUT"){
-  statusBadge=`<span class="balju-status-pill bg-slate-200 text-slate-600 font-semibold">${r.statusLabel}</span>`;
-}else{
-  statusBadge=`<span class="balju-status-pill bg-emerald-100 text-emerald-700 font-semibold">${r.statusLabel}</span>`;
-}
+      const kind = r.statusKey === 'TRANSIT' && r.isDelayed ? 'DELAY' : r.statusKey;
+      const label = {
+        URGENT:'발주 필요', SAFE:'재고 안정', UNMANAGED:'관리 제외', SEASON_OUT:'보류',
+        TRANSIT:'입고 대기', DELAY:'지연 위험'
+      }[kind] || r.statusLabel;
+      const note = r.isOrderUnmanaged ? (r.inTransitQty ? '관리 제외' : '') : (r.statusLabel === '발주중 (보류품목)' ? '보류 품목' : r.notesStr);
+      const historyCount = histCountByCode[r.code] || 0;
       const monthCellsHtml = [1,2,3,4,5,6,7,8,9,10,11,12].map(m => {
         const val = r.monthly[m] || 0;
-        const bgClass = m <= 6 ? 'bg-slate-50/70 text-slate-600' : 'bg-blue-50/30 text-slate-700';
-        return `<td class="p-2 text-right col-monthly ${monthlyCls} ${bgClass} ${val > 0 ? 'font-semibold' : 'text-slate-300'}">${val.toLocaleString()}</td>`;
+        const tone = val > 0 ? 'font-semibold' : 'od-muted';
+        return `<td class="p-2 text-right col-monthly ${monthlyCls} ${tone}">${val.toLocaleString()}</td>`;
       }).join('');
-      const stickyBgCls = r.inTransitQty > 0 ? 'bg-[#eef2ff] group-hover:bg-slate-100' : 'bg-white group-hover:bg-slate-50';
       return `
-        <tr class="group hover:bg-slate-50 transition whitespace-nowrap ${r.inTransitQty > 0 ? 'bg-indigo-50/20' : ''}">
+<tr class="whitespace-nowrap">
           <td class="p-2 text-center">
-            <input type="checkbox" ${checked} onchange="toggleSelectRow('${r.code}', this.checked)">
+            <input type="checkbox" aria-label="${escapeHtml(r.name)} 선택" ${checked} onchange="toggleSelectRow('${r.code}', this.checked)">
           </td>
 
-          <td class="p-2">
+<td class="od-mfg">
             ${renderManufacturerBadge(r.manufacturer, true)}
           </td>
-          <td class="p-2 sticky-col-name ${stickyBgCls} transition">
+<td class="sticky-col-name">
             <div class="flex items-center gap-1.5">
-              <span onclick="openProductOrderDetailModal('${r.code}')" class="font-bold text-slate-800 hover:text-indigo-700 hover:underline cursor-pointer" title="클릭하여 [${r.name}] 발주 상세·품목정보 수정 팝업 열기">${escapeHtml(r.name)}</span>
+<button type="button" class="od-item" onclick="openProductOrderDetailModal('${r.code}')" title="품목 정보 및 발주 상세">${escapeHtml(r.name)}</button>
             </div>
-<div class="text-[11px] text-slate-500">${escapeHtml(String(r.code))} ${r.spec && r.spec !== "-" ? " · "+escapeHtml(r.spec) : ""}</div>
+<div class="od-code">${escapeHtml(String(r.code))} ${r.spec && r.spec !== "-" ? " · "+escapeHtml(r.spec) : ""}</div>
           </td>
 
 
@@ -5026,9 +5135,9 @@ if(r.statusKey==="URGENT"){
 
 
           ${monthCellsHtml}
-          <td class="p-2 text-right bg-slate-100 font-bold text-slate-800">${r.yearTotal.toLocaleString()}</td>
-          <td class="p-2 text-right font-bold text-blue-700">${r.dailySales.toFixed(1)}</td>
-          <td class="p-2 text-right bg-emerald-50/40">
+          <td class="p-2 text-right font-bold">${r.yearTotal.toLocaleString()}</td>
+          <td class="p-2 text-right od-daily">${r.dailySales.toFixed(1)}</td>
+          <td class="p-2 text-right">
 <div class="od-qty">            <input aria-label="잘넷 재고" type="number" min="0" step="1" value="${pendingStockDrafts[r.code] !== undefined ? pendingStockDrafts[r.code] : r.stock_gj}"
               id="stockInput_${r.code}"
               oninput="onStockDraftInput('${r.code}', this.value)"
@@ -5036,7 +5145,7 @@ if(r.statusKey==="URGENT"){
               title="잘넷 재고 입력 후 엔터(Enter) 또는 [표 입력값 일괄 반영] 클릭 시 반영됩니다"
               class="w-20 border border-emerald-200 bg-white/90 focus:border-emerald-500 ${pendingStockDrafts[r.code] !== undefined ? 'ring-2 ring-amber-400 bg-amber-50' : ''} rounded px-1.5 py-1 text-right font-extrabold text-emerald-900 focus:outline-none"><div><button type="button" class="od-step" aria-label="잘넷 재고 증가" onmousedown="event.preventDefault()" onclick="odStep(this,1)">+</button><button type="button" class="od-step" aria-label="잘넷 재고 감소" onmousedown="event.preventDefault()" onclick="odStep(this,-1)">−</button></div></div>
           </td>
-          <td class="p-2 text-center bg-indigo-50/60">
+          <td class="p-2 text-center">
             <div class="inline-flex items-center gap-1 justify-center">
 <div class="od-qty">              <input aria-label="발주 수량" type="number" min="0" step="${Math.max(1, r.master || 1)}" value="${pendingOrderDrafts[r.code]?.qty !== undefined ? pendingOrderDrafts[r.code].qty : r.inTransitQty}"
                 id="orderQtyInput_${r.code}"
@@ -5045,11 +5154,11 @@ if(r.statusKey==="URGENT"){
                 onkeydown="handleOrderRowKeydown(event, '${r.code}')"
                 title="발주 수량 입력 시 총가용재고·예상소진일이 즉시 연동되며, 엔터(Enter) 또는 [선택 제품 일괄 반영] 클릭 시 발주 현황판으로 넘어갑니다"
                 class="w-20 border ${r.inTransitQty > 0 ? 'border-indigo-500 bg-indigo-50 text-indigo-900' : 'border-slate-300 bg-white text-slate-700'} ${pendingOrderDrafts[r.code] !== undefined ? 'ring-2 ring-amber-400 bg-amber-50' : ''} rounded px-1.5 py-1 text-right font-extrabold focus:outline-none focus:border-indigo-600"><div><button type="button" class="od-step" aria-label="발주 수량 증가" onmousedown="event.preventDefault()" onclick="odStep(this,1)">+</button><button type="button" class="od-step" aria-label="발주 수량 감소" onmousedown="event.preventDefault()" onclick="odStep(this,-1)">−</button></div></div>
-              <button type="button" onclick="openAddOrderEntryModal('${r.code}')" class="px-1.5 py-1 rounded bg-indigo-100 hover:bg-indigo-600 text-indigo-800 hover:text-white font-extrabold text-[10px] transition" title="동일 품목 추가 차수(2차·3차...) 분리 발주 등록">+차수</button>
+              <button type="button" onclick="openAddOrderEntryModal('${r.code}')" class="od-action od-add" title="동일 품목 추가 차수(2차·3차...) 분리 발주 등록">+ 차수</button>
             </div>
             ${(r.orderEntries && r.orderEntries.length > 1) ? `<div class="text-[10px] text-indigo-700 font-extrabold mt-0.5">${r.orderEntries.length}차수 분할발주중</div>` : ''}
           </td>
-          <td class="p-2 text-center bg-indigo-50/60">
+          <td class="p-2 text-center">
             <div class="balju-date-cell">
               <input type="date" value="${pendingOrderDrafts[r.code]?.orderDate !== undefined ? pendingOrderDrafts[r.code].orderDate : r.orderDate}"
                 id="orderDateInput_${r.code}"
@@ -5071,23 +5180,24 @@ if(r.statusKey==="URGENT"){
 
 
           <td id="availCell_${r.code}" class="p-2 text-right font-bold">${r.totalAvailable.toLocaleString()}개</td>
-          <td class="p-2 text-right text-slate-500">${r.targetStock.toLocaleString()}개</td>
-          <td id="depletionCell_${r.code}" class="p-2 text-center font-medium ${r.statusKey === 'URGENT' ? 'text-red-600 font-bold' : ''}">${r.depletionDateStr}</td>
-          <td class="p-2 text-right bg-amber-50/60">
+          <td class="p-2 text-right od-muted">${r.targetStock.toLocaleString()}개</td>
+          <td id="depletionCell_${r.code}" class="p-2 text-center font-medium ${r.statusKey === 'URGENT' ? 'od-urgent' : ''}">${r.depletionDateStr}</td>
+          <td class="p-2 text-right">
             ${r.recOrderPcs > 0 ? `
-              <div class="font-extrabold text-amber-950 text-xs">${r.recOrderPcs.toLocaleString()}개 <span class="text-[10px] text-amber-800 font-bold">(${r.recOrderBoxes.toLocaleString()}박스)</span></div>
+<div class="od-recommend">${r.recOrderPcs.toLocaleString()}개 <small>${r.recOrderBoxes.toLocaleString()}박스</small></div>
 
-              <button type="button" onclick="applyRecommendedOrder('${r.code}', ${r.recOrderPcs})" class="mt-0.5 text-[10px] bg-amber-500 hover:bg-amber-600 text-white font-bold px-2 py-0.5 rounded shadow-sm transition">추천량 적용</button>
-            ` : (r.leadTimeSalesQty > 0 ? `<span class="text-slate-400 text-[11px]" title="현재 가용재고가 충분함 (리드타임 판매량: ${r.leadTimeSalesQty.toLocaleString()}개)">0개</span>` : '<span class="text-slate-300">-</span>')}
+<button type="button" onclick="applyRecommendedOrder('${r.code}', ${r.recOrderPcs})" class="od-action od-apply">추천량 적용</button>
+            ` : (r.leadTimeSalesQty > 0 ? `<span class="od-muted" title="현재 가용재고가 충분함 (리드타임 판매량: ${r.leadTimeSalesQty.toLocaleString()}개)">0개</span>` : '<span class="od-muted">-</span>')}
           </td>
-          <td class="p-2 text-center">
-            <div class="balju-status-cell">
-              <div class="balju-status-row">
-                ${statusBadge}
-                <button type="button" onclick="openProductHistoryModal('${r.code}')" class="balju-hist-btn bg-purple-50 hover:bg-purple-600 text-purple-800 hover:text-white border border-purple-200 transition" title="이 품목의 발주·입고 기록(이력) 타임라인 보기">이력${histCountByCode[r.code] ? `(${histCountByCode[r.code]})` : ''}</button>
-              </div>
-              ${r.notesStr ? `<div class="balju-status-note text-slate-500" title="${escapeHtml(r.notesStr)}">${r.notesStr}</div>` : ''}
-            </div>
+          <td class="text-center">
+            <span class="od-pill" data-kind="${kind}" title="${escapeHtml(r.statusLabel)}">${escapeHtml(label)}</span>
+            ${note ? `<small class="od-note">${escapeHtml(note)}</small>` : ''}
+          </td>
+          <td class="text-center">
+            <button type="button" onclick="openProductHistoryModal('${r.code}')" class="od-action od-hist" aria-label="${escapeHtml(r.name)} 발주 이력 ${historyCount}건">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>
+              이력 <small>${historyCount}</small>
+            </button>
           </td>
         </tr>
       `;
@@ -5102,13 +5212,13 @@ if(r.statusKey==="URGENT"){
         <td class="p-2.5 text-right text-blue-200">${sumYearTotal.toLocaleString()}</td>
         <td class="p-2.5 text-right">-</td>
         <td class="p-2.5 text-right text-emerald-300">${sumStockGj.toLocaleString()}개</td>
-        <td class="p-2.5 text-center text-indigo-300">발주합계: ${sumTransitPcs.toLocaleString()}개</td>
+        <td class="p-2.5 text-center text-indigo-300">${sumTransitPcs.toLocaleString()}개</td>
         <td  class="p-2.5 text-center">-</td>
         <td class="p-2.5 text-right">${sumAvail.toLocaleString()}개</td>
         <td class="p-2.5 text-right text-slate-400">${sumTarget.toLocaleString()}개</td>
         <td class="p-2.5 text-center">-</td>
-        <td class="p-2.5 text-right text-amber-300">추천합계: ${sumRecPcs.toLocaleString()}개</td>
-        <td class="p-2.5 text-center"></td>
+        <td class="p-2.5 text-right text-amber-300">${sumRecPcs.toLocaleString()}개</td>
+<td colspan="2"></td>
       </tr>
     `;
     updateBatchTargetBadge();
@@ -5741,14 +5851,9 @@ function sync(animate=false){
  setTrack('odBoardTabs',$(activeOrderBoardTab==='ACTIVE'?'btnBoardTabActive':'btnBoardTabHistory'),animate);
  $('odFilters').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(currentStatusFilter===['ALL','URGENT','TRANSIT','SAFE','SEASON_OUT','UNMANAGED'][i])));
 setTrack('odFilters',$('odFilters').querySelector('[aria-pressed=true]'),animate);
-showCount();
  $('odMode').querySelector('span').textContent='출고 · '+({MERGE_MONTH:'기간별 교체',REPLACE_ALL:'전체 덮어쓰기',ADD_SUM:'수량 합산'}[$('outUploadMode').value]||'설정')
 }
-function showCount(){
-const count=['manufacturerSelect','managerSelect'].filter(id=>$(id).value && $(id).value!=='ALL').length;
-$('odCount').textContent=count?' · '+count:'';
-}
-$('odCriteria').addEventListener('change',showCount);
+
 for(const b of document.querySelectorAll('#odFilter .od-more'))b.onclick=()=>{
 const panel=$(b.getAttribute('aria-controls'));
 panel.hidden=!panel.hidden;
