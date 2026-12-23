@@ -1,0 +1,136 @@
+
+input[type=number]{appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#odBase #safetyDaysInput{width:28px;padding:0;text-align:center}
+#odBase [role=group]{color:var(--ink);gap:4px}
+#odBase .od-step{width:23px;height:23px;font:600 16px/1 system-ui;border:1px solid var(--rim);box-shadow:var(--shade)}
+#odFilter .od-bar{justify-content:flex-start;gap:8px}
+#odFilter .od-bar>.od-buttons{margin-left:auto}
+#odFilter .od-query{flex:1 1 230px;min-width:min(210px,100%)}
+#odFilter #searchInput{width:100%;max-width:none;padding-left:30px;padding-right:26px}
+#odFilter .od-more,#odFilter .od-buttons button span:first-child{display:inline-flex;align-items:center;gap:6px}
+#odShell #odFilter .od-more[aria-expanded=true],#odShell #odFilter #btnCommitAllDrafts{background:var(--lens)!important;color:var(--accent)!important}
+#odFilter [hidden]{display:none!important}
+#odCriteria,#odBulk{padding:10px;border-radius:16px;background:var(--panel);gap:10px;font-size:12px}
+#odCriteria{margin:8px 0}
+#odBulk,#odFilter .od-bar+.od-bar,#odCriteria+.od-bar{margin-top:8px}
+#odFilters button{border:0!important}
+#odShell #odInventory .od-qty{position:relative;display:inline-flex;align-items:center;vertical-align:middle}
+#odShell #odInventory .od-qty input{width:91px;padding:4px 28px 4px 6px;font-weight:700}
+.od-qty>div{position:absolute;right:3px;display:grid;gap:1px}
+#odShell #odInventory .od-step{display:grid;place-items:center;width:22px;height:15px;padding:0;min-height:0;font-size:0;background:none;border:none;border-radius:9px;color:var(--muted)}
+.od-qty .od-step:before{content:"";width:6px;height:6px;border-top:1.6px solid currentColor;border-left:1.6px solid currentColor;transform:translateY(1px) rotate(45deg)}
+.od-qty .od-step:last-child:before{transform:translateY(-1px) rotate(225deg)}
+#odInventory .sticky-col-name{max-width:310px;white-space:normal;overflow-wrap:anywhere}
+/* Shared order grids */
+#odShell{
+  --od-paper:#f8fcff99;--od-row:#f9fcff50;--od-hot:#fff9;--od-selected:#d6f6f4;
+  --od-sticky:#f2f8ff;--od-field:#ffffffa1;--od-edge:#6d91ad42;
+  --od-good:#06715c;--od-blue:#2356b7;--od-warn:#ad4007;--od-bad:#be2340;
+}
+.dark #odShell{
+  --od-paper:#101f39ad;--od-row:#d3e8ff08;--od-hot:#91bfff21;--od-selected:#17464d;
+  --od-sticky:#1b2c47;--od-field:#afcaff16;--od-edge:#c1dcff30;
+  --od-good:#64e8c0;--od-blue:#9cc2ff;--od-warn:#ffbe7d;--od-bad:#ff99a8;
+}
+#odRail .od-nav b{min-width:21px;line-height:17px;text-align:center;font-variant-numeric:tabular-nums}
+#odInventory .table-container,#odBoardPanel #activeOrdersBody>.overflow-x-auto{
+  background:var(--od-paper)!important;scrollbar-color:var(--od-edge) transparent;scrollbar-width:thin;
+}
+#odShell :is(#odInventory,#activeOrdersBody) table{
+  border-collapse:separate;border-spacing:0;font-size:12px;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink)
+}
+#odShell :is(#inventoryTableHead,#activeOrdersBody thead) th{
+  font-size:12px;font-weight:700;height:40px;padding:8px;color:var(--muted);border-bottom:1px solid var(--line);backdrop-filter:none;background:var(--od-sticky)!important;box-shadow:none
+}
+#odShell :is(#inventoryTableHead,#activeOrdersBody thead) th[onclick]:hover{color:var(--accent)!important}
+#odShell :is(#inventoryTableBody,#activeOrdersBody tbody) tr{
+  background:transparent!important;transition:none
+}
+#odShell :is(#inventoryTableBody,#activeOrdersBody tbody) tr:nth-child(even){background:var(--od-row)!important}
+#odShell :is(#inventoryTableBody,#activeOrdersBody tbody) td:not([colspan]){
+  background:transparent!important;color:var(--ink);border-width:0 0 1px;border-style:solid;padding:7px 8px;height:54px;vertical-align:middle
+}
+#odShell :is(#inventoryTableBody,#activeOrdersBody tbody) tr:is(:hover,:focus-within){background:var(--od-hot)!important}
+#odShell #inventoryTableBody tr:has(input:checked){background:var(--od-selected)!important}
+#odShell #inventoryTableBody .sticky-col-name:not([colspan]){background:var(--od-sticky)!important;box-shadow:1px 0 var(--line)}
+#odShell #inventoryTableBody tr:is(:hover,:focus-within,:has(input:checked)) .sticky-col-name{background:var(--od-selected)!important}
+#odInventory input[type=checkbox]{accent-color:#0f8076;width:14px;height:14px;vertical-align:middle;cursor:pointer}
+#odShell :is(#inventoryTableBody,#activeOrdersBody tbody) .od-mfg>span{
+  background:var(--panel)!important;border-color:var(--rim)!important;color:var(--ink)!important;font-weight:600;width:max-content;max-width:110px;white-space:normal;overflow-wrap:anywhere;padding:3px 8px
+}
+#odShell .od-item{font-weight:700;color:var(--ink);text-align:left;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+#odShell .od-item:hover{color:var(--accent);text-decoration:underline}
+#odShell .od-code,#odShell .od-note{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:2px}
+#odShell .od-note{white-space:normal;max-width:124px;text-align:center;text-wrap:pretty}
+#odInventory .od-daily{color:var(--od-blue)!important;font-weight:700}
+#odInventory .od-muted{color:var(--muted)!important}
+#odInventory .od-urgent{color:var(--od-bad)!important;font-weight:650}
+#odShell #odInventory :is(.od-qty input,.balju-date-input){
+  background:var(--od-field)!important;border:1px solid var(--od-edge)!important;border-radius:11px!important;box-shadow:inset 0 1px 2px #1343690b!important;
+  height:34px;font-size:12px;color:var(--ink)!important;font-variant-numeric:tabular-nums
+}
+#odShell #odInventory .balju-date-input{width:124px;padding:0 7px}
+#odShell #odInventory .od-qty .od-step:hover{color:var(--accent);background:var(--lens)!important}
+#odShell #odInventory input.ring-2{border-color:var(--od-warn)!important}
+#odShell #odInventory :is(input,button):focus-visible,#odShell #activeOrdersBody button:focus-visible{outline:2px solid var(--accent)!important;outline-offset:1px}
+#odShell #odInventory .od-action,#odShell #odBoardPanel #activeOrdersBody td .od-management button{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:4px 9px;
+  border-radius:20px!important;color:var(--ink)!important;font:650 11.5px/1.35 Pretendard,system-ui,sans-serif;
+  background:var(--face)!important;border:1px solid var(--rim)!important;box-shadow:0 1px 4px #153d6317!important;white-space:nowrap
+}
+#odShell #odInventory .od-action:hover,#odShell #odBoardPanel #activeOrdersBody td .od-management button:hover{border-color:var(--accent)!important;background:var(--lens)!important}
+#odShell #odInventory .od-hist{min-width:69px;min-height:30px}
+.od-hist small{color:var(--accent);font-size:11px}
+.od-hist svg{width:13px;height:13px;color:var(--muted)}
+#odShell #odInventory .od-add{padding-inline:7px;color:var(--od-blue)!important}
+#odShell #odInventory .od-apply{color:var(--accent)!important;min-height:23px;padding:2px 9px;margin-top:3px}
+.od-recommend{font-weight:750;font-size:13px}
+.od-recommend small{font-size:11px;font-weight:550;color:var(--muted)}
+.od-pill{
+  --tone:var(--muted);display:inline-flex;justify-content:center;align-items:center;gap:6px;
+  font-weight:700;font-size:11.5px;white-space:nowrap;line-height:16px;padding:5px 10px;border-radius:22px;
+  background:color-mix(in srgb,var(--tone) 10%,var(--od-field));color:var(--tone);
+}
+.od-pill:before{content:"";border-radius:50%;background:currentColor;width:6px;height:6px;flex:none}
+.od-pill[data-kind=SAFE]{--tone:var(--od-good)}
+.od-pill[data-kind=TRANSIT]{--tone:var(--od-blue)}
+.od-pill[data-kind=URGENT]{--tone:var(--od-bad)}
+.od-pill[data-kind=DELAY]{--tone:var(--od-warn)}
+#odShell :is(#inventoryTableFoot,#activeOrdersBody tfoot) tr{background:none!important}
+#odShell :is(#inventoryTableFoot,#activeOrdersBody tfoot) td{font-weight:700;background:var(--od-sticky)!important;color:var(--ink)!important;border-top:1px solid var(--line);padding:10px 8px;white-space:nowrap}
+#odShell #inventoryTableFoot td:first-child{color:var(--accent)!important}
+#odShell #activeOrdersBody .od-product{min-width:150px;max-width:240px;white-space:normal;overflow-wrap:anywhere}
+#odShell #activeOrdersBody .od-when{display:block;margin:2px auto 0;font-size:11px;color:var(--accent);font-weight:700}
+#odShell #activeOrdersBody .od-when.late,#odShell #odBoardPanel #activeOrdersBody td .od-management button.od-danger{color:var(--od-bad)!important}
+#odShell #odBoardPanel #activeOrdersBody td .od-management button.od-receive{color:var(--od-good)!important}
+#odShell #activeOrdersBody .od-management{display:flex;justify-content:center;align-items:center;gap:5px}
+#odShell #activeOrdersSummaryText b{color:var(--accent)!important}
+#odFilterCount:not(:empty){color:var(--accent);font-size:11px;background:var(--face);border-radius:12px;padding:0 6px}
+#odShell .od-memo{color:var(--accent);font-weight:600}
+#odShell .od-memo:hover{text-decoration:underline}
+#odShell #activeOrdersBody .od-product .od-item{display:block;white-space:normal;max-width:230px}
+@media(max-width:1680px){
+  #odShell :is(#inventoryTableHead,#activeOrdersBody thead) th,#odShell :is(#inventoryTableBody,#activeOrdersBody tbody) td:not([colspan]),#odShell #inventoryTableFoot td{padding-inline:5px}
+  #odShell #odInventory .sticky-col-name{min-width:162px;max-width:216px}
+}
+@media(max-width:1610px){
+  #odShell #odInventory .od-qty input{width:80px;padding-right:24px;padding-left:3px}
+  #odShell #odInventory .balju-date-input{width:111px;padding-inline:4px;font-size:11px}
+  #odShell #odInventory .od-hist{min-width:56px;padding-inline:6px}
+  #odShell #odInventory .od-hist svg{display:none}
+  #odShell #odInventory .od-recommend small{font-size:10px}
+  #odShell #odInventory .od-recommend{font-size:12px}
+  #odShell #odInventory .od-add{padding-inline:5px}
+  #odShell #odInventory .od-pill{padding-inline:7px}
+  #odShell #odInventory .od-mfg>span{padding-inline:4px}
+  #odShell #odInventory .od-item{font-size:12px}
+  #odShell :is(#inventoryTableHead th,#inventoryTableBody td:not([colspan]),#inventoryTableFoot td){padding-inline:4px}
+  #odShell #odInventory .od-mfg>span{gap:4px}
+  #odShell #odInventory .od-recommend{display:inline-flex;gap:3px;align-items:baseline}
+  #odShell #odInventory .od-apply{display:flex;margin-left:auto}
+}
+@media(max-width:640px){
+  #odShell #odInventory .sticky-col-name{min-width:144px;max-width:164px;left:auto}
+}
+

@@ -1,0 +1,101 @@
+<select id="boardHistoryStatusFilter" onchange="updateKpiAndActiveOrders()" class="hidden bg-slate-700 text-amber-300 border border-slate-600 rounded-lg px-2.5 py-1 text-xs font-bold focus:outline-none">
+            <option value="ALL" class="text-slate-900 bg-white">전체 이력 (입고완료+진행중+취소)</option>
+            <option value="RECEIVED" class="text-slate-900 bg-white">입고완료 이력만 보기</option>
+            <option value="ACTIVE" class="text-slate-900 bg-white">현재 발주진행중만 보기</option>
+            <option value="CANCELED" class="text-slate-900 bg-white">❌ 발주취소 이력만 보기</option>
+          </select>
+          <div class="relative">
+            <input type="text" id="activeOrderSearchInput" oninput="updateKpiAndActiveOrders()" placeholder="현황판·이력 내 품목·제조사·비고 검색..." class="bg-slate-700 text-white placeholder-slate-300 border border-slate-600 rounded-lg pl-7 pr-6 py-1 text-xs w-52 focus:outline-none focus:border-amber-400">
+            <i data-lucide="search" class="absolute left-2 top-2"></i>
+            <button type="button" onclick="clearActiveOrderSearch()" class="absolute right-2 top-2 text-slate-500 text-xs font-bold" title="검색 초기화">&times;</button>
+          </div>
+          <div class="flex items-center gap-1 text-xs">
+            <span>정렬</span>
+            <select id="activeOrderSortSelect" onchange="onActiveOrderSortChange(this.value)" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer text-xs">
+              <option value="QTY_DESC" class="text-slate-900" selected>발주금액/수량 높은순 (내림차순)</option>
+              <option value="ORDER_DATE_DESC" class="text-slate-900">발주일자 최신순</option>
+              <option value="ORDER_DATE_ASC" class="text-slate-900">발주일자 빠른순</option>
+              <option value="NAME_ASC" class="text-slate-900">제품명 가나다순</option>
+              <option value="NAME_DESC" class="text-slate-900">제품명 역순</option>
+              <option value="MFG_ASC" class="text-slate-900">제조사 가나다순</option>
+              <option value="ETA_ASC" class="text-slate-900">입고(예정)일 빠른순</option>
+              <option value="ETA_DESC" class="text-slate-900">입고(예정)일 늦은순</option>
+              <option value="DEPLETION_ASC" class="text-slate-900">예상소진일 빠른순</option>
+            </select>
+          </div>
+          <div id="boardActiveActionBtns" class="flex flex-wrap items-center gap-1.5">
+
+            <button type="button" onclick="markAllActiveOrdersReceived()" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3 py-1.5 rounded-lg shadow-sm transition" title="발주 현황판의 모든 발주 건을 잘넷 재고로 일괄 입고완료 처리합니다">
+전체 입고 완료
+            </button>
+          </div>
+          <div id="boardHistoryActionBtns" class="hidden flex-wrap items-center gap-1.5">
+            <button type="button" onclick="openProductHistoryModal('')" class="text-xs bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold px-3 py-1.5 rounded-lg shadow-sm transition" title="과거 발주 및 입고완료 내역을 수동으로 추가하거나 품목별로 조회합니다">
+과거 이력 추가
+            </button>
+            <button type="button" onclick="exportOrderHistoryExcel('')" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3 py-1.5 rounded-lg shadow-sm transition" title="조회된 발주·입고 이력을 엑셀(.xlsx)로 다운로드합니다">
+이력 엑셀
+            </button>
+          </div>
+
+        </div>
+      </div>
+      <div id="activeOrdersBody" class="p-3.5 bg-slate-100"></div>
+
+</section></div>
+<div id="odWrite"><section class="od-panel" id="odFilter">
+<div class="od-bar"><div id="odScope" class="od-track">
+
+            <button type="button" id="tabProdList" onclick="setScopeFilter('PROD_LIST')" class="px-3 py-1.5 rounded-md font-bold bg-white text-blue-700 shadow-sm transition">제품 목록</button>
+            <button type="button" id="tabAllList" onclick="setScopeFilter('ALL')" class="px-3 py-1.5 rounded-md font-medium text-slate-600 hover:text-slate-900 transition">전체 창고</button>
+          </div>          <div class="relative od-query">
+            <input type="text" id="searchInput" oninput="renderTable()" placeholder="품목명 · 코드 · 제조사 · 규격 · 바코드 검색" class="border border-slate-300 rounded-lg pl-8 pr-7 py-1.5 w-64 focus:outline-none focus:border-blue-500">
+<i data-lucide="search" class="absolute left-2 top-2"></i>
+            <button type="button" onclick="clearSearchInput()" class="absolute right-2 top-1.5 text-slate-400 hover:text-slate-600 font-bold" title="검색어 지우기">&times;</button>
+          </div>            <select aria-label="조회 연도" id="yearSelect" onchange="recalculateAll()" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white font-bold text-slate-700 focus:outline-none focus:border-blue-500">
+              <option value="2025">2025년</option>
+              <option value="2026" selected>2026년</option>
+              <option value="2027">2027년</option>
+            </select>
+<button class="od-more" aria-controls="odCriteria" aria-expanded="false"><i data-lucide="sliders-horizontal"></i>상세 필터 · 계산 기준<span id="odFilterCount"></span></button>
+<button onclick="resetAllTableFilters()" title="필터 초기화" aria-label="필터 초기화"><i data-lucide="rotate-ccw"></i></button>
+<div class="od-buttons">          <button type="button" onclick="openPoModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow-sm flex items-center gap-1.5 transition">
+            <span><i data-lucide="file-spreadsheet"></i> 발주서 엑셀</span>
+          </button>
+          <button type="button" onclick="exportFullReportExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm flex items-center gap-1.5 transition">
+            <span><i data-lucide="download"></i> 전체 분석표</span></button></div></div>
+<div id="odCriteria" class="od-params" hidden>          <div class="flex items-center gap-1">
+            <span class="font-semibold text-slate-600">제조사:</span>
+            <select id="manufacturerSelect" onchange="renderTable()" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white focus:outline-none focus:border-blue-500">
+              <option value="ALL">전체 제조사</option>
+            </select>
+            <button type="button" onclick="openMfgColorModal()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold px-2 py-1.5 rounded-lg transition flex items-center gap-1" title="제조사별 컬러칩 색상을 중복 없이 배정하거나 직접 원하는 색으로 변경합니다">
+              <span>색상설정</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="font-semibold text-slate-600">담당자:</span>
+            <select id="managerSelect" onchange="renderTable()" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white focus:outline-none focus:border-blue-500">
+              <option value="ALL">전체 담당자</option>
+            </select>
+          </div>          <div class="flex items-center gap-1">
+            <span class="font-semibold text-slate-600">일평균 기준:</span>
+            <select id="avgPeriodSelect" onchange="onSettingChange()" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white focus:outline-none focus:border-blue-500">
+              <option value="RECENT_3M" selected>직전 완료 3개월 평균 (권장)</option>
+              <option value="RECENT_3M_INC">당월 포함 최근 3개월 평균</option>
+              <option value="RECENT_1M">직전 완료 1개월 평균</option>
+              <option value="RECENT_6M">직전 완료 6개월 평균</option>
+              <option value="ALL_YEAR">연간 누적 평균 (1월~기준월)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="font-semibold text-slate-600">추천발주 산출:</span>
+            <select id="recFormulaSelect" onchange="onSettingChange()" class="border border-amber-300 rounded-lg px-2 py-1.5 bg-amber-50/70 font-semibold text-amber-900 focus:outline-none focus:border-amber-500">
+              <option value="LEADTIME_QTY" selected>리드타임 판매수량 (일평균 × 리드타임, 개당)</option>
+              <option value="LEADTIME_SHORTFALL">리드타임 부족수량 (리드타임 판매량 - 가용재고)</option>
+              <option value="TARGET_SHORTFALL">목표재고 부족수량 (목표재고 - 가용재고)</option>
+            </select>
+          </div></div>
+<div class="od-bar"><div id="odFilters" class="od-track">          <button type="button" onclick="setStatusFilter('ALL')" id="btnFilterAll" class="text-xs px-3 py-1.5 rounded-lg font-bold bg-slate-800 text-white">전체 상태</button>
+          <button type="button" onclick="setStatusFilter('URGENT')" id="btnFilterUrgent" class="text-xs px-3 py-1.5 rounded-lg font-medium bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">발주 필요</button>
+          

@@ -1,0 +1,107 @@
+<select id="phProductSelect" onchange="onPhProductSelectChange(this.value)" class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-bold text-slate-800 max-w-xs focus:outline-none focus:border-indigo-500"></select>
+        </div>
+        <button type="button" onclick="exportOrderHistoryExcel(currentHistoryModalCode)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg shadow-xs transition">
+          이력 엑셀 다운로드 (.xlsx)
+        </button>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div class="text-slate-500 font-bold">누적 발주 기록 건수</div>
+          <div id="phKpiTotalCount" class="text-xl font-extrabold text-slate-900 mt-1">0건</div>
+          <div id="phKpiCountSub" class="text-[11px] text-slate-500 mt-0.5">입고완료 0건 · 진행중 0건</div>
+        </div>
+        <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-200">
+          <div class="text-indigo-800 font-bold">누적 발주·입고 수량 (개)</div>
+          <div id="phKpiTotalQty" class="text-xl font-extrabold text-indigo-950 mt-1">0개</div>
+          <div id="phKpiQtySub" class="text-[11px] text-indigo-700 mt-0.5">입고완료 합계: 0개</div>
+        </div>
+        <div class="bg-purple-50/80 p-3 rounded-xl border border-purple-200">
+          <div class="text-purple-800 font-bold">설정 리드타임 vs 실제 평균 소요일</div>
+          <div id="phKpiLeadTimeCompare" class="text-xl font-extrabold text-purple-950 mt-1">설정 90일 / 실제 -</div>
+          <div id="phKpiLeadTimeSub" class="text-[11px] text-purple-700 mt-0.5">입고완료 시 실제 소요일 자동 산출</div>
+        </div>
+        <div class="bg-amber-50/80 p-3 rounded-xl border border-amber-200">
+          <div class="text-amber-900 font-bold">최근 발주일 / 최근 입고완료일</div>
+          <div id="phKpiRecentDates" class="text-sm font-extrabold text-amber-950 mt-1.5">발주: - / 입고: -</div>
+          <div id="phKpiRecentSub" class="text-[11px] text-amber-800 mt-1">과거 발주 주기 참고용</div>
+        </div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="phFormTitle" class="font-extrabold text-slate-800">과거 발주·입고 기록 수동 추가 (시스템 도입 이전 내역 또는 직접 기록)</span>
+          <button type="button" onclick="resetPhHistoryForm()" class="text-slate-500 hover:text-slate-800 underline text-[11px]">입력칸 초기화 (신규 추가 모드)</button>
+        </div>
+        <input type="hidden" id="phEditHistoryId" value="">
+        <div class="flex flex-wrap items-center gap-3 bg-indigo-50/70 border border-indigo-200 rounded-lg px-3 py-2">
+          <label for="phInputBatchSeq" class="font-extrabold text-indigo-950 flex items-center gap-1">
+            <span>🔢 발주차수 구분:</span>
+          </label>
+          <input type="text" id="phInputBatchSeq" placeholder="예: 1차 발주, 2차 발주 (미입력 시 자동 부여)" class="border border-indigo-300 rounded-lg px-2.5 py-1 bg-white font-extrabold text-indigo-900 w-44 focus:outline-none focus:border-indigo-600">
+          <div class="flex flex-wrap items-center gap-1">
+            <button type="button" onclick="document.getElementById('phInputBatchSeq').value='1차 발주'" class="px-2 py-0.5 rounded bg-white hover:bg-indigo-600 text-indigo-800 hover:text-white border border-indigo-300 font-bold text-[11px] transition">1차 발주</button>
+            <button type="button" onclick="document.getElementById('phInputBatchSeq').value='2차 발주'" class="px-2 py-0.5 rounded bg-white hover:bg-indigo-600 text-indigo-800 hover:text-white border border-indigo-300 font-bold text-[11px] transition">2차 발주</button>
+            <button type="button" onclick="document.getElementById('phInputBatchSeq').value='3차 발주'" class="px-2 py-0.5 rounded bg-white hover:bg-indigo-600 text-indigo-800 hover:text-white border border-indigo-300 font-bold text-[11px] transition">3차 발주</button>
+            <button type="button" onclick="document.getElementById('phInputBatchSeq').value='추가 발주'" class="px-2 py-0.5 rounded bg-white hover:bg-indigo-600 text-indigo-800 hover:text-white border border-indigo-300 font-bold text-[11px] transition">추가 발주</button>
+          </div>
+          <span class="text-[11px] text-indigo-700 ml-auto">※ 동일 품목 다중 발주 시 차수별로 행이 분리되어 기록·관리됩니다.</span>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-7 gap-2.5 items-end">
+          <div class="col-span-1">
+            <label class="block text-slate-600 font-bold mb-1">상태 구분</label>
+            <select id="phInputStatus" onchange="onPhStatusSelectChange()" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 bg-white font-bold text-slate-800">
+              <option value="RECEIVED">입고완료 (과거이력)</option>
+              <option value="ACTIVE">발주진행중 (현황판 연동)</option>
+              <option value="CANCELED">❌ 발주취소</option>
+            </select>
+          </div>
+          <div class="col-span-1">
+            <label class="block text-slate-600 font-bold mb-1">발주수량 (개)</label>
+            <input type="number" id="phInputQty" min="1" step="1" value="100" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white text-right font-extrabold text-indigo-900">
+          </div>
+          <div class="col-span-1">
+            <label class="block text-slate-600 font-bold mb-1">발주일자</label>
+            <input type="date" id="phInputOrderDate" onchange="onPhOrderDateChange()" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 bg-white font-semibold">
+          </div>
+          <div class="col-span-1">
+            <label class="block text-slate-600 font-bold mb-1">입고예정일</label>
+            <input type="date" id="phInputEtaDate" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 bg-white font-semibold">
+          </div>
+          <div class="col-span-1">
+            <label class="block text-emerald-700 font-bold mb-1">실제입고일 (완료시)</label>
+            <input type="date" id="phInputReceivedDate" class="w-full border border-emerald-300 rounded-lg px-2 py-1.5 bg-emerald-50/40 font-bold text-emerald-900">
+          </div>
+          <div class="col-span-2 md:col-span-1">
+            <label class="block text-slate-600 font-bold mb-1">비고 (메모)</label>
+            <input type="text" id="phInputMemo" placeholder="예: 항공운송 / 긴급입고" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+          </div>
+          <div class="col-span-2 md:col-span-1">
+            <button type="button" onclick="savePhHistoryRecord()" id="phSaveBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-3 py-1.5 rounded-lg shadow transition">
+              이력 저장
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="overflow-y-auto flex-1 border border-slate-200 rounded-xl bg-white">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-300 text-slate-800 font-extrabold whitespace-nowrap">
+              <th class="p-2.5">No</th>
+              <th class="p-2.5">품목명 (제조사)</th>
+              <th class="p-2.5 text-center bg-indigo-50 text-indigo-950">발주차수</th>
+              <th class="p-2.5 text-center">상태 구분</th>
+              <th class="p-2.5 text-right">발주수량(개)</th>
+              <th class="p-2.5 text-center">발주일자</th>
+              <th class="p-2.5 text-center">입고예정일</th>
+              <th class="p-2.5 text-center">실제입고일</th>
+              <th class="p-2.5 text-center">실제 소요일 (설정 대비)</th>
+              <th class="p-2.5">비고 (메모)</th>
+              <th class="p-2.5 text-center">기록/갱신일시</th>
+              <th class="p-2.5 text-center">관리</th>
+            </tr>
+          </thead>
+          <tbody id="phHistoryTableBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script>

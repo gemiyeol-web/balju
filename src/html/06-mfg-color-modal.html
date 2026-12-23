@@ -1,0 +1,121 @@
+<div id="mfgColorModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[95] p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full p-6 space-y-4 border border-slate-200 max-h-[88vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 border-b pb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">제조사별 컬러칩 색상 설정 및 제조사 삭제 관리</h3>
+          <p class="text-xs text-slate-500 mt-0.5">색상(RGB 또는 추천칩)을 선택한 뒤 우측 <b>[확인]</b>(또는 하단 <b>[변경 색상 전체 확인 적용]</b>)을 눌러야 적용됩니다. 제조사 삭제 시 소속 품목은 <b>'미지정'</b>으로 전환됩니다.</p>
+        </div>
+        <button type="button" onclick="closeMfgColorModal()" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-red-600 text-slate-600 hover:text-white text-xs font-extrabold transition">&times; 닫기</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs">
+        <span class="text-slate-600 font-medium">💡 색상을 고르면 미리보기가 표시되며, <b>[확인]</b> 버튼을 눌러야 최종 반영됩니다.</span>
+        <button type="button" onclick="reassignAllMfgColorsUnique()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-3 py-1.5 rounded-lg shadow-xs transition">
+          🔀 전체 제조사 중복 없이 다른 색으로 자동 배정
+        </button>
+      </div>
+      <div id="mfgColorListBody" class="overflow-y-auto flex-1 divide-y divide-slate-200 border border-slate-200 rounded-xl bg-white"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t">
+        <span id="mfgColorPendingNotice" class="text-xs text-amber-700 font-bold"></span>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="closeMfgColorModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-100">취소 / 닫기</button>
+          <button type="button" onclick="applyAllPendingMfgColors()" class="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow">변경 색상 전체 확인 (적용)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="productOrderDetailModal" class="fixed inset-0 bg-black/55 hidden items-center justify-center z-[91] p-4">
+    <div class="relative bg-white rounded-2xl shadow-2xl max-w-4xl w-full p-6 space-y-4 border border-slate-200 max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-indigo-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-md">품목 발주 차수별 상세 정보</span>
+            <h3 id="podModalTitle" class="text-base md:text-lg font-extrabold text-slate-900 break-words">품목 발주 상세</h3>
+          </div>
+          <p id="podModalSub" class="text-xs text-slate-500"></p>
+        </div>
+        <button type="button" onclick="closeProductOrderDetailModal()" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-red-600 text-slate-600 hover:text-white text-xs font-extrabold transition shadow-2xs">
+          <span class="text-base leading-none">&times;</span>
+          <span>닫기</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-2.5 text-xs">
+        <div class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200">
+          <div class="text-emerald-800 font-bold">잘넷 현재고</div>
+          <div id="podKpiStock" class="text-lg font-extrabold text-emerald-950 mt-0.5">0개</div>
+        </div>
+        <div class="bg-amber-50/90 p-3 rounded-xl border border-amber-300">
+          <div class="text-amber-900 font-bold">현재 발주중 합계</div>
+          <div id="podKpiTransit" class="text-lg font-extrabold text-amber-950 mt-0.5">0개 (0건)</div>
+        </div>
+        <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-200">
+          <div class="text-indigo-800 font-bold">총 가용재고</div>
+          <div id="podKpiAvail" class="text-lg font-extrabold text-indigo-950 mt-0.5">0개</div>
+        </div>
+        <div class="bg-purple-50/70 p-3 rounded-xl border border-purple-200">
+          <div class="text-purple-800 font-bold">설정 리드타임 / 목표재고</div>
+          <div id="podKpiLeadTarget" class="text-sm font-extrabold text-purple-950 mt-1">90일 / 0개</div>
+        </div>
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div class="text-slate-600 font-bold">예상 소진일 / 추천발주</div>
+          <div id="podKpiDepletion" class="text-sm font-extrabold text-slate-900 mt-1">-</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-extrabold text-slate-700">진행 중인 차수별 발주 내역</span>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-300 cursor-pointer font-bold text-slate-700 hover:bg-rose-50/50 transition">
+            <input type="checkbox" id="podUnmanagedCheckbox" onchange="onPodUnmanagedToggle(this.checked)" class="rounded">
+            <span>🚫 발주관리 안함 (발주 필요 품목 제외)</span>
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="podBtnAddBatch" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-3 py-1.5 rounded-lg shadow-xs transition">
+            추가 차수 발주 등록
+          </button>
+          <button type="button" id="podBtnOpenHistory" class="bg-purple-100 hover:bg-purple-600 text-purple-900 hover:text-white border border-purple-300 font-extrabold px-3 py-1.5 rounded-lg transition">
+            발주·입고 이력
+          </button>
+          <button type="button" id="podBtnEditItem" class="bg-slate-200 hover:bg-blue-600 text-slate-700 hover:text-white font-extrabold px-2.5 py-1.5 rounded-lg transition" title="이 품목의 품명·제조사·규격·마스터 입수량·리드타임·재고를 수정합니다">
+            ✏️ 품목정보 수정
+          </button>
+          <button type="button" id="podBtnDeleteItem" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 font-extrabold px-2.5 py-1.5 rounded-lg transition" title="이 품목을 제품리스트/창고목록에서 삭제합니다">
+            품목 삭제
+          </button>
+        </div>
+      </div>
+      <div class="overflow-y-auto flex-1 border border-slate-200 rounded-xl bg-white">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-300 text-slate-800 font-extrabold whitespace-nowrap">
+              <th class="p-2.5 text-center w-24 bg-indigo-50 text-indigo-950">발주차수</th>
+              <th class="p-2.5 text-right">발주수량 (개)</th>
+              <th class="p-2.5 text-center">발주일자</th>
+              <th class="p-2.5 text-center">입고예정일 (D-day)</th>
+              <th class="p-2.5">비고 (메모)</th>
+              <th class="p-2.5 text-center">차수별 관리</th>
+            </tr>
+          </thead>
+          <tbody id="podBatchTableBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div id="productHistoryModal" class="fixed inset-0 bg-black/55 hidden items-center justify-center z-[92] p-4">
+    <div class="relative bg-white rounded-2xl shadow-2xl max-w-6xl w-full p-6 space-y-3.5 border border-slate-200 max-h-[92vh] flex flex-col">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3 pr-1">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-indigo-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-md">품목별 발주기록(이력) 타임라인</span>
+            <h2 id="phModalTitle" class="text-base md:text-lg font-extrabold text-slate-900 break-words">품목 발주·입고 히스토리</h2>
+          </div>
+          <p id="phModalSub" class="text-xs text-slate-500">발주 등록·입고완료·취소 시 자동 기록되며, 과거 발주 내역 수동 추가 및 설정 리드타임 대비 실제 소요일수 비교를 지원합니다.</p>
+        </div>
+        <button type="button" onclick="closeProductHistoryModal()" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-red-600 text-slate-600 hover:text-white text-xs font-extrabold transition shadow-2xs" title="닫기 (ESC)">
+          <span class="text-base leading-none">&times;</span>
+          <span>닫기</span>
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-extrabold text-slate-700">🔎 조회 품목 전환:</span>
+          

@@ -1,0 +1,59 @@
+</style></head>
+<body>
+  
+  <div id="confirmModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[115] p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4 border border-slate-200">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg shrink-0">!</div>
+        <div class="space-y-1">
+          <h3 id="confirmModalTitle" class="text-base font-bold text-slate-900">작업 확인</h3>
+          <p id="confirmModalMessage" class="text-xs text-slate-600 leading-relaxed whitespace-pre-line"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" onclick="closeConfirmModal(false)" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">취소</button>
+        <button type="button" onclick="closeConfirmModal(true)" id="confirmModalOkBtn" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow transition">확인</button>
+      </div>
+    </div>
+  </div>
+<div id="odShell" data-page="write"><aside id="odRail">
+<div class="od-brand"><strong>Order<span>Desk</span></strong><button id="odFold" aria-label="사이드바 접기" aria-expanded="true"><i data-lucide="menu"></i></button></div>
+<small>워크스페이스</small><div id="odLens"></div>
+<button class="od-nav" data-view="write" aria-label="발주서 작성"><i data-lucide="file-pen-line"></i><span>발주서 작성</span></button><button class="od-nav" data-view="board" aria-label="발주 현황"><i data-lucide="clipboard-list"></i><span>발주 현황</span><b id="odCount" hidden>0</b></button>
+<div class="od-space"></div>
+<div id="odTools"><small>업무 현황</small>
+<button onclick="orderView('write');setStatusFilter('URGENT')" aria-label="발주 필요"><i data-lucide="triangle-alert"></i><span>발주 필요</span><b id="odUrgent">0건</b></button>
+<button onclick="orderView('board');setOrderBoardTab('ACTIVE')" aria-label="입고 대기"><i data-lucide="truck"></i><span>입고 대기</span><b id="odWaiting">0건</b></button>
+<small>자료 입력</small><label class="od-file" tabindex="0" role="button" aria-label="제품 목록 엑셀 업로드"><i data-lucide="boxes"></i><span>제품 목록</span><i data-lucide="upload"></i>              <input type="file" id="fileMasterTop" accept=".xlsx,.xls,.csv" class="hidden" onchange="importMasterFromExcel(event)"></label><label class="od-file" tabindex="0" role="button" aria-label="출고 내역 엑셀 업로드"><i data-lucide="truck"></i><span>출고 내역</span><i data-lucide="upload"></i>              <input type="file" id="fileOut" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleFileUpload(event, 'out')"></label><label class="od-file" tabindex="0" role="button" aria-label="잘넷 재고 엑셀 업로드"><i data-lucide="warehouse"></i><span>잘넷 재고</span><i data-lucide="upload"></i>              <input type="file" id="fileStock" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleFileUpload(event, 'stock')"></label><button type="button" class="od-paste"  data-paste="out" onclick="openSheetPaste('out')" aria-label="출고 내역 붙여넣기" title="출고 내역 붙여넣기"><i data-lucide="clipboard-paste" class="w-4 h-4"></i><span>출고 내역 붙여넣기</span></button><button type="button" class="od-paste"  data-paste="stock" onclick="openSheetPaste('stock')" aria-label="잘넷 재고 붙여넣기" title="잘넷 재고 붙여넣기"><i data-lucide="clipboard-list" class="w-4 h-4"></i><span>잘넷 재고 붙여넣기</span></button><button id="odMode" onclick="openOrderSettings()" aria-label="출고 업로드 방식"><i data-lucide="settings-2"></i><span></span></button></div>
+<div class="od-divider"></div><button class="od-nav" data-view="master" aria-label="제품 관리"><i data-lucide="boxes"></i><span>제품 관리</span><b id="masterCountBadge">0</b></button><button class="od-nav" data-view="settings" aria-label="설정"><i data-lucide="settings"></i><span>설정</span></button>
+<div id="odTheme" class="od-track"><button class="zalnet-theme-opt" data-theme-pref="sync" aria-label="런처 연동" onclick="setZalnetAppThemePref('sync')"><i data-lucide="monitor"></i></button><button class="zalnet-theme-opt" data-theme-pref="light" aria-label="라이트" onclick="setZalnetAppThemePref('light')"><i data-lucide="sun"></i></button><button class="zalnet-theme-opt" data-theme-pref="dark" aria-label="다크" onclick="setZalnetAppThemePref('dark')"><i data-lucide="moon"></i></button></div></aside>
+<main>
+<div class="od-heading"><h1 id="odTitle">발주서 작성</h1><div id="odBase">        <div class="flex items-center gap-1 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs">
+          <span class="text-slate-300">기준일</span>
+          <input type="date" id="baseDateInput" value="2026-10-16" onchange="onSettingChange()" class="bg-transparent text-white font-semibold focus:outline-none text-xs">
+          <button type="button" onclick="setBaseDateToday()" class="ml-1 bg-slate-700 hover:bg-slate-600 text-slate-200 px-1.5 py-0.5 rounded text-[10px] font-semibold">오늘</button>
+        </div>
+        <div role="group" aria-label="안전재고 일수" class="text-xs text-slate-300 flex items-center gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700" title="목표재고(발주점) 산출 시 리드타임에 추가로 더할 안전재고 일수">
+<label for="safetyDaysInput">안전재고</label>
+<button type="button" class="od-step" aria-label="안전재고 감소" onmousedown="event.preventDefault()" onclick="odStep(this,-1)">−</button>          <input type="number" id="safetyDaysInput" value="15" min="0" max="180" onchange="onSettingChange()" class="bg-transparent text-white font-semibold w-10 text-right focus:outline-none text-xs"><span>일</span><button type="button" class="od-step" aria-label="안전재고 증가" onmousedown="event.preventDefault()" onclick="odStep(this,1)">+</button>
+        </div></div><button id="odSummary" aria-expanded="true" aria-controls="odSummaryCards"><i data-lucide="chart-no-axes-column"></i>요약 카드<i data-lucide="chevron-down"></i></button></div>
+<div id="odSummaryCards"><div class="od-cards" id="odWriteCards"><button onclick="openMasterModal()" class="od-kpi"><span>관리 품목<i data-lucide="boxes"></i></span><strong id="kpiTotalItems">0</strong><small id="kpiSubTotal"></small></button><button onclick="setStatusFilter('URGENT')" class="od-kpi"><span>발주 필요<i data-lucide="triangle-alert"></i></span><strong id="kpiUrgentItems">0</strong><small>목표 재고 이하</small></button><button onclick="orderView('board');setOrderBoardTab('ACTIVE')" class="od-kpi"><span>입고 대기<i data-lucide="truck"></i></span><strong id="kpiTransitSum">0</strong><small id="kpiTransitSub"></small></button><button onclick="setStatusFilter('SEASON_OUT')" class="od-kpi"><span>발주 보류<i data-lucide="pause"></i></span><strong id="kpiSeasonOut">0</strong><small>산출 기간 중 출고 없음</small></button></div><div class="od-cards" id="odBoardCards" hidden><div class="od-kpi"><span>진행 중<i data-lucide="clipboard-list"></i></span><strong id="odBoard0">0</strong><small id="odNote0"></small></div><div class="od-kpi"><span>미입고 수량<i data-lucide="package-open"></i></span><strong id="odBoard1">0</strong><small id="odNote1"></small></div><div class="od-kpi"><span>입고 지연<i data-lucide="clock"></i></span><strong id="odBoard2">0</strong><small id="odNote2"></small></div><div class="od-kpi"><span>입고 완료<i data-lucide="circle-check"></i></span><strong id="odBoard3">0</strong><small id="odNote3"></small></div></div></div>
+<div id="odBoard" hidden>
+
+<section class="od-panel" id="odBoardPanel">
+<div class="od-bar">
+        <div class="flex flex-wrap items-center gap-2.5">
+<div id="odBoardTabs" class="od-track">
+            <button type="button" id="btnBoardTabActive" onclick="setOrderBoardTab('ACTIVE')" class="px-3 py-1 rounded-md text-xs font-extrabold bg-amber-400 text-slate-950 shadow-xs transition flex items-center gap-1.5">
+미입고
+              <span id="boardActiveCountBadge" class="bg-slate-900 text-amber-300 px-1.5 py-0.2 rounded text-[10px] font-black">0건</span>
+            </button>
+            <button type="button" id="btnBoardTabHistory" onclick="setOrderBoardTab('HISTORY')" class="px-3 py-1 rounded-md text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+발주 이력
+              <span id="boardHistoryCountBadge" class="bg-slate-700 text-slate-200 px-1.5 py-0.2 rounded text-[10px] font-bold">0건</span>
+            </button>
+          </div>
+          <span id="activeOrdersSummaryText" class="text-xs text-slate-300 font-medium">현재 발주중인 품목이 없습니다.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          
