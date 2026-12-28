@@ -1,0 +1,17 @@
+
+@layer sheetPaste{
+#sheetPaste{--sp-ink:#142942;--sp-edge:#ffffffcd;--sp-fill:#ffffff86;--sp-btn:#225bd5;--sp-error:#af173e;color:var(--sp-ink)!important;position:fixed!important;inset:0!important;margin:auto!important;width:min(610px,94vw)!important;max-height:calc(100dvh - 124px)!important;overflow:auto!important;background:linear-gradient(130deg,#f7fcfff7,#dcecffed 60%,#ddfcfbf2)!important;border:1px solid var(--sp-edge)!important;box-shadow:0 20px 80px #13294849,inset 0 1px white!important;backdrop-filter:blur(26px);border-radius:24px!important;padding:22px!important;text-align:left;box-sizing:border-box;font:500 13px/1.6 Pretendard,system-ui,sans-serif!important}
+#sheetPaste:not([open]){display:none!important}
+:is(.dark,.zalnet-dark) #sheetPaste{--sp-ink:#eff6ff;--sp-fill:#ffffff12;--sp-edge:#ffffff33;--sp-error:#ffa6ac;background:linear-gradient(135deg,#19243bf7,#19334df7)!important;color-scheme:dark}
+#sheetPaste::backdrop{background:#0b1e3b55;backdrop-filter:blur(6px)}
+#sheetPaste h2{font-size:19px!important;font-weight:750!important;margin:0 0 8px!important;color:inherit!important}
+#sheetPaste textarea{box-sizing:border-box!important;width:100%!important;height:clamp(130px,29vh,300px)!important;min-height:100px!important;padding:12px!important;margin:14px 0 6px!important;tab-size:14;white-space:pre;overflow:auto;resize:vertical!important;font:12px/1.65 Consolas,monospace!important}
+#sheetPaste :is(textarea,button){background:var(--sp-fill)!important;color:var(--sp-ink)!important;border:1px solid var(--sp-edge)!important;border-radius:14px!important}
+#sheetPaste footer{margin-top:16px!important;display:flex!important;position:static!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;background:none!important;padding:0!important}
+#sheetPaste button{height:36px!important;padding:0 17px!important;font:650 13px Pretendard,system-ui,sans-serif!important;cursor:pointer;border-radius:22px!important}
+#sheetPaste #spApply{background:var(--sp-btn)!important;color:white!important}
+#sheetPaste #spInfo{font-weight:650;overflow-wrap:anywhere}
+#sheetPaste #spInfo[data-error=true]{color:var(--sp-error)!important}
+#sheetPaste button:disabled{opacity:.5;cursor:default}
+#sheetPaste :focus-visible{outline:2px solid #409eff!important}
+}

@@ -2,33 +2,7 @@
 (()=>{
 const by=id=>document.getElementById(id),box=by('sheetPaste'),area=by('spText'),info=by('spInfo'),apply=by('spApply'),cancel=by('spCancel');
 let kind,plan,busy=false;
-function check(ok,msg){if(!ok)throw new Error(msg)}
-function readTable(input){
- const rows=[];let row=[],field='',quoted=false;
- const text=input.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
- for(let i=0;i<=text.length;i++){
-  const c=text[i]??'\n';
-  if(quoted){
-   if(c!=='"')field+=c;
-   else if(text[i+1]==='"'){field+='"';i++}
-   else quoted=false;
-  }else if(c==='"'&&!field)quoted=true;
-  else if(c==='\t'||c==='\n'){
-   row.push(field.trim());field='';
-   if(c==='\n'){if(row.some(Boolean))rows.push(row);row=[]}
-  }else field+=c;
- }
- check(!quoted,'셀의 따옴표가 닫히지 않았습니다. 표 전체를 다시 복사해 주세요.');
- check(rows.length>1&&rows.some(r=>r.length>1),'열 제목과 데이터 행을 포함해 엑셀에서 두 열 이상 복사해 주세요.');
- return rows;
-}
-const clean=v=>String(v??'').replace(/\s/g,'');
-function number(v,label,optional=false){
- let s=clean(v).replace(/[₩원]/g,'').replace(/^\((.*)\)$/,'-$1');
- if(s==='-'||(!s&&optional))return 0;
- check(/^[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/.test(s),label+' 값을 숫자로 확인해 주세요.');
- const n=Number(s.replace(/,/g,''));check(Number.isFinite(n),label+' 값이 너무 큽니다.');return n;
-}
+{{shared:sheet-reader.js}}
 function dateCell(v){
  const d=clean(v).replace(/년|월/g,'-').replace(/일$/,'').replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3');
  if(/^\d{5}$/.test(d))return Number(d);
@@ -114,33 +88,6 @@ function prepare(kind,rows){
  return {shared,summary:summary+(shared?'':' · 쿠팡 연동용 품목코드와 재고 열이 없어 오더데스크에만 반영됩니다.'),commit:()=>{processStockUpload(sheet,'표 붙여넣기');rebuildFromSavedData()}};
 }
 const config={"out":["출고 내역","품목코드 또는 품명과 출고일자·출고수량을 복사하세요. 월별 표는 선택한 연도에 반영됩니다."],"stock":["잘넷 재고","품목코드 또는 품명과 잘넷 재고를 복사하세요. 통합 재고표는 새상품까지 머리글을 모두 포함하세요."]};
-function reset(){
- plan=null;apply.textContent='표 확인';info.dataset.error='false';info.textContent='표를 확인한 뒤 반영할 수 있습니다.';
-}
-window.openSheetPaste=key=>{
- kind=key;const [title,hint]=config[key];
- by('spTitle').textContent=title+' · 엑셀 표 붙여넣기';by('spHint').textContent=hint;
- reset();area.value='';box.showModal();area.focus();
-};
-area.oninput=reset;
-cancel.onclick=()=>box.close();
-box.oncancel=e=>{if(busy)e.preventDefault()};
-box.onclose=()=>{area.value='';plan=null};
-box.addEventListener('keydown',e=>e.stopPropagation());
-apply.onclick=async()=>{
- if(busy)return;
- try{
-  if(!plan){
-   plan=prepare(kind,readTable(area.value));
-   info.dataset.error='false';info.textContent=plan.summary;apply.textContent=plan.replaceAll?'모든 연도 삭제 후 교체':'반영하기';return;
+{{shared:sheet-dialog.js}}   info.dataset.error='false';info.textContent=plan.summary;apply.textContent=plan.replaceAll?'모든 연도 삭제 후 교체':'반영하기';return;
   }
-  busy=apply.disabled=cancel.disabled=area.readOnly=true;
-  const done=plan;
-  await done.commit();box.close();
-  if(done.shared&&window.parent!==window&&window.__ZALNET_INITIAL_THEME__){
-   try{sharePaste(done.shared,kind)}catch(e){showToast('이 앱에는 반영했지만 공용 엑셀 전송 실패 · '+e.message,'warning')}
-  }
- }catch(e){reset();info.dataset.error='true';info.textContent=e.message||'표를 처리하지 못했습니다.'}
- finally{busy=apply.disabled=cancel.disabled=area.readOnly=false}
-};
-})();
+{{shared:sheet-commit.js}}})();
