@@ -57,6 +57,7 @@ function setScopeFilter(scope) {
     const rows = getFilteredRows();
     const monthlyCls = isMonthlyExpanded ? '' : 'hidden';
     if (rows.length === 0) {
+      deskRows.clear(tbody);
       if (currentScope === 'PROD_LIST' && masterProducts.length === 0) {
         tbody.innerHTML = `
           <tr>
@@ -92,7 +93,7 @@ function setScopeFilter(scope) {
     let sumYearTotal = 0;
     let sumStockGj = 0, sumTransitPcs = 0;
     let sumAvail = 0, sumTarget = 0, sumRecPcs = 0;
-    tbody.innerHTML = rows.map(r => {
+    for (const r of rows) {
       for (let m = 1; m <= 12; m++) sumMonths[m] += (r.monthly[m] || 0);
       sumYearTotal += r.yearTotal;
       sumStockGj += r.stock_gj;
@@ -100,6 +101,8 @@ function setScopeFilter(scope) {
       sumAvail += r.totalAvailable;
       sumTarget += r.targetStock;
       sumRecPcs += r.recOrderPcs;
+    }
+    deskRows.render(tbody,rows,r => {
       const checked = selectedCodes.has(r.code) ? 'checked' : '';
 
 
@@ -210,7 +213,7 @@ function setScopeFilter(scope) {
           </td>
         </tr>
       `;
-    }).join('');
+    },54);
     const footMonthCells = [1,2,3,4,5,6,7,8,9,10,11,12].map(m =>
       `<td class="p-2.5 text-right col-monthly ${monthlyCls}">${sumMonths[m].toLocaleString()}</td>`
     ).join('');
