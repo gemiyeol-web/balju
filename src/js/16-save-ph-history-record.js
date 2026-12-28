@@ -236,7 +236,7 @@ function savePhHistoryRecord() {
           </td>
           <td class="p-3 text-right font-extrabold text-indigo-950 text-sm">${(ent.qty || 0).toLocaleString()}개</td>
           <td class="p-3 text-center font-semibold text-slate-700">${ent.orderDate || '-'}</td>
-          <td class="p-3 text-center font-semibold text-slate-800">${ent.etaDate || '미지정'} ${ddayBadge}</td>
+          <td class="p-3 text-center font-semibold text-slate-800 whitespace-nowrap">${ent.etaDate || '미지정'} ${ddayBadge}</td>
           <td class="p-3 text-slate-700">${ent.memo ? `<span class="bg-yellow-50 text-yellow-950 border border-yellow-300 px-2 py-0.5 rounded font-semibold">📝 ${escapeHtml(ent.memo)}</span>` : '<span class="text-slate-300">-</span>'}</td>
           <td class="p-3 text-center space-x-1">
             <button type="button" onclick="openOrderEditModal('${r.code}', '${ent.id}', false)" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] transition">✏️ 수정</button>

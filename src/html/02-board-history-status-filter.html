@@ -25,7 +25,8 @@
           </div>
           <div id="boardActiveActionBtns" class="flex flex-wrap items-center gap-1.5">
 
-            <button type="button" onclick="markAllActiveOrdersReceived()" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3 py-1.5 rounded-lg shadow-sm transition" title="발주 현황판의 모든 발주 건을 잘넷 재고로 일괄 입고완료 처리합니다">
+            <button type="button" id="odBatchEdit" disabled aria-controls="odBatchBar" aria-expanded="false" onclick="showBoardBatch($id('odBatchBar').hidden)" title="미입고 목록에서 수정할 발주 건을 체크하세요">선택 수정</button>
+            <button type="button" id="odReceiveAll" onclick="markAllActiveOrdersReceived()" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3 py-1.5 rounded-lg shadow-sm transition" title="발주 현황판의 모든 발주 건을 잘넷 재고로 일괄 입고완료 처리합니다">
 전체 입고 완료
             </button>
           </div>
@@ -40,6 +41,17 @@
 
         </div>
       </div>
+      <div id="odBatchBar" class="od-bar" hidden>
+  <strong id="odBatchCount"></strong>
+  <select id="odBatchField" aria-label="일괄 수정 항목" onchange="changeBoardField()">
+    <option value="etaDate">입고예정일</option><option value="orderDate">발주일자</option><option value="memo">메모</option>
+  </select>
+  <input type="date" id="odBatchDate" aria-label="새 입고예정일">
+  <input type="text" id="odBatchMemo" aria-label="새 메모" placeholder="새 메모 입력" hidden>
+  <span id="odBatchHint">발주일과 수량은 유지됩니다.</span>
+  <button type="button" onclick="selectBoardRows(false)">선택 해제</button>
+  <button type="button" onclick="applyBoardBatch()">일괄 적용</button>
+</div>
       <div id="activeOrdersBody" class="p-3.5 bg-slate-100"></div>
 
 </section></div>

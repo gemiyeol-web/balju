@@ -101,7 +101,38 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 #odShell :is(#inventoryTableFoot,#activeOrdersBody tfoot) td{font-weight:700;background:var(--od-sticky)!important;color:var(--ink)!important;border-top:1px solid var(--line);padding:10px 8px;white-space:nowrap}
 #odShell #inventoryTableFoot td:first-child{color:var(--accent)!important}
 #odShell #activeOrdersBody .od-product{min-width:150px;max-width:240px;white-space:normal;overflow-wrap:anywhere}
-#odShell #activeOrdersBody .od-when{display:block;margin:2px auto 0;font-size:11px;color:var(--accent);font-weight:700}
+
+#odShell #activeOrdersBody .od-eta{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:600}
+#odShell #activeOrdersBody .od-when{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--accent);background:color-mix(in srgb,currentColor 10%,transparent);border-radius:20px;padding:2px 7px}
+#odShell #activeOrdersBody tbody tr.od-picked{background:var(--od-selected)!important}
+#odShell #activeOrdersBody .od-check{width:34px;text-align:center}
+#odShell #activeOrdersBody .od-check input{width:15px;height:15px;vertical-align:middle;cursor:pointer;accent-color:var(--accent)}
+#odShell #odBoardPanel #odBatchEdit:enabled,#odShell #odBatchBar button:last-child{color:var(--accent)!important;background:var(--lens)!important}
+#odShell #odBatchBar{background:var(--panel);border:1px solid var(--rim);border-radius:16px;margin-top:12px;padding:9px 12px;gap:9px;font-size:12px}
+#odBatchCount{color:var(--accent)}
+#odBatchHint{color:var(--muted);margin-right:auto}
+#odShell #odBatchBar input{padding:6px 10px;min-width:145px}
+#odShell #odBatchBar :is(input,select){height:34px;border-radius:12px;border:1px solid var(--od-edge);background:var(--od-field);color:var(--ink)}
+#dashboardSubtotalsBar{container-type:inline-size;font-variant-numeric:tabular-nums}
+.od-sub-head{display:flex;align-items:baseline;gap:8px;margin:0 3px 10px;font-size:13px}
+.od-sub-head span,.od-sub-item small{color:var(--muted);font-size:11px;font-weight:550}
+.od-sub-head b{margin-left:auto;color:var(--accent)}
+.od-sub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#odShell .od-sub-grid .od-sub-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:3px 11px;text-align:left;background:var(--panel);border:1px solid var(--rim);border-radius:12px;min-height:38px;padding:7px 12px;color:var(--ink);font-size:12px;cursor:pointer}
+#odShell .od-sub-grid .od-sub-item[aria-pressed=true]{background:var(--lens);box-shadow:inset 0 0 0 1px var(--accent)}
+.od-sub-name{display:flex;align-items:center;gap:7px;min-width:0;font-weight:650}
+.od-sub-tile{position:relative;min-width:0}
+#odShell .od-sub-grid .od-sub-tile .od-sub-item{width:100%;height:100%;padding-left:27px}
+#odShell .od-sub-tile button.od-sub-color{position:absolute;top:50%;left:4px;transform:translateY(-50%);width:23px;min-height:0;height:26px;display:grid;place-items:center;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;border-radius:12px}
+.od-sub-color:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--maker)}
+.od-sub-color:hover:before{box-shadow:0 0 0 3px color-mix(in srgb,var(--maker) 20%,transparent)}
+.od-sub-name span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.od-sub-item b{text-align:right;min-width:62px;font-size:13px}
+.od-amount{grid-column:1/-1;text-align:right;font-size:11px;color:var(--muted)}
+@container(max-width:1010px){.od-sub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container(max-width:755px){.od-sub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:510px){.od-sub-grid{grid-template-columns:minmax(0,1fr)}}
+
 #odShell #activeOrdersBody .od-when.late,#odShell #odBoardPanel #activeOrdersBody td .od-management button.od-danger{color:var(--od-bad)!important}
 #odShell #odBoardPanel #activeOrdersBody td .od-management button.od-receive{color:var(--od-good)!important}
 #odShell #activeOrdersBody .od-management{display:flex;justify-content:center;align-items:center;gap:5px}

@@ -54,42 +54,6 @@ function getScopedRows() {
         allOrderEntries.push({ row: r, entry: ent, batchSeq: idx + 1, totalBatches, entDdayStr, entDelayed, entryAmount });
       });
     });
-    const subtotalEl = $id('dashboardSubtotalsBar');
-    if (subtotalEl) {
-      const mfgSubtotalMap = {};
-    const scopedRows = activeProductRows;
-      scopedRows.forEach(r => {
-        const effectiveQty = r.inTransitQty > 0 ? r.inTransitQty : 0;
-        if (effectiveQty <= 0) return;
-        const mfg = r.manufacturer || '미지정';
-        if (!mfgSubtotalMap[mfg]) mfgSubtotalMap[mfg] = { mfg, itemCount: 0, totalQty: 0, totalAmount: 0, hasPrice: false };
-        const uPrice = parseFloat(r.unitPrice || r.price || 0) || 0;
-        mfgSubtotalMap[mfg].itemCount += 1;
-        mfgSubtotalMap[mfg].totalQty += effectiveQty;
-        mfgSubtotalMap[mfg].totalAmount += effectiveQty * (uPrice > 0 ? uPrice : 1);
-        if (uPrice > 0) mfgSubtotalMap[mfg].hasPrice = true;
-      });
-      const mfgSubtotals = Object.values(mfgSubtotalMap).sort((a, b) => (b.totalAmount - a.totalAmount) || (b.totalQty - a.totalQty));
-      if (mfgSubtotals.length > 0) {
-        subtotalEl.innerHTML = `
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="font-extrabold text-slate-800 shrink-0">제조사별 발주 소계 (금액·수량 내림차순):</span>
-            ${mfgSubtotals.map((s, idx) => `
-              <div onclick="filterByManufacturerQuick('${s.mfg.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50 border border-slate-300 rounded-lg px-2.5 py-1 shadow-2xs cursor-pointer transition">
-                <span class="text-[10px] font-black text-slate-400">#${idx + 1}</span>
-                ${renderManufacturerBadge(s.mfg, false)}
-                <span class="font-extrabold text-slate-900">${s.hasPrice ? s.totalAmount.toLocaleString() + '원' : s.totalQty.toLocaleString() + '개'}</span>
-                <span class="text-[11px] text-slate-500">(${s.itemCount}품목${s.hasPrice ? ' · ' + s.totalQty.toLocaleString() + '개' : ''})</span>
-              </div>
-            `).join('')}
-          </div>
-        `;
-        subtotalEl.classList.remove('hidden');
-      } else {
-subtotalEl.innerHTML='';
-subtotalEl.classList.add('hidden');
-      }
-    }
     const activeBadge = $id('boardActiveCountBadge');
     const histBadge = $id('boardHistoryCountBadge');
     if (activeBadge) activeBadge.textContent = `${allOrderEntries.length}건`;
@@ -128,6 +92,7 @@ subtotalEl.classList.add('hidden');
       return asc ? va.localeCompare(vb) : vb.localeCompare(va);
     };
     if (activeOrderBoardTab === 'HISTORY') {
+      setBoardRows([]);
       const statusFilterVal = $id('boardHistoryStatusFilter')?.value || 'ALL';
       let filteredHist = historyList.filter(h => {
         if (statusFilterVal !== 'ALL' && h.status !== statusFilterVal) return false;
@@ -269,6 +234,7 @@ summaryTextEl.textContent='진행 중인 발주가 없습니다.';
           <table class="w-full text-left border-collapse text-xs text-slate-800">
             <thead>
               <tr class="bg-slate-200 text-slate-950 font-extrabold border-b-2 border-slate-400 whitespace-nowrap select-none">
+                <th class="od-check"><input id="odSelectVisible" type="checkbox" aria-label="조회된 미입고 발주 전체 선택" onchange="selectBoardRows(this.checked)"></th>
                 <th class="p-2.5 bg-slate-200 text-slate-950 font-extrabold">품목코드</th>
                 <th onclick="toggleActiveOrderHeaderSort('MFG')" class="p-2.5 bg-slate-200 hover:bg-slate-300 text-slate-950 font-extrabold cursor-pointer transition" title="클릭하여 제조사순 정렬">제조사 ↕</th>
                 <th onclick="toggleActiveOrderHeaderSort('NAME')" class="p-2.5 bg-slate-200 hover:bg-slate-300 text-slate-950 font-extrabold cursor-pointer transition" title="클릭하여 제품명순 정렬">품목명 / 규격 ↕</th>
@@ -286,7 +252,7 @@ summaryTextEl.textContent='진행 중인 발주가 없습니다.';
             </thead>
             <tbody class="divide-y divide-slate-200">
               ${filteredEntries.length === 0 ? `
-                <tr><td colspan="13" class="p-6 text-center text-slate-400">발주 현황판 검색 조건에 일치하는 발주 내역이 없습니다.</td></tr>
+                <tr><td colspan="14" class="p-6 text-center text-slate-400">발주 현황판 검색 조건에 일치하는 발주 내역이 없습니다.</td></tr>
               ` : filteredEntries.map(item => {
                 const r = item.row;
                 const ent = item.entry;
@@ -296,7 +262,8 @@ const seqBadge=`<span class="inline-block bg-indigo-100 text-indigo-900 border b
                   ? `<button type="button" onclick="openOrderMemoModal('${r.code}', '${ent.id}')" class="od-memo inline-block max-w-[160px] truncate" title="${escapeHtml(ent.memo)}">${escapeHtml(ent.memo)}</button>`
                   : `<button type="button" onclick="openOrderMemoModal('${r.code}', '${ent.id}')" class="od-memo">+ 메모</button>`;
                 return `
-                  <tr class="odd:bg-white even:bg-slate-50/90 hover:bg-amber-50/70 transition whitespace-nowrap">
+                  <tr class="${boardSelection.has(boardKey(item))?'od-picked ':''}odd:bg-white even:bg-slate-50/90 hover:bg-amber-50/70 transition whitespace-nowrap">
+                    <td class="od-check"><input class="od-select-entry" type="checkbox" aria-label="${escapeHtml(r.name+' '+itemBatchLabel)} 선택" value="${escapeHtml(boardKey(item))}" ${boardSelection.has(boardKey(item))?'checked':''} onchange="checkBoardRow(this);syncBoardSelection()"></td>
                     <td class="p-2.5 font-mono text-slate-600 font-semibold">${escapeHtml(r.code)}</td>
                     <td class="od-mfg">${renderManufacturerBadge(r.manufacturer)}</td>
                     <td class="od-product">
@@ -312,8 +279,7 @@ const seqBadge=`<span class="inline-block bg-indigo-100 text-indigo-900 border b
                     </td>
                     <td class="p-2.5 text-center font-medium text-slate-700">${ent.orderDate || '-'}</td>
                     <td class="p-2.5 text-center">
-                      <span class="font-semibold text-slate-800">${ent.etaDate || '미지정'}</span>
-<span class="od-when ${item.entDelayed ? "late" : ""}">${item.entDdayStr}</span>
+                      <span class="od-eta">${ent.etaDate || '미지정'}${ent.etaDate ? `<span class="od-when ${item.entDelayed ? "late" : ""}">${item.entDdayStr==='D-0'?'D-Day':item.entDdayStr}</span>` : ''}</span>
                     </td>
                     <td class="p-2.5 text-right font-extrabold text-emerald-700 bg-emerald-50/50">${r.totalAvailable.toLocaleString()}개</td>
                     <td class="p-2.5 text-center font-semibold text-slate-700">${r.depletionDateStr}</td>
@@ -331,7 +297,7 @@ const seqBadge=`<span class="inline-block bg-indigo-100 text-indigo-900 border b
             </tbody>
             <tfoot>
               <tr class="bg-slate-800 font-extrabold text-white border-t border-slate-700">
-                <td colspan="6" class="p-2.5 text-right">발주 현황판 조회 수량 합계 (${filteredEntries.length}건 / 전체 ${activeProductRows.length}품목)</td>
+                <td colspan="7" class="p-2.5 text-right">발주 현황판 조회 수량 합계 (${filteredEntries.length}건 / 전체 ${activeProductRows.length}품목)</td>
                 <td class="p-2.5 text-right text-amber-300 text-sm">${totalActivePcs.toLocaleString()}개</td>
                 <td colspan="6" class="p-2.5"></td>
               </tr>
@@ -340,5 +306,5 @@ const seqBadge=`<span class="inline-block bg-indigo-100 text-indigo-900 border b
         </div>
       `;
     }
+    setBoardRows(filteredEntries);
   }
-  

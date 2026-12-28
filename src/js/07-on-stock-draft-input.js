@@ -78,39 +78,36 @@ function onStockDraftInput(code, val) {
     updateDashboardSubtotalsLive();
   }
   function updateDashboardSubtotalsLive() {
-    const subtotalEl = $id('dashboardSubtotalsBar');
-    if (!subtotalEl) return;
-    const mfgSubtotalMap = {};
-    const scopedRows = getScopedRows();
-    scopedRows.forEach(r => {
-      const effectiveQty = getEffectiveOrderQtyForRow(r);
-      if (effectiveQty <= 0) return;
-      const mfg = r.manufacturer || '미지정';
-      if (!mfgSubtotalMap[mfg]) mfgSubtotalMap[mfg] = { mfg, itemCount: 0, totalQty: 0, totalAmount: 0, hasPrice: false };
-      const uPrice = parseFloat(r.unitPrice || r.price || 0) || 0;
-      mfgSubtotalMap[mfg].itemCount += 1;
-      mfgSubtotalMap[mfg].totalQty += effectiveQty;
-      mfgSubtotalMap[mfg].totalAmount += effectiveQty * (uPrice > 0 ? uPrice : 1);
-      if (uPrice > 0) mfgSubtotalMap[mfg].hasPrice = true;
-    });
-    const mfgSubtotals = Object.values(mfgSubtotalMap).sort((a, b) => (b.totalAmount - a.totalAmount) || (b.totalQty - a.totalQty));
-    if (mfgSubtotals.length > 0) {
-      subtotalEl.innerHTML = `
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="font-extrabold text-slate-800 shrink-0">제조사별 발주 소계 (금액·수량 내림차순):</span>
-          ${mfgSubtotals.map((s, idx) => `
-            <div onclick="filterByManufacturerQuick('${s.mfg.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50 border border-slate-300 rounded-lg px-2.5 py-1 shadow-2xs cursor-pointer transition">
-              <span class="text-[10px] font-black text-slate-400">#${idx + 1}</span>
-              ${renderManufacturerBadge(s.mfg, false)}
-              <span class="font-extrabold text-slate-900">${s.hasPrice ? s.totalAmount.toLocaleString() + '원' : s.totalQty.toLocaleString() + '개'}</span>
-              <span class="text-[11px] text-slate-500">(${s.itemCount}품목${s.hasPrice ? ' · ' + s.totalQty.toLocaleString() + '개' : ''})</span>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    } else {
-      subtotalEl.innerHTML = `<span class="text-slate-500 font-medium">제조사별 발주 소계: 발주 수량(개)을 입력하면 제조사별 소계가 금액(수량) 내림차순으로 자동 정렬되어 표시됩니다.</span>`;
+    const bar=$id('dashboardSubtotalsBar');
+    if(!bar)return;
+    const totals=new Map();
+    for(const row of getScopedRows()){
+      const qty=Number(pendingOrderDrafts[row.code]?.qty ?? row.inTransitQty);
+      if(!(qty>0))continue;
+      const name=row.manufacturer||'미지정';
+      const group=totals.get(name)||{name,count:0,qty:0,amount:0,priced:0};
+      const price=Number(row.unitPrice||row.price);
+      group.qty+=qty;
+      group.count++;
+      if(price>0){group.amount+=price*qty;group.priced++}
+      totals.set(name,group);
     }
+    const groups=[...totals.values()].sort((a,b)=>b.amount-a.amount || b.qty-a.qty);
+    bar.classList.toggle('hidden',!groups.length);
+    if(!groups.length){bar.replaceChildren();return}
+    const fmt=n=>n.toLocaleString('ko-KR');
+    const total=groups.reduce((sum,g)=>sum+g.qty,0);
+    const label=escapeHtml($id('manufacturerSelect')?.value||'ALL');
+    bar.innerHTML=`<div class="od-sub-head"><strong>제조사별 발주 소계</strong><span>${groups.length}곳</span><b>총 ${fmt(total)}개</b></div>
+    <div class="od-sub-grid">${groups.map(g=>{
+      const name=escapeHtml(g.name);
+      const color=getManufacturerHexColor(g.name);
+      const amount=g.priced ? fmt(g.amount)+'원'+(g.priced<g.count?' (단가 등록분)':'') : '';
+      return `<div class="od-sub-tile"><button type="button" data-maker="${name}" class="od-sub-color" aria-label="${name} 색상 설정" title="제조사 색상 설정" onclick="openMfgColorModal(this.dataset.maker)" style="--maker:${/^#[0-9a-f]{6}$/i.test(color)?color:'#64748b'}"></button><button type="button" class="od-sub-item" data-maker="${name}" aria-pressed="${name===label}" onclick="filterByManufacturerQuick(this.dataset.maker)" title="${name} · ${g.count}품목 · ${fmt(g.qty)}개${amount?' · '+amount:''}">
+        <span class="od-sub-name"><span>${name}</span></span>
+        <small>${g.count}품목</small><b>${fmt(g.qty)}개</b>${amount?'<span class="od-amount">'+amount+'</span>':''}
+      </button></div>`;
+    }).join('')}</div>`;
   }
   function onOrderQtyInputBlurOrChange(code, inputEl) {
     if (!inputEl) return;

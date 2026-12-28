@@ -45,6 +45,7 @@ function setScopeFilter(scope) {
   }
   function renderTable() {
     updateMonthlyColumnsUI();
+    updateDashboardSubtotalsLive();
     const filterCount = ['manufacturerSelect', 'managerSelect'].filter(id => $id(id).value && $id(id).value !== 'ALL').length;
     $id('odFilterCount').textContent = filterCount ? filterCount : '';
     const winScrollX = window.scrollX;

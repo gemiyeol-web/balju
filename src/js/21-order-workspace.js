@@ -62,6 +62,7 @@ function show(view,animate=true){
  if(view==='settings')return openOrderSettings();
  shell.dataset.page=view;
  const board=view==='board';
+ if(!board && boardSelection.size)selectBoardRows(false);
  $('odWrite').hidden=$('odWriteCards').hidden=board;
  $('odBoard').hidden=$('odBoardCards').hidden=!board;
  $('odTitle').textContent=board?'발주 현황':'발주서 작성';
