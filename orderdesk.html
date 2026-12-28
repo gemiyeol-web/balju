@@ -442,7 +442,38 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 #odShell :is(#inventoryTableFoot,#activeOrdersBody tfoot) td{font-weight:700;background:var(--od-sticky)!important;color:var(--ink)!important;border-top:1px solid var(--line);padding:10px 8px;white-space:nowrap}
 #odShell #inventoryTableFoot td:first-child{color:var(--accent)!important}
 #odShell #activeOrdersBody .od-product{min-width:150px;max-width:240px;white-space:normal;overflow-wrap:anywhere}
-#odShell #activeOrdersBody .od-when{display:block;margin:2px auto 0;font-size:11px;color:var(--accent);font-weight:700}
+
+#odShell #activeOrdersBody .od-eta{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:600}
+#odShell #activeOrdersBody .od-when{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--accent);background:color-mix(in srgb,currentColor 10%,transparent);border-radius:20px;padding:2px 7px}
+#odShell #activeOrdersBody tbody tr.od-picked{background:var(--od-selected)!important}
+#odShell #activeOrdersBody .od-check{width:34px;text-align:center}
+#odShell #activeOrdersBody .od-check input{width:15px;height:15px;vertical-align:middle;cursor:pointer;accent-color:var(--accent)}
+#odShell #odBoardPanel #odBatchEdit:enabled,#odShell #odBatchBar button:last-child{color:var(--accent)!important;background:var(--lens)!important}
+#odShell #odBatchBar{background:var(--panel);border:1px solid var(--rim);border-radius:16px;margin-top:12px;padding:9px 12px;gap:9px;font-size:12px}
+#odBatchCount{color:var(--accent)}
+#odBatchHint{color:var(--muted);margin-right:auto}
+#odShell #odBatchBar input{padding:6px 10px;min-width:145px}
+#odShell #odBatchBar :is(input,select){height:34px;border-radius:12px;border:1px solid var(--od-edge);background:var(--od-field);color:var(--ink)}
+#dashboardSubtotalsBar{container-type:inline-size;font-variant-numeric:tabular-nums}
+.od-sub-head{display:flex;align-items:baseline;gap:8px;margin:0 3px 10px;font-size:13px}
+.od-sub-head span,.od-sub-item small{color:var(--muted);font-size:11px;font-weight:550}
+.od-sub-head b{margin-left:auto;color:var(--accent)}
+.od-sub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#odShell .od-sub-grid .od-sub-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:3px 11px;text-align:left;background:var(--panel);border:1px solid var(--rim);border-radius:12px;min-height:38px;padding:7px 12px;color:var(--ink);font-size:12px;cursor:pointer}
+#odShell .od-sub-grid .od-sub-item[aria-pressed=true]{background:var(--lens);box-shadow:inset 0 0 0 1px var(--accent)}
+.od-sub-name{display:flex;align-items:center;gap:7px;min-width:0;font-weight:650}
+.od-sub-tile{position:relative;min-width:0}
+#odShell .od-sub-grid .od-sub-tile .od-sub-item{width:100%;height:100%;padding-left:27px}
+#odShell .od-sub-tile button.od-sub-color{position:absolute;top:50%;left:4px;transform:translateY(-50%);width:23px;min-height:0;height:26px;display:grid;place-items:center;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;border-radius:12px}
+.od-sub-color:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--maker)}
+.od-sub-color:hover:before{box-shadow:0 0 0 3px color-mix(in srgb,var(--maker) 20%,transparent)}
+.od-sub-name span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.od-sub-item b{text-align:right;min-width:62px;font-size:13px}
+.od-amount{grid-column:1/-1;text-align:right;font-size:11px;color:var(--muted)}
+@container(max-width:1010px){.od-sub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container(max-width:755px){.od-sub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:510px){.od-sub-grid{grid-template-columns:minmax(0,1fr)}}
+
 #odShell #activeOrdersBody .od-when.late,#odShell #odBoardPanel #activeOrdersBody td .od-management button.od-danger{color:var(--od-bad)!important}
 #odShell #odBoardPanel #activeOrdersBody td .od-management button.od-receive{color:var(--od-good)!important}
 #odShell #activeOrdersBody .od-management{display:flex;justify-content:center;align-items:center;gap:5px}
@@ -560,7 +591,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
           </div>
           <div id="boardActiveActionBtns" class="flex flex-wrap items-center gap-1.5">
 
-            <button type="button" onclick="markAllActiveOrdersReceived()" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3 py-1.5 rounded-lg shadow-sm transition" title="발주 현황판의 모든 발주 건을 잘넷 재고로 일괄 입고완료 처리합니다">
+            <button type="button" id="odBatchEdit" disabled aria-controls="odBatchBar" aria-expanded="false" onclick="showBoardBatch($id('odBatchBar').hidden)" title="미입고 목록에서 수정할 발주 건을 체크하세요">선택 수정</button>
+            <button type="button" id="odReceiveAll" onclick="markAllActiveOrdersReceived()" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3 py-1.5 rounded-lg shadow-sm transition" title="발주 현황판의 모든 발주 건을 잘넷 재고로 일괄 입고완료 처리합니다">
 전체 입고 완료
             </button>
           </div>
@@ -575,6 +607,17 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 
         </div>
       </div>
+      <div id="odBatchBar" class="od-bar" hidden>
+  <strong id="odBatchCount"></strong>
+  <select id="odBatchField" aria-label="일괄 수정 항목" onchange="changeBoardField()">
+    <option value="etaDate">입고예정일</option><option value="orderDate">발주일자</option><option value="memo">메모</option>
+  </select>
+  <input type="date" id="odBatchDate" aria-label="새 입고예정일">
+  <input type="text" id="odBatchMemo" aria-label="새 메모" placeholder="새 메모 입력" hidden>
+  <span id="odBatchHint">발주일과 수량은 유지됩니다.</span>
+  <button type="button" onclick="selectBoardRows(false)">선택 해제</button>
+  <button type="button" onclick="applyBoardBatch()">일괄 적용</button>
+</div>
       <div id="activeOrdersBody" class="p-3.5 bg-slate-100"></div>
 
 </section></div>
@@ -2702,39 +2745,36 @@ return history;
     updateDashboardSubtotalsLive();
   }
   function updateDashboardSubtotalsLive() {
-    const subtotalEl = $id('dashboardSubtotalsBar');
-    if (!subtotalEl) return;
-    const mfgSubtotalMap = {};
-    const scopedRows = getScopedRows();
-    scopedRows.forEach(r => {
-      const effectiveQty = getEffectiveOrderQtyForRow(r);
-      if (effectiveQty <= 0) return;
-      const mfg = r.manufacturer || '미지정';
-      if (!mfgSubtotalMap[mfg]) mfgSubtotalMap[mfg] = { mfg, itemCount: 0, totalQty: 0, totalAmount: 0, hasPrice: false };
-      const uPrice = parseFloat(r.unitPrice || r.price || 0) || 0;
-      mfgSubtotalMap[mfg].itemCount += 1;
-      mfgSubtotalMap[mfg].totalQty += effectiveQty;
-      mfgSubtotalMap[mfg].totalAmount += effectiveQty * (uPrice > 0 ? uPrice : 1);
-      if (uPrice > 0) mfgSubtotalMap[mfg].hasPrice = true;
-    });
-    const mfgSubtotals = Object.values(mfgSubtotalMap).sort((a, b) => (b.totalAmount - a.totalAmount) || (b.totalQty - a.totalQty));
-    if (mfgSubtotals.length > 0) {
-      subtotalEl.innerHTML = `
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="font-extrabold text-slate-800 shrink-0">제조사별 발주 소계 (금액·수량 내림차순):</span>
-          ${mfgSubtotals.map((s, idx) => `
-            <div onclick="filterByManufacturerQuick('${s.mfg.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50 border border-slate-300 rounded-lg px-2.5 py-1 shadow-2xs cursor-pointer transition">
-              <span class="text-[10px] font-black text-slate-400">#${idx + 1}</span>
-              ${renderManufacturerBadge(s.mfg, false)}
-              <span class="font-extrabold text-slate-900">${s.hasPrice ? s.totalAmount.toLocaleString() + '원' : s.totalQty.toLocaleString() + '개'}</span>
-              <span class="text-[11px] text-slate-500">(${s.itemCount}품목${s.hasPrice ? ' · ' + s.totalQty.toLocaleString() + '개' : ''})</span>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    } else {
-      subtotalEl.innerHTML = `<span class="text-slate-500 font-medium">제조사별 발주 소계: 발주 수량(개)을 입력하면 제조사별 소계가 금액(수량) 내림차순으로 자동 정렬되어 표시됩니다.</span>`;
+    const bar=$id('dashboardSubtotalsBar');
+    if(!bar)return;
+    const totals=new Map();
+    for(const row of getScopedRows()){
+      const qty=Number(pendingOrderDrafts[row.code]?.qty ?? row.inTransitQty);
+      if(!(qty>0))continue;
+      const name=row.manufacturer||'미지정';
+      const group=totals.get(name)||{name,count:0,qty:0,amount:0,priced:0};
+      const price=Number(row.unitPrice||row.price);
+      group.qty+=qty;
+      group.count++;
+      if(price>0){group.amount+=price*qty;group.priced++}
+      totals.set(name,group);
     }
+    const groups=[...totals.values()].sort((a,b)=>b.amount-a.amount || b.qty-a.qty);
+    bar.classList.toggle('hidden',!groups.length);
+    if(!groups.length){bar.replaceChildren();return}
+    const fmt=n=>n.toLocaleString('ko-KR');
+    const total=groups.reduce((sum,g)=>sum+g.qty,0);
+    const label=escapeHtml($id('manufacturerSelect')?.value||'ALL');
+    bar.innerHTML=`<div class="od-sub-head"><strong>제조사별 발주 소계</strong><span>${groups.length}곳</span><b>총 ${fmt(total)}개</b></div>
+    <div class="od-sub-grid">${groups.map(g=>{
+      const name=escapeHtml(g.name);
+      const color=getManufacturerHexColor(g.name);
+      const amount=g.priced ? fmt(g.amount)+'원'+(g.priced<g.count?' (단가 등록분)':'') : '';
+      return `<div class="od-sub-tile"><button type="button" data-maker="${name}" class="od-sub-color" aria-label="${name} 색상 설정" title="제조사 색상 설정" onclick="openMfgColorModal(this.dataset.maker)" style="--maker:${/^#[0-9a-f]{6}$/i.test(color)?color:'#64748b'}"></button><button type="button" class="od-sub-item" data-maker="${name}" aria-pressed="${name===label}" onclick="filterByManufacturerQuick(this.dataset.maker)" title="${name} · ${g.count}품목 · ${fmt(g.qty)}개${amount?' · '+amount:''}">
+        <span class="od-sub-name"><span>${name}</span></span>
+        <small>${g.count}품목</small><b>${fmt(g.qty)}개</b>${amount?'<span class="od-amount">'+amount+'</span>':''}
+      </button></div>`;
+    }).join('')}</div>`;
   }
   function onOrderQtyInputBlurOrChange(code, inputEl) {
     if (!inputEl) return;
@@ -4336,7 +4376,99 @@ const itemSales={
     const podModal = $id('productOrderDetailModal');
     if (podModal && !podModal.classList.contains('hidden')) { renderProductOrderDetailModal(); }
   }
-  function getScopedRows() {
+  // One product can have several independent outstanding orders.
+const boardSelection = new Set();
+const boardKey = item => JSON.stringify([item.row.code,item.entry.id]);
+let boardVisible = [];
+function syncBoardSelection(){
+  const count=boardSelection.size;
+  const all=$id('odSelectVisible');
+  if(all){
+    all.checked=count>0 && count===boardVisible.length;
+    all.indeterminate=count>0 && count<boardVisible.length;
+    all.disabled=!boardVisible.length;
+  }
+  $id('odBatchEdit').textContent=count ? '선택 수정 · '+count+'건' : '선택 수정';
+  $id('odBatchEdit').disabled=!count;
+  $id('odBatchCount').textContent=count+'건 선택';
+  $id('odReceiveAll').hidden=!!count;
+  if(!count){
+    $id('odBatchBar').hidden=true;
+    $id('odBatchDate').value=$id('odBatchMemo').value='';
+    $id('odBatchField').value='etaDate';
+    changeBoardField();
+  }
+  $id('odBatchEdit').setAttribute('aria-expanded', String(!$id('odBatchBar').hidden));
+}
+function setBoardRows(entries){
+  boardVisible=entries;
+  const keys=new Set(entries.map(boardKey));
+  for(const key of boardSelection)if(!keys.has(key))boardSelection.delete(key);
+  syncBoardSelection();
+}
+function checkBoardRow(input){
+  const key=input.value;
+  if(input.checked)boardSelection.add(key);
+  else boardSelection.delete(key);
+  input.closest('tr').classList.toggle('od-picked',input.checked);
+}
+function selectBoardRows(checked){
+  for(const input of $id('activeOrdersBody').querySelectorAll('input.od-select-entry')){
+    input.checked=checked;
+    checkBoardRow(input);
+  }
+  syncBoardSelection();
+}
+function showBoardBatch(open){
+  $id('odBatchBar').hidden=!open;
+  syncBoardSelection();
+  if(open)$id('odBatchField').focus();
+}
+function changeBoardField(){
+  const field=$id('odBatchField').value;
+  $id('odBatchDate').value='';
+  $id('odBatchDate').hidden=field==='memo';
+  $id('odBatchMemo').hidden=field!=='memo';
+  $id('odBatchDate').setAttribute('aria-label',field==='orderDate'?'새 발주일자':'새 입고예정일');
+  $id('odBatchHint').textContent=field==='orderDate'?'품목별 리드타임으로 입고예정일도 다시 계산합니다.':field==='memo'?'선택한 발주의 메모를 바꿉니다.':'발주일과 수량은 유지됩니다.';
+}
+function applyBoardBatch(){
+  const targets=boardVisible.filter(item=>boardSelection.has(boardKey(item)));
+  if(!targets.length)return;
+  const field=$id('odBatchField').value;
+  const memo=field==='memo';
+  const object=memo?'메모를':field==='etaDate'?'입고예정일을':'발주일자를';
+  const value=memo?$id('odBatchMemo').value.trim():$id('odBatchDate').value;
+  if(!value || (!memo && !/^\d{4}-\d\d-\d\d$/.test(value)))return showToast(object+' 입력해 주세요.','warning');
+  if(field==='etaDate' && targets.some(({entry})=>entry.orderDate>value))return showToast('입고예정일이 발주일보다 빠른 건이 있습니다. 날짜를 확인해 주세요.','warning');
+  const note=field==='orderDate'?' 품목별 리드타임으로 입고예정일도 다시 계산합니다.':'';
+  openConfirmModal('선택 발주 일괄 수정', '선택한 '+targets.length+'건의 '+object+' “'+value+'”로 변경할까요?'+note,()=>{
+    const saved=getSavedOrders(),changed=new Set();
+    for(const item of targets){
+      const {row,entry}=item;
+      const code=row.code;
+      const entries=saved[code]?.entries.filter(e=>e.id===entry.id);
+      if(entries?.length!==1 || !boardSelection.has(boardKey(item)) ||
+         ['qty','etaDate','memo','orderDate'].some(k=>(entries[0][k]||'')!==(entry[k]||'') && !(k==='orderDate'&&!entries[0][k]))){
+        return showToast('발주 내용이 바뀌었습니다. 다시 조회해 주세요.','warning');
+      }
+      if(!memo && pendingOrderDrafts[code] && entries[0]===saved[code].entries[0]){
+        return showToast('발주서 작성에서 '+code+'의 변경사항을 먼저 반영해 주세요.','warning');
+      }
+      const current=entries[0];
+      current[field]=value;
+      if(field==='orderDate')current.etaDate=calcEtaFromOrderDate(value,row.leadTimeDays);
+      changed.add(code);
+    }
+    for(const code of changed) saved[code]=normalizeOrderRecord(saved[code],getBaseDateStr(),getProductLeadTimeByCode(code));
+    if(!SafeStorage.set(STORAGE_KEY_ORDERS,saved))return;
+    boardSelection.clear();
+    recalculateAll();
+    showToast(targets.length+'건의 '+object+' 변경했습니다.','success');
+  });
+}
+
+function getScopedRows() {
     return calculatedRows.filter(r => currentScope === 'ALL' ? true : r.in_prod_list);
   }
 
@@ -4392,42 +4524,6 @@ const itemSales={
         allOrderEntries.push({ row: r, entry: ent, batchSeq: idx + 1, totalBatches, entDdayStr, entDelayed, entryAmount });
       });
     });
-    const subtotalEl = $id('dashboardSubtotalsBar');
-    if (subtotalEl) {
-      const mfgSubtotalMap = {};
-    const scopedRows = activeProductRows;
-      scopedRows.forEach(r => {
-        const effectiveQty = r.inTransitQty > 0 ? r.inTransitQty : 0;
-        if (effectiveQty <= 0) return;
-        const mfg = r.manufacturer || '미지정';
-        if (!mfgSubtotalMap[mfg]) mfgSubtotalMap[mfg] = { mfg, itemCount: 0, totalQty: 0, totalAmount: 0, hasPrice: false };
-        const uPrice = parseFloat(r.unitPrice || r.price || 0) || 0;
-        mfgSubtotalMap[mfg].itemCount += 1;
-        mfgSubtotalMap[mfg].totalQty += effectiveQty;
-        mfgSubtotalMap[mfg].totalAmount += effectiveQty * (uPrice > 0 ? uPrice : 1);
-        if (uPrice > 0) mfgSubtotalMap[mfg].hasPrice = true;
-      });
-      const mfgSubtotals = Object.values(mfgSubtotalMap).sort((a, b) => (b.totalAmount - a.totalAmount) || (b.totalQty - a.totalQty));
-      if (mfgSubtotals.length > 0) {
-        subtotalEl.innerHTML = `
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="font-extrabold text-slate-800 shrink-0">제조사별 발주 소계 (금액·수량 내림차순):</span>
-            ${mfgSubtotals.map((s, idx) => `
-              <div onclick="filterByManufacturerQuick('${s.mfg.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50 border border-slate-300 rounded-lg px-2.5 py-1 shadow-2xs cursor-pointer transition">
-                <span class="text-[10px] font-black text-slate-400">#${idx + 1}</span>
-                ${renderManufacturerBadge(s.mfg, false)}
-                <span class="font-extrabold text-slate-900">${s.hasPrice ? s.totalAmount.toLocaleString() + '원' : s.totalQty.toLocaleString() + '개'}</span>
-                <span class="text-[11px] text-slate-500">(${s.itemCount}품목${s.hasPrice ? ' · ' + s.totalQty.toLocaleString() + '개' : ''})</span>
-              </div>
-            `).join('')}
-          </div>
-        `;
-        subtotalEl.classList.remove('hidden');
-      } else {
-subtotalEl.innerHTML='';
-subtotalEl.classList.add('hidden');
-      }
-    }
     const activeBadge = $id('boardActiveCountBadge');
     const histBadge = $id('boardHistoryCountBadge');
     if (activeBadge) activeBadge.textContent = `${allOrderEntries.length}건`;
@@ -4466,6 +4562,7 @@ subtotalEl.classList.add('hidden');
       return asc ? va.localeCompare(vb) : vb.localeCompare(va);
     };
     if (activeOrderBoardTab === 'HISTORY') {
+      setBoardRows([]);
       const statusFilterVal = $id('boardHistoryStatusFilter')?.value || 'ALL';
       let filteredHist = historyList.filter(h => {
         if (statusFilterVal !== 'ALL' && h.status !== statusFilterVal) return false;
@@ -4607,6 +4704,7 @@ summaryTextEl.textContent='진행 중인 발주가 없습니다.';
           <table class="w-full text-left border-collapse text-xs text-slate-800">
             <thead>
               <tr class="bg-slate-200 text-slate-950 font-extrabold border-b-2 border-slate-400 whitespace-nowrap select-none">
+                <th class="od-check"><input id="odSelectVisible" type="checkbox" aria-label="조회된 미입고 발주 전체 선택" onchange="selectBoardRows(this.checked)"></th>
                 <th class="p-2.5 bg-slate-200 text-slate-950 font-extrabold">품목코드</th>
                 <th onclick="toggleActiveOrderHeaderSort('MFG')" class="p-2.5 bg-slate-200 hover:bg-slate-300 text-slate-950 font-extrabold cursor-pointer transition" title="클릭하여 제조사순 정렬">제조사 ↕</th>
                 <th onclick="toggleActiveOrderHeaderSort('NAME')" class="p-2.5 bg-slate-200 hover:bg-slate-300 text-slate-950 font-extrabold cursor-pointer transition" title="클릭하여 제품명순 정렬">품목명 / 규격 ↕</th>
@@ -4624,7 +4722,7 @@ summaryTextEl.textContent='진행 중인 발주가 없습니다.';
             </thead>
             <tbody class="divide-y divide-slate-200">
               ${filteredEntries.length === 0 ? `
-                <tr><td colspan="13" class="p-6 text-center text-slate-400">발주 현황판 검색 조건에 일치하는 발주 내역이 없습니다.</td></tr>
+                <tr><td colspan="14" class="p-6 text-center text-slate-400">발주 현황판 검색 조건에 일치하는 발주 내역이 없습니다.</td></tr>
               ` : filteredEntries.map(item => {
                 const r = item.row;
                 const ent = item.entry;
@@ -4634,7 +4732,8 @@ const seqBadge=`<span class="inline-block bg-indigo-100 text-indigo-900 border b
                   ? `<button type="button" onclick="openOrderMemoModal('${r.code}', '${ent.id}')" class="od-memo inline-block max-w-[160px] truncate" title="${escapeHtml(ent.memo)}">${escapeHtml(ent.memo)}</button>`
                   : `<button type="button" onclick="openOrderMemoModal('${r.code}', '${ent.id}')" class="od-memo">+ 메모</button>`;
                 return `
-                  <tr class="odd:bg-white even:bg-slate-50/90 hover:bg-amber-50/70 transition whitespace-nowrap">
+                  <tr class="${boardSelection.has(boardKey(item))?'od-picked ':''}odd:bg-white even:bg-slate-50/90 hover:bg-amber-50/70 transition whitespace-nowrap">
+                    <td class="od-check"><input class="od-select-entry" type="checkbox" aria-label="${escapeHtml(r.name+' '+itemBatchLabel)} 선택" value="${escapeHtml(boardKey(item))}" ${boardSelection.has(boardKey(item))?'checked':''} onchange="checkBoardRow(this);syncBoardSelection()"></td>
                     <td class="p-2.5 font-mono text-slate-600 font-semibold">${escapeHtml(r.code)}</td>
                     <td class="od-mfg">${renderManufacturerBadge(r.manufacturer)}</td>
                     <td class="od-product">
@@ -4650,8 +4749,7 @@ const seqBadge=`<span class="inline-block bg-indigo-100 text-indigo-900 border b
                     </td>
                     <td class="p-2.5 text-center font-medium text-slate-700">${ent.orderDate || '-'}</td>
                     <td class="p-2.5 text-center">
-                      <span class="font-semibold text-slate-800">${ent.etaDate || '미지정'}</span>
-<span class="od-when ${item.entDelayed ? "late" : ""}">${item.entDdayStr}</span>
+                      <span class="od-eta">${ent.etaDate || '미지정'}${ent.etaDate ? `<span class="od-when ${item.entDelayed ? "late" : ""}">${item.entDdayStr==='D-0'?'D-Day':item.entDdayStr}</span>` : ''}</span>
                     </td>
                     <td class="p-2.5 text-right font-extrabold text-emerald-700 bg-emerald-50/50">${r.totalAvailable.toLocaleString()}개</td>
                     <td class="p-2.5 text-center font-semibold text-slate-700">${r.depletionDateStr}</td>
@@ -4669,7 +4767,7 @@ const seqBadge=`<span class="inline-block bg-indigo-100 text-indigo-900 border b
             </tbody>
             <tfoot>
               <tr class="bg-slate-800 font-extrabold text-white border-t border-slate-700">
-                <td colspan="6" class="p-2.5 text-right">발주 현황판 조회 수량 합계 (${filteredEntries.length}건 / 전체 ${activeProductRows.length}품목)</td>
+                <td colspan="7" class="p-2.5 text-right">발주 현황판 조회 수량 합계 (${filteredEntries.length}건 / 전체 ${activeProductRows.length}품목)</td>
                 <td class="p-2.5 text-right text-amber-300 text-sm">${totalActivePcs.toLocaleString()}개</td>
                 <td colspan="6" class="p-2.5"></td>
               </tr>
@@ -4678,8 +4776,9 @@ const seqBadge=`<span class="inline-block bg-indigo-100 text-indigo-900 border b
         </div>
       `;
     }
+    setBoardRows(filteredEntries);
   }
-  function openProductHistoryModal(code = '', editHistId = '') {
+function openProductHistoryModal(code = '', editHistId = '') {
     syncActiveOrdersToHistory();
     currentHistoryModalCode = code || '';
     const sel = $id('phProductSelect');
@@ -5116,7 +5215,7 @@ function resetPhHistoryForm() {
           </td>
           <td class="p-3 text-right font-extrabold text-indigo-950 text-sm">${(ent.qty || 0).toLocaleString()}개</td>
           <td class="p-3 text-center font-semibold text-slate-700">${ent.orderDate || '-'}</td>
-          <td class="p-3 text-center font-semibold text-slate-800">${ent.etaDate || '미지정'} ${ddayBadge}</td>
+          <td class="p-3 text-center font-semibold text-slate-800 whitespace-nowrap">${ent.etaDate || '미지정'} ${ddayBadge}</td>
           <td class="p-3 text-slate-700">${ent.memo ? `<span class="bg-yellow-50 text-yellow-950 border border-yellow-300 px-2 py-0.5 rounded font-semibold">📝 ${escapeHtml(ent.memo)}</span>` : '<span class="text-slate-300">-</span>'}</td>
           <td class="p-3 text-center space-x-1">
             <button type="button" onclick="openOrderEditModal('${r.code}', '${ent.id}', false)" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] transition">✏️ 수정</button>
@@ -5175,6 +5274,7 @@ function resetPhHistoryForm() {
   }
   function renderTable() {
     updateMonthlyColumnsUI();
+    updateDashboardSubtotalsLive();
     const filterCount = ['manufacturerSelect', 'managerSelect'].filter(id => $id(id).value && $id(id).value !== 'ALL').length;
     $id('odFilterCount').textContent = filterCount ? filterCount : '';
     const winScrollX = window.scrollX;
@@ -6026,6 +6126,7 @@ function show(view,animate=true){
  if(view==='settings')return openOrderSettings();
  shell.dataset.page=view;
  const board=view==='board';
+ if(!board && boardSelection.size)selectBoardRows(false);
  $('odWrite').hidden=$('odWriteCards').hidden=board;
  $('odBoard').hidden=$('odBoardCards').hidden=!board;
  $('odTitle').textContent=board?'발주 현황':'발주서 작성';
