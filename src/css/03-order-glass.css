@@ -119,3 +119,25 @@ body{display:flex;flex-direction:column}
 #odRail .od-track{flex-shrink:0}
 #odShell :is(.od-bar,.od-params)>div{max-width:100%}
 body .fixed.inset-0>div{overflow:auto}
+
+#poModal>div{width:min(850px,100%);max-width:850px;scrollbar-width:thin}
+#poModal .po-form-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#poModal .po-form-actions select{margin-right:auto;padding:0 12px;font-size:13px;font-weight:700}
+#poModal .po-form-actions button{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:6px 12px;min-height:34px;border-radius:18px;background:var(--face);box-shadow:var(--shade);border:1px solid var(--rim);font-weight:650}
+#poModal .po-form-actions button:hover{background:var(--lens)}
+#poModal .po-form-actions svg{width:15px;height:15px;color:var(--accent)}
+#poModal .po-form-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));gap:12px;font-size:12px}
+#poModal .po-form-fields>label{grid-column:1/-1}
+#poModal fieldset{background:var(--hover);border:1px solid var(--rim);border-radius:16px;padding:6px 12px 12px;min-width:0}
+#poModal legend{font-weight:750;color:var(--accent);padding:0 5px;font-size:13px}
+#poModal .po-form-fields label{display:grid;align-items:center;grid-template-columns:68px minmax(0,1fr);font-weight:600;color:var(--muted)}
+#poModal .po-form-fields input{min-width:0;padding:5px 10px;font-weight:500}
+#poModal .po-form-fields label+label{margin-top:5px}
+#poModal.po-internal .po-form-fields label:has(#poSupplierAddress,#poSupplierPhone,#poSupplierEmail,#poBuyerPhone,#poBuyerEmail){display:none}
+#poLayoutHint{color:var(--muted);line-height:1.6}
+
+#poModal .po-batch-panel{background:var(--hover)!important;border-color:var(--rim);color:var(--ink)}
+#poModal .po-include-memo{margin-left:10px}
+#poModal.po-internal .po-include-memo{display:none}
+#poModal>div>div:last-child{position:sticky;bottom:-24px;background:inherit;padding:12px 0;z-index:1}
+@media(max-width:650px){#poModal .po-include-memo{margin-left:0}#poModal .po-form-actions button{white-space:normal}}

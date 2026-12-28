@@ -136,7 +136,7 @@ function openPoModalForEntry(code,entryId){
   if(!ent){openPoModal();return;}
   const lbl=formatBatchSeqLabel(ent.batchSeqLabel,ent.orderDate||getBaseDateStr(),idx>-1?idx+1:1);
   currentPoForcedEntry={code,entryId:ent.id,label:lbl};
-  if(r.manufacturer&&r.manufacturer!=="미지정")$id("poSupplierName").value=r.manufacturer;
+  preparePoHeader(r.manufacturer);
   populatePoModalBatchOptions([r],currentPoForcedEntry);
   setModalOpen("poModal",true);
 }
@@ -144,7 +144,7 @@ function openPoModal(){
   currentPoForcedEntry=null;
   const targetRows=getPoTargetRowsBase();
   const mfgs=Array.from(new Set(targetRows.map(r=>r.manufacturer).filter(Boolean)));
-  if(mfgs.length===1&&mfgs[0]!=="미지정"){$id("poSupplierName").value=mfgs[0];}
+  preparePoHeader(mfgs.length===1?mfgs[0]:"");
   populatePoModalBatchOptions(targetRows,null);
   setModalOpen("poModal",true);
 }
@@ -158,7 +158,14 @@ function downloadStandardPoExcel(){
     return;
   }
   const todayStr=$id("baseDateInput").value||localDateIso();
-  const [yyyy,mm,dd]=todayStr.split("-");
+  let formBlob;
+  try{
+    if($id('poLayout').value==='zalnet')formBlob=makeZalnetPo(poItems,todayStr);
+  }catch(err){
+    console.error(err);
+    showToast('발주서를 만들지 못했습니다. 엑셀 기능을 다시 불러온 후 시도해 주세요.','error');
+    return;
+  }
   const rawInputBatch=($id("poBatchSeqInput")?.value||"").trim();
   const poBatchLabel=rawInputBatch?formatBatchSeqLabel(rawInputBatch,todayStr,1):(poItems[0]?.batchLabel||`${getShortYear2(todayStr)}년 1차`);
   const shouldSyncLabel=$id("poApplyBatchLabelCheck")?$id("poApplyBatchLabelCheck").checked:true;
@@ -184,6 +191,14 @@ function downloadStandardPoExcel(){
       recalculateAll();
     }
   }
+  if(formBlob)triggerBlobDownload(formBlob,poFormFileName(poItems,todayStr));
+  else downloadInternalPo(poItems,todayStr,poBatchLabel,rawInputBatch);
+  const totalOrderQty=poItems.reduce((sum,item)=>sum+item.qty,0);
+  closePoModal();
+  showToast(`발주서 [${poBatchLabel}] (${poItems.length}건 · 총 ${totalOrderQty.toLocaleString()}개)가 다운로드되었습니다.`,"success");
+}
+function downloadInternalPo(poItems,todayStr,poBatchLabel,rawInputBatch){
+  const [yyyy,mm,dd]=todayStr.split("-");
   const title=$id("poTitle").value;
   const supName=$id("poSupplierName").value;
   const supContact=$id("poSupplierContact").value;
@@ -193,7 +208,7 @@ function downloadStandardPoExcel(){
   const sheetData=[
     [`${title} (${poBatchLabel})`,"","","","","","","","",""],
     [`발주일자 : ${yyyy}년 ${mm}월 ${dd}일  |  발주차수 : ${poBatchLabel}`,"","","","","","","",buyCompany,""],
-    [supName,"","","","","","","",`${buyManager} 귀하`,""],
+    [supName,"","","","","","","",buyManager,""],
     [supContact,"","","","","","","",buyAddress,""],
     ["","","","","","","","","",""],
     [`아래 제품에 대해 [${poBatchLabel}] 발주 합니다.`,"","","","","","","","",""],
@@ -219,8 +234,6 @@ function downloadStandardPoExcel(){
   XLSX.utils.book_append_sheet(wb,ws,"발주서");
   const safeBatch=poBatchLabel.replace(/[\\/:*?"<>|\s]+/g,"");
   XLSX.writeFile(wb,`발주서_${supName.replace(/[\\/:*?"<>|]/g,"")}_${safeBatch}_${yyyy}${mm}${dd}.xlsx`);
-  closePoModal();
-  showToast(`사내 표준 발주서 [${poBatchLabel}] (${poItems.length}건 · 총 ${totalOrderQty.toLocaleString()}개)가 다운로드되었습니다.`,"success");
 }
 function exportFullReportExcel() {
     const selectedYear = $id('yearSelect').value || '2026';
