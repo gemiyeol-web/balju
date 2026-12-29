@@ -1,12 +1,14 @@
-<select id="poBatchModeSelect" onchange="onPoBatchModeChange()" class="w-full border border-indigo-300 rounded-lg px-2.5 py-1.5 bg-white font-bold text-slate-800 focus:outline-none focus:border-indigo-500"></select>    </div>    <div class="md:col-span-5">      <label class="block font-extrabold text-indigo-950 mb-1">🏷️ 발주 차수 입력 (예: 26년 1차, 26년 2차)</label>      <input type="text" id="poBatchSeqInput" oninput="renderPoModalPreview()" placeholder="예: 26년 2차" class="w-full border border-indigo-300 rounded-lg px-2.5 py-1.5 bg-white font-extrabold text-indigo-900 focus:outline-none focus:border-indigo-500">    </div>  </div>  <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer select-none">    <input type="checkbox" id="poApplyBatchLabelCheck" checked class="rounded border-indigo-300">    <span>발주서 다운로드 시 입력한 발주차수를 해당 품목의 발주 내역(차수)에도 자동 저장</span>  </label>
+<select id="poBatchModeSelect" onchange="onPoBatchModeChange()" class="w-full border border-indigo-300 rounded-lg px-2.5 py-1.5 bg-white font-bold text-slate-800 focus:outline-none focus:border-indigo-500"></select>    </div>    <div class="md:col-span-5">      <label class="block font-extrabold text-indigo-950 mb-1">발주 차수</label>      <input type="text" id="poBatchSeqInput" oninput="renderPoModalPreview()" placeholder="예: 26년 2차" class="w-full border border-indigo-300 rounded-lg px-2.5 py-1.5 bg-white font-extrabold text-indigo-900 focus:outline-none focus:border-indigo-500">    </div>  </div>
+  <p id="poBatchNote"></p>
   <label class="po-include-memo inline-flex items-center gap-1.5 text-[11px] font-bold">
     <input id="poIncludeMemo" type="checkbox">발주 메모를 특이사항에 포함
   </label>
   <div id="poModalPreviewBox" class="bg-white border border-indigo-200 rounded-lg p-2.5 text-xs text-slate-700"></div></div>
 <div id="poLayoutHint" class="text-xs"></div>
-      <div class="flex justify-end gap-2 pt-2 border-t">
-        <button type="button" onclick="closePoModal()" class="px-4 py-2 rounded-lg border text-xs font-semibold text-slate-600 hover:bg-slate-100">취소</button>
-        <button type="button" onclick="downloadStandardPoExcel()" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow">엑셀 다운로드</button>
+      <div class="po-export-actions">
+        <button type="button" onclick="closePoModal()">취소</button>
+        <button type="button" id="poAddOrder" onclick="downloadStandardPoExcel(true)" title="진행 중인 발주에 등록하고 엑셀 다운로드"><i data-lucide="list-plus"></i>발주내역에 추가</button>
+        <button type="button" onclick="downloadStandardPoExcel()"><i data-lucide="download"></i>엑셀 다운로드</button>
       </div>
     </div>
   </div>

@@ -16,6 +16,7 @@ function batchConvertOrderDate() {
       `대상 품목 ${targets.length}건의 발주일자를 [${newDate}]로 일괄 변경하고, 각 품목 리드타임 기준 입고예정일을 자동 적용하시겠습니까?`,
       () => {
         const saved = getSavedOrders();
+        const nextBatch = makeBatchLookup();
         targets.forEach(r => {
           const ltDays = resolveLeadTimeDays(r);
           const autoEta = calcEtaFromOrderDate(newDate, ltDays);
@@ -30,7 +31,7 @@ function batchConvertOrderDate() {
             const curQty = r.recOrderPcs > 0 ? r.recOrderPcs : 0;
             if (curQty > 0) {
               saved[r.code] = normalizeOrderRecord({
-                entries: [{ id: `ORD_1_${Date.now()}`, qty: curQty, orderDate: newDate, etaDate: autoEta, memo: '' }]
+                entries: [{ id: `ORD_1_${Date.now()}`, batchSeqLabel: nextBatch(r.code,newDate), qty: curQty, orderDate: newDate, etaDate: autoEta, memo: '' }]
               }, newDate, ltDays);
             }
           }
@@ -59,6 +60,7 @@ function batchConvertOrderDate() {
       const saved = getSavedOrders();
       const todayStr = getBaseDateStr();
       let updatedCount = 0;
+      const nextBatch = makeBatchLookup();
       targets.forEach(r => {
         const baseQty = r.inTransitQty > 0 ? r.inTransitQty : (r.recOrderPcs > 0 ? r.recOrderPcs : r.leadTimeSalesQty);
         if (baseQty <= 0) return;
@@ -68,7 +70,7 @@ function batchConvertOrderDate() {
         const orderDateToUse = cur.orderDate || todayStr;
         const eta = calcEtaFromOrderDate(orderDateToUse, r.leadTimeDays);
         saved[r.code] = normalizeOrderRecord({
-          entries: [{ id: cur.entries[0]?.id || `ORD_1_${Date.now()}`, qty: finalQty, orderDate: orderDateToUse, etaDate: eta, memo: cur.memo || '' }]
+          entries: [{ id: cur.entries[0]?.id || `ORD_1_${Date.now()}`, batchSeqLabel: cur.entries[0]?.batchSeqLabel || nextBatch(r.code,orderDateToUse), qty: finalQty, orderDate: orderDateToUse, etaDate: eta, memo: cur.memo || '' }]
         }, todayStr, r.leadTimeDays);
         delete pendingOrderDrafts[r.code];
         updatedCount++;

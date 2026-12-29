@@ -1,0 +1,55 @@
+
+/* Order history and export share the board palette. */
+#productHistoryModal .ph-window{width:min(1560px,100%);height:min(880px,100%);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;scrollbar-width:thin;color:var(--ink);font-size:12px}
+#productHistoryModal [hidden]{display:none!important}
+.ph-header,.ph-header h2,.ph-scope,.ph-form-head,.po-export-actions,#poModalPreviewBox>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ph-header h2{font-size:19px;font-weight:800;letter-spacing:-.04em;margin-right:auto}
+.ph-header h2 svg{color:var(--accent);width:21px}
+:is(#productHistoryModal,.po-export-actions) button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 13px;min-height:34px;background:var(--face);border:1px solid var(--rim);box-shadow:var(--shade);border-radius:24px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
+:is(#productHistoryModal,.po-export-actions) button svg{width:15px;height:15px}
+:is(#productHistoryModal,.po-export-actions) button:enabled:hover{background:var(--lens);color:var(--accent)}
+:is(#productHistoryModal,.po-export-actions) button:disabled{opacity:.5;cursor:not-allowed}
+#productHistoryModal .ph-header button:last-child{padding:0;width:34px}
+#productHistoryModal #phSaveBtn,#poModal #poAddOrder{background:linear-gradient(145deg,#0b887b,#06645e);color:white;box-shadow:inset 0 1px 1px #ffffff66,0 4px 10px #04736c24}
+#productHistoryModal #phSaveBtn:hover,#poModal #poAddOrder:enabled:hover{filter:brightness(1.1)}
+.ph-scope label,.ph-scope span,.ph-kpis,.ph-fields label,#poBatchNote{font-weight:600;color:var(--muted)}
+.ph-scope select{width:min(460px,100%)}
+.ph-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ph-kpis>div,.ph-editor,.ph-grid{background:var(--face);border:1px solid var(--rim);border-radius:17px;min-width:0}
+.ph-kpis>div{padding:11px 16px}
+.ph-kpis strong{display:block;font-size:20px;letter-spacing:-.025em;color:var(--ink);margin:2px 0}
+.ph-kpis>div:nth-child(2) strong,.ph-grid td:nth-child(3){color:var(--accent)}
+.ph-window small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.ph-editor{padding:10px 14px 14px}
+.ph-editor[data-editing=true]{border-color:var(--accent);background:var(--od-selected)}
+.ph-form-head{justify-content:space-between;font-size:13px}
+#productHistoryModal #phReset{background:none;border:none;box-shadow:none;color:var(--accent);min-height:26px;padding:3px 4px}
+.ph-fields{display:grid;align-items:end;grid-template-columns:1fr 1fr .75fr repeat(3,1.12fr) 1.7fr auto;gap:10px;margin-top:6px}
+.ph-fields label{min-width:0}
+#productHistoryModal :is(input,select){font-size:12px;background:var(--face);color:var(--ink);border:1px solid var(--rim);border-radius:13px;height:35px;padding:4px 9px;min-width:0}
+#productHistoryModal .ph-fields :is(input,select){width:100%;display:block;margin-top:4px}
+.ph-fields input:disabled{opacity:.45}
+#productHistoryModal :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ph-grid{flex:1 1 auto;min-height:180px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.ph-grid table{width:100%;border-spacing:0;border-collapse:separate;font-size:12px;font-variant-numeric:tabular-nums}
+.ph-grid :is(th,td){padding:10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.ph-grid th{position:sticky;top:0;background:var(--od-sticky);color:var(--muted);z-index:2;font-weight:650}
+.ph-grid :is(td,th):is(:nth-child(2),:nth-child(9)){text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:138px;max-width:280px}
+.ph-grid :is(td,th):nth-child(5){text-align:right}
+.ph-grid :is(td,th):last-child{position:sticky;right:0;background:var(--od-sticky);box-shadow:-1px 0 var(--line)}
+.ph-grid th:last-child{z-index:3}
+.ph-grid tr.ph-editing td{background:var(--od-selected)}
+.ph-grid tr.ph-editing td:first-child{box-shadow:inset 3px 0 var(--accent)}
+#productHistoryModal .ph-grid td button{min-height:28px;font-size:11px;padding:4px 10px}
+#productHistoryModal .ph-grid td button:last-child{color:var(--od-bad)}
+.po-export-actions{justify-content:flex-end}
+.po-export-actions button:first-child{margin-right:auto}
+#poBatchNote{line-height:1.6}
+#poModalPreviewBox{max-height:150px;overflow:auto;background:var(--face)!important;color:var(--ink);border:1px solid var(--rim);border-radius:12px;scrollbar-width:thin}
+#poModalPreviewBox>div{padding:3px 1px}
+#poModalPreviewBox>div+div{border-top:1px solid var(--line)}
+#poModalPreviewBox strong{margin-left:auto;color:var(--accent)}
+#poModalPreviewBox span{color:var(--muted)}
+@media(max-width:1200px){.ph-fields{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){.ph-kpis{grid-template-columns:repeat(2,1fr)}.ph-fields{grid-template-columns:repeat(2,minmax(0,1fr))}#productHistoryModal .ph-window{padding:12px;gap:9px}.ph-kpis>div{padding:9px}.ph-kpis strong{font-size:17px}}
+@media(max-width:520px){.ph-header h2{width:100%}.ph-fields{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}.ph-grid :is(td,th):last-child{position:static}.ph-grid th:last-child{position:sticky;right:auto}}

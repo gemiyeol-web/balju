@@ -208,7 +208,7 @@ function filterByManufacturerQuick(mfg) {
   }
   function downloadSelfHtml() {
     const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
-    triggerBlobDownload(blob, `잘넷_발주_관리_시스템_V4.4_${(getBaseDateStr('2026-10-16')).replace(/-/g, '')}.html`);
+    triggerBlobDownload(blob, `잘넷_발주_관리_시스템_V4.8_${getBaseDateStr().replace(/-/g, '')}.html`);
     showToast('HTML 시스템 파일이 다운로드되었습니다.', 'success');
   }
   let currentPoForcedEntry=null;

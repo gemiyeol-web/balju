@@ -1,88 +1,37 @@
-function savePhHistoryRecord() {
-    const editId = $id('phEditHistoryId').value;
-    const status = $id('phInputStatus').value || 'RECEIVED';
-    const _phOrderDateVal=$id('phInputOrderDate')?.value||getBaseDateStr();
-    const batchSeqLabel=formatBatchSeqLabel(($id('phInputBatchSeq')?.value||'').trim()||computeNextBatchSeqLabel(currentHistoryModalCode,_phOrderDateVal),_phOrderDateVal,1);
-    const qty = Math.max(1, parseInt($id('phInputQty').value, 10) || 0);
-    const orderDate = $id('phInputOrderDate').value;
-    const etaDate = $id('phInputEtaDate').value;
-    const receivedDate = status === 'RECEIVED' ? $id('phInputReceivedDate').value : '';
-    const memo = $id('phInputMemo').value.trim();
-    const historyList = getSavedOrderHistory();
-    const existing = editId ? historyList.find(h => h.id === editId) : null;
-    const targetCode = currentHistoryModalCode || (existing ? existing.code : '');
-    if (!targetCode) {
-      showToast('상단 [🔎 조회 품목 전환] 드롭다운에서 기록할 품목을 먼저 선택해 주세요.', 'warning');
-      return;
-    }
-    const snap = getProductInfoSnapshot(targetCode);
-    const masterUnit = getProductMasterUnitByCode(targetCode);
-    const finalQty = status === 'ACTIVE' ? roundUpToMasterBox(qty, masterUnit) : qty;
-    const finalEta = etaDate || (orderDate ? calcEtaFromOrderDate(orderDate, snap.plannedLeadTimeDays) : '');
-    const actualDays = (status === 'RECEIVED' && orderDate && receivedDate)
-      ? calcDaysBetweenDates(orderDate, receivedDate)
-      : null;
-    if (existing) {
-      existing.status = status;
-      existing.batchSeqLabel = batchSeqLabel;
-      existing.qty = finalQty;
-      existing.orderDate = orderDate;
-      existing.etaDate = finalEta;
-      existing.receivedDate = receivedDate;
-      existing.actualLeadTimeDays = actualDays;
-      existing.memo = memo;
-      existing.updatedAt = formatNowStr();
-      if (existing.entryId) {
-        const savedOrders = getSavedOrders();
-        const cur = normalizeOrderRecord(savedOrders[targetCode], orderDate, snap.plannedLeadTimeDays);
-        if (status === 'ACTIVE') {
-          const eIdx = cur.entries.findIndex(e => e.id === existing.entryId);
-          if (eIdx > -1) {
-            cur.entries[eIdx] = { ...cur.entries[eIdx], qty: finalQty, orderDate, etaDate: finalEta, memo };
-          } else {
-            cur.entries.push({ id: existing.entryId, qty: finalQty, orderDate, etaDate: finalEta, memo });
-          }
-        } else {
-          cur.entries = cur.entries.filter(e => e.id !== existing.entryId);
-        }
-        savedOrders[targetCode] = normalizeOrderRecord({ entries: cur.entries }, orderDate, snap.plannedLeadTimeDays);
-        SafeStorage.set(STORAGE_KEY_ORDERS, savedOrders);
-      }
-      showToast(`[${snap.name}] 발주이력이 수정되었습니다.`, 'success');
-    } else {
-      const newEntryId = `ORD_HIST_${Date.now()}`;
-      historyList.unshift({
-        id: `HIST_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        entryId: newEntryId,
-        code: snap.code,
-        name: snap.name,
-        manufacturer: snap.manufacturer,
-        spec: snap.spec,
-        manager: snap.manager,
-        batchSeqLabel,
-        qty: finalQty,
-        orderDate,
-        etaDate: finalEta,
-        receivedDate,
-        status,
-        plannedLeadTimeDays: snap.plannedLeadTimeDays,
-        actualLeadTimeDays: actualDays,
-        memo,
-        updatedAt: formatNowStr()
-      });
-      if (status === 'ACTIVE') {
-        const savedOrders = getSavedOrders();
-        const cur = normalizeOrderRecord(savedOrders[targetCode], orderDate, snap.plannedLeadTimeDays);
-        cur.entries.push({ id: newEntryId, qty: finalQty, orderDate, etaDate: finalEta, memo });
-        savedOrders[targetCode] = normalizeOrderRecord({ entries: cur.entries }, orderDate, snap.plannedLeadTimeDays);
-        SafeStorage.set(STORAGE_KEY_ORDERS, savedOrders);
-      }
-      showToast(`[${snap.name}] 발주이력이 추가되었습니다.`, 'success');
-    }
-    saveOrderHistory(historyList);
+function savePhHistoryRecord(){
+    const form=$id('phSaveBtn').form;
+    const code=currentHistoryModalCode;
+    if(!code||!form.reportValidity())return;
+    const history=getSavedOrderHistory(),orders=getSavedOrders();
+    const editId=$id('phEditHistoryId').value;
+    const old=editId?history.find(h=>h.id===editId&&h.code===code):null;
+    if(editId&&!old)return showToast('수정할 발주를 다시 선택해 주세요.','warning');
+    const status=$id('phInputStatus').value;
+    const orderDate=$id('phInputOrderDate').value;
+    const receivedDate=status==='RECEIVED'?$id('phInputReceivedDate').value:'';
+    const batchSeqLabel=formatBatchSeqLabel($id('phInputBatchSeq').value.trim()||computeNextBatchSeqLabel(code,orderDate),orderDate);
+    const entryId=old?.entryId||'ORD_HIST_'+crypto.randomUUID();
+    const snap=old||getProductInfoSnapshot(code);
+    const days=snap.plannedLeadTimeDays||getProductLeadTimeByCode(code);
+    const rawQty=Number($id('phInputQty').value);
+    const qty=status==='ACTIVE'&&(!old||old.status!==status||Number(old.qty)!==rawQty)?roundUpToMasterBox(rawQty,getProductMasterUnitByCode(code)):rawQty;
+    const entry={id:entryId,qty,orderDate,batchSeqLabel,etaDate:$id('phInputEtaDate').value||calcEtaFromOrderDate(orderDate,days),memo:$id('phInputMemo').value.trim()};
+    const record={...snap,...entry,id:old?.id||'HIST_'+crypto.randomUUID(),entryId,status,receivedDate,
+      actualLeadTimeDays:receivedDate?calcDaysBetweenDates(orderDate,receivedDate):null,updatedAt:formatNowStr()};
+    if(old)history[history.indexOf(old)]=record;
+    else history.unshift(record);
+    if(status==='ACTIVE'||old?.status==='ACTIVE'){
+      const entries=orders[code]?.entries||[];
+      const index=entries.findIndex(e=>e.id===entryId);
+      if(index>=0)entries.splice(index,1,...(status==='ACTIVE'?[entry]:[]));
+      else if(status==='ACTIVE')entries.push(entry);
+      orders[code]=normalizeOrderRecord({entries},orderDate,days);
+      if(!saveOrderPair(orders,history))return;
+    }else if(!saveOrderHistory(history))return;
     resetPhHistoryForm();
     recalculateAll();
     renderProductHistoryModal();
+    showToast(batchSeqLabel+' 발주이력을 '+(old?'수정했습니다.':'추가했습니다.'),'success');
   }
   function deletePhHistoryRecord(histId) {
     const historyList = getSavedOrderHistory();
@@ -93,14 +42,15 @@ function savePhHistoryRecord() {
       `[${target.name}] ${target.orderDate || ''} 발주 기록(${(target.qty || 0).toLocaleString()}개)을 이력에서 삭제하시겠습니까?`,
       () => {
         const nextList = historyList.filter(h => h.id !== histId);
-        saveOrderHistory(nextList);
+
         if (target.status === 'ACTIVE' && target.entryId && target.code) {
           const savedOrders = getSavedOrders();
           const cur = normalizeOrderRecord(savedOrders[target.code], '', 90);
           cur.entries = cur.entries.filter(e => e.id !== target.entryId);
           savedOrders[target.code] = normalizeOrderRecord({ entries: cur.entries }, '', 90);
-          SafeStorage.set(STORAGE_KEY_ORDERS, savedOrders);
-        }
+          if(!saveOrderPair(savedOrders,nextList))return;
+        }else if(!saveOrderHistory(nextList))return;
+        if($id('phEditHistoryId').value===histId)resetPhHistoryForm();
         recalculateAll();
         if (!$id('productHistoryModal').classList.contains('hidden')) { renderProductHistoryModal(); }
         showToast('선택한 발주이력이 삭제되었습니다.', 'info');
@@ -109,7 +59,7 @@ function savePhHistoryRecord() {
   }
   function exportOrderHistoryExcel(filterCode = '') {
     syncActiveOrdersToHistory();
-    const historyList = getSavedOrderHistory().filter(h => !filterCode || h.code === filterCode);
+    const historyList = getSavedOrderHistory().filter(h => !filterCode || h.code === filterCode).sort((a,b)=>(b.orderDate||'').localeCompare(a.orderDate||''));
     if (historyList.length === 0) {
       showToast('다운로드할 발주이력 데이터가 없습니다.', 'warning');
       return;
@@ -137,7 +87,7 @@ function savePhHistoryRecord() {
     const ws = XLSX.utils.json_to_sheet(rows);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, '발주및입고이력');
-    const todayStr = ($id('baseDateInput').value || '2026-10-16').replace(/-/g, '');
+    const todayStr = getBaseDateStr().replace(/-/g, '');
     const suffix = filterCode ? `_${filterCode}` : '_전체';
     XLSX.writeFile(wb, `제품별_발주및입고이력${suffix}_${todayStr}.xlsx`);
     showToast('발주·입고 이력 엑셀 파일이 다운로드되었습니다.', 'success');

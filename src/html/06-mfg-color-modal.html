@@ -100,22 +100,13 @@
       </div>
     </div>
   </div>
-  <div id="productHistoryModal" class="fixed inset-0 bg-black/55 hidden items-center justify-center z-[92] p-4">
-    <div class="relative bg-white rounded-2xl shadow-2xl max-w-6xl w-full p-6 space-y-3.5 border border-slate-200 max-h-[92vh] flex flex-col">
-      <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3 pr-1">
-        <div class="space-y-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="bg-indigo-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-md">품목별 발주기록(이력) 타임라인</span>
-            <h2 id="phModalTitle" class="text-base md:text-lg font-extrabold text-slate-900 break-words">품목 발주·입고 히스토리</h2>
-          </div>
-          <p id="phModalSub" class="text-xs text-slate-500">발주 등록·입고완료·취소 시 자동 기록되며, 과거 발주 내역 수동 추가 및 설정 리드타임 대비 실제 소요일수 비교를 지원합니다.</p>
-        </div>
-        <button type="button" onclick="closeProductHistoryModal()" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-red-600 text-slate-600 hover:text-white text-xs font-extrabold transition shadow-2xs" title="닫기 (ESC)">
-          <span class="text-base leading-none">&times;</span>
-          <span>닫기</span>
-        </button>
+  <div id="productHistoryModal" class="fixed inset-0 hidden items-center justify-center z-[92] p-4" role="dialog" aria-modal="true" aria-labelledby="phHeading">
+    <div class="ph-window">
+      <div class="ph-header">
+        <h2 id="phHeading"><i data-lucide="history"></i>발주이력 타임라인</h2>
+        <button type="button" onclick="exportOrderHistoryExcel(currentHistoryModalCode)"><i data-lucide="file-spreadsheet"></i>이력 엑셀 다운로드</button>
+        <button type="button" onclick="closeProductHistoryModal()" aria-label="닫기"><i data-lucide="x"></i></button>
       </div>
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 text-xs">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="font-extrabold text-slate-700">🔎 조회 품목 전환:</span>
-          
+      <div class="ph-scope">
+        <label for="phProductSelect">조회 품목</label>
+        

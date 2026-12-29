@@ -30,7 +30,7 @@
 <main>
 <div class="od-heading"><h1 id="odTitle">발주서 작성</h1><div id="odBase">        <div class="flex items-center gap-1 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs">
           <span class="text-slate-300">기준일</span>
-          <input type="date" id="baseDateInput" value="2026-10-16" onchange="onSettingChange()" class="bg-transparent text-white font-semibold focus:outline-none text-xs">
+          <input type="date" id="baseDateInput" onchange="onSettingChange()" class="bg-transparent text-white font-semibold focus:outline-none text-xs">
           <button type="button" onclick="setBaseDateToday()" class="ml-1 bg-slate-700 hover:bg-slate-600 text-slate-200 px-1.5 py-0.5 rounded text-[10px] font-semibold">오늘</button>
         </div>
         <div role="group" aria-label="안전재고 일수" class="text-xs text-slate-300 flex items-center gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700" title="목표재고(발주점) 산출 시 리드타임에 추가로 더할 안전재고 일수">

@@ -94,7 +94,7 @@ function formatBatchSeqLabel(rawLabel,orderDate,fallbackSeq=1){
     const tail=String(mFull[3]||"").replace(/^\s*발주\s*$/,"").trim();
     return `${y2}년 ${parseInt(mFull[2],10)}차${tail?" "+tail:""}`;
   }
-  const mLegacy=raw.match(/^(\d+)\s*차(?:\s*발주)?$/);
+  const mLegacy=raw.match(/^(\d+)(?:\s*차(?:\s*발주)?)?$/);
   if(mLegacy)return `${yy}년 ${parseInt(mLegacy[1],10)}차`;
   return raw;
 }
@@ -140,7 +140,7 @@ const STORAGE_KEY_ORDER_HISTORY = 'venta_order_history_v4';
     return Array.isArray(list) ? list : [];
   }
   function saveOrderHistory(list) {
-    SafeStorage.set(STORAGE_KEY_ORDER_HISTORY, Array.isArray(list) ? list : []);
+    return SafeStorage.set(STORAGE_KEY_ORDER_HISTORY, Array.isArray(list) ? list : []);
   }
   function calcDaysBetweenDates(startStr, endStr) {
     if (!startStr || !endStr) return null;
@@ -158,9 +158,7 @@ const STORAGE_KEY_ORDER_HISTORY = 'venta_order_history_v4';
       plannedLeadTimeDays: row ? resolveLeadTimeDays(row) : 90
     };
   }
-  function syncActiveOrdersToHistory() {
-    const savedOrders = getSavedOrders();
-    const history = getSavedOrderHistory();
+  function syncActiveOrdersToHistory(savedOrders=getSavedOrders(),history=getSavedOrderHistory(),persist=true) {
     let changed = false;
     Object.keys(savedOrders).forEach(code => {
       const rec = savedOrders[code];
@@ -213,7 +211,7 @@ const STORAGE_KEY_ORDER_HISTORY = 'venta_order_history_v4';
     });
     /* legacy-history-yy-norm */
 history.forEach(h=>{if(!h)return;const nf=formatBatchSeqLabel(h.batchSeqLabel,h.orderDate,1);if(h.batchSeqLabel!==nf){h.batchSeqLabel=nf;changed=true;}});
-if(changed)saveOrderHistory(history);
+if(changed && persist)saveOrderHistory(history);
 return history;
   }
   

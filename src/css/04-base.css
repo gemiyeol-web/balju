@@ -23,12 +23,12 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .od-qty .od-step:last-child:before{transform:translateY(-1px) rotate(225deg)}
 #odInventory .sticky-col-name{max-width:310px;white-space:normal;overflow-wrap:anywhere}
 /* Shared order grids */
-#odShell{
+:is(#odShell,#productHistoryModal,#poModal){
   --od-paper:#f8fcff99;--od-row:#f9fcff50;--od-hot:#fff9;--od-selected:#d6f6f4;
   --od-sticky:#f2f8ff;--od-field:#ffffffa1;--od-edge:#6d91ad42;
   --od-good:#06715c;--od-blue:#2356b7;--od-warn:#ad4007;--od-bad:#be2340;
 }
-.dark #odShell{
+.dark :is(#odShell,#productHistoryModal,#poModal){
   --od-paper:#101f39ad;--od-row:#d3e8ff08;--od-hot:#91bfff21;--od-selected:#17464d;
   --od-sticky:#1b2c47;--od-field:#afcaff16;--od-edge:#c1dcff30;
   --od-good:#64e8c0;--od-blue:#9cc2ff;--od-warn:#ffbe7d;--od-bad:#ff99a8;

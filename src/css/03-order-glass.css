@@ -137,7 +137,7 @@ body .fixed.inset-0>div{overflow:auto}
 #poLayoutHint{color:var(--muted);line-height:1.6}
 
 #poModal .po-batch-panel{background:var(--hover)!important;border-color:var(--rim);color:var(--ink)}
-#poModal .po-include-memo{margin-left:10px}
+
 #poModal.po-internal .po-include-memo{display:none}
-#poModal>div>div:last-child{position:sticky;bottom:-24px;background:inherit;padding:12px 0;z-index:1}
+#poModal>div>div:last-child{position:sticky;bottom:-24px;background:var(--od-sticky);padding:10px;border-radius:18px;z-index:1}
 @media(max-width:650px){#poModal .po-include-memo{margin-left:0}#poModal .po-form-actions button{white-space:normal}}

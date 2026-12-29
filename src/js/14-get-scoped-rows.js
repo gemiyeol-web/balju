@@ -10,7 +10,7 @@ function getScopedRows() {
     }
   }
   function onActiveOrderSortChange(val) {
-    activeOrderSortMode = val || 'ORDER_DATE_ASC';
+    activeOrderSortMode = val || 'ORDER_DATE_DESC';
     const sel = $id('activeOrderSortSelect');
     if (sel && sel.value !== activeOrderSortMode) sel.value = activeOrderSortMode;
     updateKpiAndActiveOrders();
@@ -97,7 +97,7 @@ function getScopedRows() {
       let filteredHist = historyList.filter(h => {
         if (statusFilterVal !== 'ALL' && h.status !== statusFilterVal) return false;
         if (searchKw) {
-          const target = cleanKey(`${h.code}${h.manufacturer}${h.name}${h.spec}${h.manager}${h.memo || ''}${h.orderDate}${h.receivedDate}`);
+          const target = cleanKey(`${h.code}${h.manufacturer}${h.name}${h.spec}${h.manager}${h.memo || ''}${h.batchSeqLabel || ''}${h.orderDate}${h.receivedDate}`);
           if (!target.includes(searchKw)) return false;
         }
         return true;
@@ -197,7 +197,7 @@ function getScopedRows() {
       if (!searchKw) return true;
       const r = item.row;
       const e = item.entry;
-      const target = cleanKey(`${r.code}${r.manufacturer}${r.name}${r.spec}${r.manager}${e.memo || ''}${item.batchSeq}차`);
+      const target = cleanKey(`${r.code}${r.manufacturer}${r.name}${r.spec}${r.manager}${e.memo || ''}${e.batchSeqLabel}`);
       return target.includes(searchKw);
     });
     filteredEntries.sort((a, b) => {

@@ -12,8 +12,8 @@
           <div class="flex items-center gap-1 text-xs">
             <span>정렬</span>
             <select id="activeOrderSortSelect" onchange="onActiveOrderSortChange(this.value)" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer text-xs">
-              <option value="QTY_DESC" class="text-slate-900" selected>발주금액/수량 높은순 (내림차순)</option>
-              <option value="ORDER_DATE_DESC" class="text-slate-900">발주일자 최신순</option>
+              <option value="QTY_DESC" class="text-slate-900">발주금액/수량 높은순 (내림차순)</option>
+              <option value="ORDER_DATE_DESC" selected class="text-slate-900">발주일자 최신순</option>
               <option value="ORDER_DATE_ASC" class="text-slate-900">발주일자 빠른순</option>
               <option value="NAME_ASC" class="text-slate-900">제품명 가나다순</option>
               <option value="NAME_DESC" class="text-slate-900">제품명 역순</option>
@@ -72,7 +72,7 @@
 <button class="od-more" aria-controls="odCriteria" aria-expanded="false"><i data-lucide="sliders-horizontal"></i>상세 필터 · 계산 기준<span id="odFilterCount"></span></button>
 <button onclick="resetAllTableFilters()" title="필터 초기화" aria-label="필터 초기화"><i data-lucide="rotate-ccw"></i></button>
 <div class="od-buttons">          <button type="button" onclick="openPoModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow-sm flex items-center gap-1.5 transition">
-            <span><i data-lucide="file-spreadsheet"></i> 발주서 엑셀</span>
+            <span><i data-lucide="file-spreadsheet"></i> 발주서 다운로드</span>
           </button>
           <button type="button" onclick="exportFullReportExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm flex items-center gap-1.5 transition">
             <span><i data-lucide="download"></i> 전체 분석표</span></button></div></div>

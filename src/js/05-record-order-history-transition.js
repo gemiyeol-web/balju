@@ -8,7 +8,8 @@ function recordOrderHistoryTransition(code, entry, newStatus, receivedDateStr = 
     const actualDays = (newStatus === 'RECEIVED' && entry.orderDate && recvDate)
       ? calcDaysBetweenDates(entry.orderDate, recvDate)
       : null;
-    const existing = history.find(h => (entry.id && h.entryId === entry.id && h.code === code) || (h.code === code && h.status === 'ACTIVE' && h.orderDate === entry.orderDate && h.qty === entry.qty));
+    const existing = history.find(h=>h.code===code && h.entryId===entry.id && entry.id)
+      || history.find(h=>h.code===code && !h.entryId && h.status==='ACTIVE' && h.orderDate===entry.orderDate && h.qty===entry.qty);
     if (existing) {
       existing.status=newStatus;
       if(entry.batchSeqLabel)existing.batchSeqLabel=formatBatchSeqLabel(entry.batchSeqLabel,entry.orderDate||existing.orderDate,1);
@@ -190,7 +191,7 @@ function recordOrderHistoryTransition(code, entry, newStatus, receivedDateStr = 
   function loadSettings() {
     const todayIso = localDateIso();
     const s = SafeStorage.get(STORAGE_KEY_SETTINGS, {});
-    $id('baseDateInput').value = s.baseDate || todayIso;
+    $id('baseDateInput').value = todayIso;
     $id('safetyDaysInput').value = s.safetyDays !== undefined ? s.safetyDays : 15;
     if (s.avgPeriod) $id('avgPeriodSelect').value = s.avgPeriod;
     if (s.recFormula) $id('recFormulaSelect').value = s.recFormula;

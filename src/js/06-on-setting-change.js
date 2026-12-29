@@ -1,12 +1,10 @@
 function onSettingChange() {
-    const baseDate = $id('baseDateInput').value;
     const safetyDays = parseInt($id('safetyDaysInput').value, 10) || 0;
     const avgPeriod = $id('avgPeriodSelect').value;
     const recFormula = $id('recFormulaSelect').value;
     const outUploadMode = $id('outUploadMode').value==='ADD_SUM'?'ADD_SUM':'MERGE_MONTH';
     const selectedYear = $id('yearSelect').value;
     SafeStorage.set(STORAGE_KEY_SETTINGS, {
-      baseDate,
       safetyDays,
       avgPeriod,
       recFormula,
@@ -222,6 +220,7 @@ function onSettingChange() {
       () => {
         const saved = getSavedOrders();
         const defaultOrderDate = getBaseDateStr();
+        const nextBatch = makeBatchLookup();
         let roundedCnt = 0;
         targets.forEach(r => {
           if (val > 0) {
@@ -233,7 +232,7 @@ function onSettingChange() {
             const eDate = calcEtaFromOrderDate(oDate, r.leadTimeDays);
             const memo = cur.memo || '';
             saved[r.code] = normalizeOrderRecord({
-              entries: [{ id: `ORD_1_${Date.now()}`, qty: adjQty, orderDate: oDate, etaDate: eDate, memo }]
+              entries: [{ id: cur.entries[0]?.id || `ORD_1_${Date.now()}`, batchSeqLabel: cur.entries[0]?.batchSeqLabel || nextBatch(r.code,oDate), qty: adjQty, orderDate: oDate, etaDate: eDate, memo }]
             }, defaultOrderDate, r.leadTimeDays);
           } else {
             saved[r.code] = { qty: 0, orderDate: '', etaDate: '', memo: '', entries: [] };
@@ -271,6 +270,7 @@ function onSettingChange() {
       () => {
         const saved = getSavedOrders();
         const defaultOrderDate = getBaseDateStr();
+        const nextBatch = makeBatchLookup();
         targets.forEach(r => {
           const cur = normalizeOrderRecord(saved[r.code], defaultOrderDate, r.leadTimeDays);
           if (cur.entries.length > 0) {
@@ -280,7 +280,7 @@ function onSettingChange() {
             const q = r.inTransitQty || r.recOrderPcs || 0;
             if (q > 0) {
               saved[r.code] = normalizeOrderRecord({
-                entries: [{ id: `ORD_1_${Date.now()}`, qty: q, orderDate: defaultOrderDate, etaDate: newEta, memo: '' }]
+                entries: [{ id: `ORD_1_${Date.now()}`, batchSeqLabel: nextBatch(r.code,defaultOrderDate), qty: q, orderDate: defaultOrderDate, etaDate: newEta, memo: '' }]
               }, defaultOrderDate, r.leadTimeDays);
             }
           }

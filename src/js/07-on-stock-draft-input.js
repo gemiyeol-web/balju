@@ -41,6 +41,7 @@ function onStockDraftInput(code, val) {
     }
     pendingOrderDrafts[code] = {
       qty: rawQty,
+      dateChosen: pendingOrderDrafts[code]?.dateChosen || false,
       orderDate: oDate,
       etaDate: eDate
     };
@@ -127,6 +128,7 @@ function onStockDraftInput(code, val) {
     const etaDateEl = $id(`etaDateInput_${code}`);
     if (etaDateEl) etaDateEl.value = autoEta;
     onOrderDraftInput(code);
+    pendingOrderDrafts[code].dateChosen = !!newOrderDate;
     if (newOrderDate) {
       showToast(`[${code}] 입고예정일(${autoEta})이 자동 계산되었습니다. 엔터(Enter) 또는 [선택 제품 일괄 반영]을 누르면 발주 현황판에 등록됩니다.`, 'info');
     }
@@ -192,6 +194,7 @@ function onStockDraftInput(code, val) {
     }
     const defaultOrderDate = getBaseDateStr();
     const roundedNoticeList = [];
+    const nextBatch = makeBatchLookup();
     ordCodes.forEach(code => {
       const draft = pendingOrderDrafts[code];
       const rawQty = Math.max(0, parseInt(draft.qty, 10) || 0);
@@ -208,7 +211,7 @@ function onStockDraftInput(code, val) {
         if (cur.entries.length <= 1) {
           const memo = cur.entries[0]?.memo || '';
           savedOrders[code] = normalizeOrderRecord({
-            entries: [{ id: cur.entries[0]?.id || `ORD_1_${Date.now()}`, qty: newQty, orderDate: oDate, etaDate: eDate, memo }]
+            entries: [{ id: cur.entries[0]?.id || `ORD_1_${Date.now()}`, batchSeqLabel: cur.entries[0]?.batchSeqLabel || nextBatch(code,oDate), qty: newQty, orderDate: oDate, etaDate: eDate, memo }]
           }, defaultOrderDate, ltDays);
         } else {
           const otherSum = cur.entries.slice(1).reduce((a, b) => a + b.qty, 0);
@@ -219,7 +222,7 @@ function onStockDraftInput(code, val) {
             savedOrders[code] = normalizeOrderRecord({ entries: cur.entries }, defaultOrderDate, ltDays);
           } else {
             savedOrders[code] = normalizeOrderRecord({
-              entries: [{ id: `ORD_1_${Date.now()}`, qty: newQty, orderDate: oDate, etaDate: eDate, memo: cur.entries[0]?.memo || '' }]
+              entries: [{ id: cur.entries[0].id, batchSeqLabel: cur.entries[0]?.batchSeqLabel || nextBatch(code,oDate), qty: newQty, orderDate: oDate, etaDate: eDate, memo: cur.entries[0]?.memo || '' }]
             }, defaultOrderDate, ltDays);
           }
         }

@@ -95,6 +95,7 @@ function cancelOrderEntry(code, entryId) {
     saved[code] = normalizeOrderRecord({
       entries: [{
         id: cur.entries[0]?.id || `ORD_1_${Date.now()}`,
+        batchSeqLabel: cur.entries[0]?.batchSeqLabel || computeNextBatchSeqLabel(code,orderDateToUse),
         qty: recPcs,
         orderDate: orderDateToUse,
         etaDate: eta,
@@ -118,6 +119,7 @@ function cancelOrderEntry(code, entryId) {
       () => {
         const saved = getSavedOrders();
         const todayStr = getBaseDateStr();
+        const nextBatch = makeBatchLookup();
         urgentRows.forEach(r => {
           const cur = normalizeOrderRecord(saved[r.code], todayStr, r.leadTimeDays);
           const orderDateToUse = cur.orderDate || todayStr;
@@ -125,6 +127,7 @@ function cancelOrderEntry(code, entryId) {
           saved[r.code] = normalizeOrderRecord({
             entries: [{
               id: cur.entries[0]?.id || `ORD_1_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+              batchSeqLabel: cur.entries[0]?.batchSeqLabel || nextBatch(r.code,orderDateToUse),
               qty: r.recOrderPcs,
               orderDate: orderDateToUse,
               etaDate: eta,

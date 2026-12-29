@@ -16,8 +16,10 @@ function getPoTargetRowsBase(){
   return targetRows;
 }
 function resolvePoExportItems(targetRows,batchMode){
+  const lookup=makeBatchLookup();
   const items=[];
   const baseDate=getBaseDateStr();
+  const next=code=>lookup(code,baseDate);
   targetRows.forEach(r=>{
     const entries=Array.isArray(r.orderEntries)?r.orderEntries.filter(e=>e&&(parseInt(e.qty,10)||0)>0):[];
     if(batchMode.startsWith("ENTRY:")){
@@ -43,59 +45,63 @@ function resolvePoExportItems(targetRows,batchMode){
       const enteredQty=getEffectiveOrderQtyForRow(r);
       const orderQty=enteredQty>0?enteredQty:(r.recOrderPcs>0?r.recOrderPcs:r.leadTimeSalesQty);
       const lastEnt=entries.length>0?entries[entries.length-1]:null;
-      const lbl=lastEnt?formatBatchSeqLabel(lastEnt.batchSeqLabel,lastEnt.orderDate||baseDate,entries.length):computeNextBatchSeqLabel(r.code,baseDate);
+      const lbl=lastEnt?formatBatchSeqLabel(lastEnt.batchSeqLabel,lastEnt.orderDate||baseDate,entries.length):next(r.code);
       if(orderQty>0)items.push({row:r,entry:lastEnt,qty:orderQty,batchLabel:lbl,totalTransitQty:r.inTransitQty||0,entryCount:entries.length});
+      return;
+    }
+    const draft=pendingOrderDrafts[r.code];
+    if(draft){
+      // Quantity edits can inherit an earlier order's dates from the table.
+      const useDraftDate=draft.orderDate&&(draft.dateChosen||draft.orderDate!==r.orderDate);
+      const orderDate=useDraftDate?draft.orderDate:baseDate;
+      const etaDate=useDraftDate?draft.etaDate:'';
+      if(draft.qty>0)items.push({row:r,entry:null,qty:draft.qty,batchLabel:lookup(r.code,orderDate),orderDate,etaDate,entryCount:0});
       return;
     }
     if(entries.length>0){
       const lastIdx=entries.length-1;
       const ent=entries[lastIdx];
-      items.push({row:r,entry:ent,qty:parseInt(ent.qty,10)||0,batchLabel:formatBatchSeqLabel(ent.batchSeqLabel,ent.orderDate||baseDate,lastIdx+1),totalTransitQty:r.inTransitQty||0,entryCount:entries.length});
+      items.push({row:r,entry:ent,qty:parseInt(ent.qty,10)||0,batchLabel:next(r.code),totalTransitQty:r.inTransitQty||0,entryCount:entries.length});
     }else{
       const enteredQty=getEffectiveOrderQtyForRow(r);
       const orderQty=enteredQty>0?enteredQty:(r.recOrderPcs>0?r.recOrderPcs:r.leadTimeSalesQty);
-      if(orderQty>0)items.push({row:r,entry:null,qty:orderQty,batchLabel:computeNextBatchSeqLabel(r.code,baseDate),totalTransitQty:0,entryCount:0});
+      if(orderQty>0)items.push({row:r,entry:null,qty:orderQty,batchLabel:next(r.code),totalTransitQty:0,entryCount:0});
     }
   });
   return items;
 }
+let poPreviewItems=[];
+function poOutput(){
+  const label=$id('poBatchSeqInput').value.trim();
+  if(!label)return poPreviewItems;
+  return poPreviewItems.map(it=>({...it,batchLabel:formatBatchSeqLabel(label,it.orderDate||getBaseDateStr())}));
+}
 function renderPoModalPreview(){
-  const sel=$id("poBatchModeSelect");
-  const batchInp=$id("poBatchSeqInput");
-  const box=$id("poModalPreviewBox");
-  if(!box)return;
-  const mode=sel?sel.value:"LATEST";
-  const targetRows=getPoTargetRowsBase();
-  const poItems=resolvePoExportItems(targetRows,mode);
-  const totalQty=poItems.reduce((s,it)=>s+it.qty,0);
-  const displayBatch=(batchInp&&batchInp.value.trim())||(poItems[0]?.batchLabel)||`${getShortYear2(getBaseDateStr())}년 1차`;
-  if(poItems.length===0){
-    box.innerHTML="<div class=\"text-amber-700 font-bold\">선택된 조건에 출력할 품목이 없습니다. 발주 차수 기준을 변경하거나 품목을 확인해 주세요.</div>";
+  const items=poOutput(),box=$id('poModalPreviewBox');
+  const total=items.reduce((n,it)=>n+it.qty,0);
+  const isNew=$id('poBatchModeSelect').value==='LATEST';
+  $id('poAddOrder').disabled=!isNew||!items.length;
+  $id('poBatchNote').textContent=isNew
+    ?'발주내역에 추가를 누르면 아래 수량이 새 발주로 등록되고 엑셀도 다운로드됩니다.'
+    :'기존 차수와 합산 수량은 출력 전용입니다. 새 발주는 최신 수량을 선택해 주세요.';
+  if(!items.length){
+    box.textContent='출력할 품목이 없습니다. 품목과 수량을 확인해 주세요.';
     return;
   }
-  const sampleLines=poItems.slice(0,5).map(it=>{
-    const diffNote=(it.entryCount>1&&mode!=="ALL_SUM")?` <span class=\"text-emerald-700 font-bold\">(누적 ${it.totalTransitQty.toLocaleString()}개 중 해당 차수만 출력)</span>`:"";
-    return `<div class=\"flex items-center justify-between gap-2 text-[11px] py-0.5 border-b border-indigo-100/70 last:border-0\"><span class=\"truncate text-slate-700 font-semibold\">[${escapeHtml(it.batchLabel)}] ${escapeHtml(it.row.name)}</span><span class=\"shrink-0 font-extrabold text-indigo-900\">${it.qty.toLocaleString()}개${diffNote}</span></div>`;
-  }).join("");
-  const moreHtml=poItems.length>5?`<div class=\"text-[10.5px] text-slate-400 mt-1\">... 외 ${poItems.length-5}개 품목 포함</div>`:"";
-  box.innerHTML=`<div class=\"flex flex-wrap items-center justify-between gap-2 mb-1.5\"><span class=\"font-extrabold text-indigo-900\">출력 미리보기 · 차수: ${escapeHtml(displayBatch)}</span><span class=\"font-extrabold text-blue-700\">${poItems.length}건 · 총 ${totalQty.toLocaleString()}개</span></div>${sampleLines}${moreHtml}`;
+  box.innerHTML='<div><b>출력 미리보기</b><strong>'+items.length+'건 · 총 '+total.toLocaleString()+'개</strong></div>'+
+    items.map(it=>'<div><span>'+escapeHtml(it.batchLabel)+'</span><b>'+escapeHtml(it.row.name)+'</b><strong>'+it.qty.toLocaleString()+'개</strong></div>').join('');
 }
 function onPoBatchModeChange(){
-  const sel=$id("poBatchModeSelect");
-  const batchInp=$id("poBatchSeqInput");
-  const mode=sel?sel.value:"LATEST";
-  const targetRows=getPoTargetRowsBase();
-  const poItems=resolvePoExportItems(targetRows,mode);
-  if(batchInp){
-    if(mode.startsWith("BATCH:"))batchInp.value=mode.slice(6);
-    else if(poItems.length>0)batchInp.value=poItems[0].batchLabel;
-    else batchInp.value=`${getShortYear2(getBaseDateStr())}년 1차`;
-  }
+  const mode=$id('poBatchModeSelect').value;
+  poPreviewItems=resolvePoExportItems(getPoTargetRowsBase(),mode);
+  const input=$id('poBatchSeqInput');
+  const labels=new Set(poPreviewItems.map(it=>it.batchLabel));
+  input.value=labels.size===1?poPreviewItems[0].batchLabel:'';
+  input.placeholder=labels.size>1?'품목별 차수 적용':'자동 입력';
   renderPoModalPreview();
 }
 function populatePoModalBatchOptions(targetRows,forcedEntry=null){
   const sel=$id("poBatchModeSelect");
-  const batchInp=$id("poBatchSeqInput");
   if(!sel)return;
   const baseDate=getBaseDateStr();
   const batchCounts=new Map();
@@ -109,23 +115,16 @@ function populatePoModalBatchOptions(targetRows,forcedEntry=null){
   });
   const opts=[];
   if(forcedEntry&&forcedEntry.entryId){
-    opts.push({val:`ENTRY:${forcedEntry.entryId}`,text:`🎯 선택한 차수만 출력 (${forcedEntry.label||"해당 차수"})`});
+    opts.push({val:`ENTRY:${forcedEntry.entryId}`,text:`선택한 차수만 출력 (${forcedEntry.label||"해당 차수"})`});
   }
-  opts.push({val:"LATEST",text:"최신(마지막) 추가 차수 수량만 출력 — 누적 합산 방지 (권장)"});
+  opts.push({val:"LATEST",text:"최신 수량 · 입력한 수량 우선"});
   Array.from(batchCounts.entries()).reverse().forEach(([lbl,cnt])=>{
-    opts.push({val:`BATCH:${lbl}`,text:`🏷️ [${lbl}] 차수만 필터 출력 (${cnt}품목)`});
+    opts.push({val:`BATCH:${lbl}`,text:`[${lbl}] 차수만 필터 출력 (${cnt}품목)`});
   });
   opts.push({val:"ALL_SUM",text:"∑ 전체 진행중 차수 합산 출력 (누적 수량)"});
   sel.innerHTML=opts.map(o=>`<option value="${escapeHtml(o.val)}">${escapeHtml(o.text)}</option>`).join("");
-  if(forcedEntry&&forcedEntry.entryId){
-    sel.value=`ENTRY:${forcedEntry.entryId}`;
-    if(batchInp)batchInp.value=forcedEntry.label||`${getShortYear2(baseDate)}년 1차`;
-  }else{
-    sel.value="LATEST";
-    const poItems=resolvePoExportItems(targetRows,"LATEST");
-    if(batchInp)batchInp.value=(poItems[0]?.batchLabel)||`${getShortYear2(baseDate)}년 1차`;
-  }
-  renderPoModalPreview();
+  sel.value=forcedEntry?.entryId?'ENTRY:'+forcedEntry.entryId:'LATEST';
+  onPoBatchModeChange();
 }
 function openPoModalForEntry(code,entryId){
   const r=findProductByCode(code);
@@ -148,56 +147,40 @@ function openPoModal(){
   populatePoModalBatchOptions(targetRows,null);
   setModalOpen("poModal",true);
 }
-function closePoModal(){currentPoForcedEntry=null;setModalOpen("poModal",false);}
-function downloadStandardPoExcel(){
-  const targetRows=getPoTargetRowsBase();
-  const batchMode=$id("poBatchModeSelect")?.value||"LATEST";
-  const poItems=resolvePoExportItems(targetRows,batchMode);
-  if(poItems.length===0){
-    showToast("발주서를 생성할 대상 품목(또는 해당 차수)이 없습니다. 품목 및 발주 차수 기준을 확인해 주세요.","warning");
-    return;
-  }
-  const todayStr=$id("baseDateInput").value||localDateIso();
-  let formBlob;
+function closePoModal(){
+  currentPoForcedEntry=null;
+  poPreviewItems=[];
+  setModalOpen('poModal',false);
+}
+function downloadStandardPoExcel(add=false){
+  const items=poOutput();
+  const dates=new Set(items.map(it=>it.orderDate||getBaseDateStr()));
+  const date=dates.size===1?[...dates][0]:getBaseDateStr();
+  if(!items.length)return showToast('발주할 품목과 수량을 확인해 주세요.','warning');
+  if(add&&$id('poBatchModeSelect').value!=='LATEST')return;
+  const labels=[...new Set(items.map(it=>it.batchLabel))];
+  const label=labels.length===1?labels[0]:'품목별 차수';
+  let file;
   try{
-    if($id('poLayout').value==='zalnet')formBlob=makeZalnetPo(poItems,todayStr);
+    file=$id('poLayout').value==='zalnet'
+      ?{blob:makeZalnetPo(items,date),name:poFormFileName(items,date)}
+      :makeInternalPo(items,date,label);
   }catch(err){
     console.error(err);
-    showToast('발주서를 만들지 못했습니다. 엑셀 기능을 다시 불러온 후 시도해 주세요.','error');
-    return;
+    return showToast('엑셀 생성에 실패했습니다. 발주내역은 변경되지 않았습니다.','error');
   }
-  const rawInputBatch=($id("poBatchSeqInput")?.value||"").trim();
-  const poBatchLabel=rawInputBatch?formatBatchSeqLabel(rawInputBatch,todayStr,1):(poItems[0]?.batchLabel||`${getShortYear2(todayStr)}년 1차`);
-  const shouldSyncLabel=$id("poApplyBatchLabelCheck")?$id("poApplyBatchLabelCheck").checked:true;
-  if(shouldSyncLabel&&rawInputBatch){
-    const saved=getSavedOrders();
-    let changedOrders=false;
-    poItems.forEach(it=>{
-      if(!it.entry)return;
-      const code=it.row.code;
-      const ltDays=resolveLeadTimeDays(it.row);
-      const cur=normalizeOrderRecord(saved[code],todayStr,ltDays);
-      const eIdx=cur.entries.findIndex(e=>e.id===it.entry.id);
-      if(eIdx>-1&&cur.entries[eIdx].batchSeqLabel!==poBatchLabel){
-        cur.entries[eIdx].batchSeqLabel=poBatchLabel;
-        saved[code]=normalizeOrderRecord({entries:cur.entries},todayStr,ltDays);
-        it.batchLabel=poBatchLabel;
-        changedOrders=true;
-      }
-    });
-    if(changedOrders){
-      SafeStorage.set(STORAGE_KEY_ORDERS,saved);
-      syncActiveOrdersToHistory();
-      recalculateAll();
-    }
+  if(add&&!addPoOrders(items,date))return;
+  try{
+    triggerBlobDownload(file.blob,file.name);
+  }catch(err){
+    console.error(err);
+    if(add)$id('poAddOrder').disabled=true;
+    return showToast(add?'발주는 등록됐습니다. 엑셀 다운로드만 다시 시도해 주세요.':'엑셀 다운로드에 실패했습니다.','error');
   }
-  if(formBlob)triggerBlobDownload(formBlob,poFormFileName(poItems,todayStr));
-  else downloadInternalPo(poItems,todayStr,poBatchLabel,rawInputBatch);
-  const totalOrderQty=poItems.reduce((sum,item)=>sum+item.qty,0);
   closePoModal();
-  showToast(`발주서 [${poBatchLabel}] (${poItems.length}건 · 총 ${totalOrderQty.toLocaleString()}개)가 다운로드되었습니다.`,"success");
+  showToast(items.length+'건 '+(add?'발주 등록 및 ':'')+'엑셀 다운로드를 요청했습니다.','success');
 }
-function downloadInternalPo(poItems,todayStr,poBatchLabel,rawInputBatch){
+function makeInternalPo(poItems,todayStr,poBatchLabel){
   const [yyyy,mm,dd]=todayStr.split("-");
   const title=$id("poTitle").value;
   const supName=$id("poSupplierName").value;
@@ -219,7 +202,7 @@ function downloadInternalPo(poItems,todayStr,poBatchLabel,rawInputBatch){
     const r=it.row;
     const orderQty=it.qty;
     totalOrderQty+=orderQty;
-    const itemBatch=rawInputBatch?poBatchLabel:it.batchLabel;
+    const itemBatch=it.batchLabel;
     const memoNote=(it.entry&&it.entry.memo)?` / ${it.entry.memo}`:"";
     const remark=`[${itemBatch}] 리드타임(${r.leadTimeDays}일) / 담당:${r.manager} / 잘넷현재고:${(r.stock_gj||0).toLocaleString()}개${memoNote}`;
     sheetData.push([idx+1,r.code||"-",r.manufacturer||"-",r.name,r.spec||"-",orderQty,r.inner||"",r.master||"",r.barcode||"",remark]);
@@ -233,7 +216,7 @@ function downloadInternalPo(poItems,todayStr,poBatchLabel,rawInputBatch){
   const wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,ws,"발주서");
   const safeBatch=poBatchLabel.replace(/[\\/:*?"<>|\s]+/g,"");
-  XLSX.writeFile(wb,`발주서_${supName.replace(/[\\/:*?"<>|]/g,"")}_${safeBatch}_${yyyy}${mm}${dd}.xlsx`);
+  return {blob:new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),name:`발주서_${supName.replace(/[\\/:*?"<>|]/g,"")}_${safeBatch}_${yyyy}${mm}${dd}.xlsx`};
 }
 function exportFullReportExcel() {
     const selectedYear = $id('yearSelect').value || '2026';
@@ -269,7 +252,7 @@ function exportFullReportExcel() {
     const ws = XLSX.utils.json_to_sheet(rows);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, '재고및발주분석표');
-    const todayStr = ($id('baseDateInput').value || '2026-10-16').replace(/-/g, '');
+    const todayStr = getBaseDateStr().replace(/-/g, '');
     XLSX.writeFile(wb, `재고소진및발주분석표_1-12월_${todayStr}.xlsx`);
     showToast('전체 분석표 엑셀 파일이 다운로드되었습니다.', 'success');
   }

@@ -118,7 +118,7 @@
   const STORAGE_KEY_DELETED_STOCK = 'venta_deleted_stock_keys_v4';
   const STORAGE_KEY_DELETED_MFGS = 'venta_deleted_mfgs_v4';
   const STORAGE_KEY_UNMANAGED_ORDER = 'venta_unmanaged_order_codes_v4';
-  let activeOrderSortMode = 'QTY_DESC';
+  let activeOrderSortMode = 'ORDER_DATE_DESC';
   let currentOrderDetailModalCode = '';
   const STORAGE_KEY_MFG_COLORS = 'venta_mfg_colors_v4';
   let pendingMfgColorDrafts = {};
