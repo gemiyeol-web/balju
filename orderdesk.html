@@ -1505,12 +1505,15 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       } catch (e) {}
     }
   };
-  function showToast(message,type){
+  function showToast(message,type,options){
  const raw=String(message??'').trim()
  if(!raw||!document.body)return
  const kind=({danger:'error',error:'error',warn:'warning',warning:'warning',success:'success'})[type]||
  (/^(❌|🚫)|실패|오류|하지 못했/.test(raw)?'error':/^⚠|없습니다|해 주세요|해주세요/.test(raw)?'warning':/^✅|완료|되었습니다|했습니다|복사됨/.test(raw)?'success':'info')
  const msg=raw.replace(/^(?:✅|❌|⚠|ℹ|🚫|✔|📋|📂|💾|🎉|⏳|🔄|📥|📤|📝|📁|❗)\uFE0F?\s*/u,'')||raw
+ // The launcher reports the actual save outcome after the file dialog closes.
+ if(window.__zdRelayUntil>performance.now()&&kind!=='error'&&kind!=='warning'&&/다운로드/.test(msg)&&!/취소|실패/.test(msg))return
+ const actions=Array.isArray(options?.actions)?options.actions:null
  let host=document.getElementById('zd-notices')
  if(!host?.shadowRoot){
   host?.remove()
@@ -1525,6 +1528,18 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
    :host([data-night]) .success{--tone:#63e3b4}:host([data-night]) .warning{--tone:#ffcd76}:host([data-night]) .error{--tone:#ff95a6}
    svg{flex:none;width:18px;height:18px;padding:4px;color:var(--tone);background:color-mix(in srgb,currentColor 12%,transparent);border-radius:50%}
    span{min-width:0;overflow-wrap:anywhere;word-break:keep-all;white-space:pre-line;max-height:22vh;overflow:auto;pointer-events:auto;user-select:text}
+   .download{gap:7px;pointer-events:auto;padding:9px 10px 9px 12px}
+   .download span{display:grid;gap:1px;flex:1;min-width:0;line-height:1.35;color:var(--tone)}
+   .download small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475c72;font-size:11px;font-weight:500}
+   :host([data-night]) .download small{color:#cbd9ec}
+   button{flex:none;cursor:pointer;min-height:30px;padding:5px 11px;line-height:1.3;font-family:inherit;font-size:12px;font-weight:650;border:1px solid #ffffff91;border-radius:16px;background:#23394a0d;color:inherit;white-space:nowrap}
+   button.primary{background:#16273c;color:white;border-color:transparent}
+   button.dismiss{background:none;border:none;font-size:18px;font-weight:400;padding:0;width:28px}
+   :host([data-night]) button:not(.dismiss){background:#ffffff19;border-color:#ffffff40}
+   :host([data-night]) button.primary{background:#e7f2ff;color:#172941}
+   button:hover{box-shadow:inset 0 0 0 50px #6098dc2e}
+   button:focus-visible{outline:2px solid var(--tone);outline-offset:1px}
+   @media(max-width:440px){.download{flex-wrap:wrap;justify-content:center}.download span{flex-basis:70%}.download .dismiss{order:-1}.download svg,.download span{order:-2}}
    .out{animation:appear .16s ease-in reverse both}
    @keyframes appear{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
    @media(prefers-reduced-motion:reduce){.note{animation:none}}
@@ -1546,9 +1561,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   place()
  }
  const root=host.shadowRoot
- if(host.showPopover){
+ if(host.showPopover&&!host.matches(':popover-open')){
   host.popover='manual'
-  if(host.matches(':popover-open'))host.hidePopover()
   host.showPopover()
  }
  const note=document.createElement('div')
@@ -1557,16 +1571,47 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  const path={success:'M5 12l5 5L20 7',warning:'M12 7v6m0 4v.1',info:'M12 11v6m0-10v.1',error:'M7 7l10 10M7 17 17 7'}[kind]
  note.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg><span></span>`
  note.lastChild.textContent=msg
- for(const old of root.querySelectorAll('.note'))if(old.textContent===msg)old.remove()
- root.append(note)
- while(root.childElementCount>4||root.childElementCount>2&&host.offsetHeight>innerHeight*.55)root.children[1].remove()
+ const key=actions?options.key:msg
+ for(const old of root.querySelectorAll('.note'))if(old.noticeKey===key)old.dispose()
+ note.noticeKey=key
  let timer
- const start=()=>{timer=setTimeout(()=>{
+ note.dispose=()=>{clearTimeout(timer);note.remove()}
+ const close=()=>{
+   note.dispose()
+   if(!root.querySelector('.note'))host.dispose()
+ }
+ if(actions){
+  note.classList.add('download')
+  const detail=document.createElement('small')
+  detail.textContent=options.detail
+  detail.title=options.key
+  note.lastChild.append(detail)
+  for(const {label,run,style} of [...actions,{label:'×',style:'dismiss',run:close}]){
+   const button=document.createElement('button')
+   button.type='button'
+   button.textContent=label
+   button.className=style||''
+   if(style==='dismiss')button.setAttribute('aria-label','알림 닫기')
+   button.onclick=async()=>{
+    if(button.dataset.busy)return
+    button.dataset.busy='1'
+    try{if(await run())close()}finally{delete button.dataset.busy}
+   }
+   note.append(button)
+  }
+ }
+ root.append(note)
+ while(root.childElementCount>4||root.childElementCount>2&&host.offsetHeight>innerHeight*.55)root.children[1].dispose()
+ const start=()=>{
+  clearTimeout(timer)
+  if(!note.isConnected||note.matches(':hover,:focus-within'))return
+  timer=setTimeout(()=>{
    note.classList.add('out')
-   setTimeout(()=>{note.remove();if(!root.querySelector('.note'))host.dispose()},170)
- },Math.min(12000,Math.max(kind==='error'?5000:3200,msg.length*75)))}
- note.onmouseenter=()=>clearTimeout(timer)
+   timer=setTimeout(close,170)
+ },actions?8500:Math.min(12000,Math.max(kind==='error'?5000:3200,msg.length*75)))}
+ note.onmouseenter=note.onfocusin=()=>{clearTimeout(timer);note.classList.remove('out')}
  note.onmouseleave=start
+ note.onfocusout=()=>queueMicrotask(start)
  start()
 }
 
