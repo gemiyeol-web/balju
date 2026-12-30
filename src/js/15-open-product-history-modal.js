@@ -37,6 +37,7 @@ function setHistoryEditor(record){
   $id('phReset').hidden=!code;
   $id('phFormTitle').textContent=record?'발주이력 수정 · '+record.name:code?'발주이력 추가':'새 이력을 추가하려면 조회 품목을 선택하세요.';
   $id('phSaveBtn').textContent=record?'수정 저장':'이력 추가';
+  if(record) delete $id('phReset').dataset.deskReset; else $id('phReset').dataset.deskReset='form';
   $id('phReset').textContent=record?'수정 취소':'입력 초기화';
   onPhStatusSelectChange();
   document.querySelectorAll('#phHistoryTableBody tr[data-id]').forEach(tr=>tr.classList.toggle('ph-editing',tr.dataset.id===record?.id));

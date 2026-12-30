@@ -10,7 +10,7 @@
       <form class="ph-editor" onsubmit="event.preventDefault();savePhHistoryRecord()">
         <div class="ph-form-head">
           <b id="phFormTitle"></b>
-          <button type="button" id="phReset" onclick="resetPhHistoryForm()">입력 초기화</button>
+          <button data-desk-reset="form" type="button" id="phReset" onclick="resetPhHistoryForm()">입력 초기화</button>
         </div>
         <input type="hidden" id="phEditHistoryId">
         <div class="ph-fields">

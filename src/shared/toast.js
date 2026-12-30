@@ -75,6 +75,7 @@ function showToast(message,type,options){
  }
  if(actions){
   note.classList.add('download')
+  if(options.compact)note.style.maxWidth='min(100%,390px)'
   const detail=document.createElement('small')
   detail.textContent=options.detail
   detail.title=options.key
@@ -101,7 +102,7 @@ function showToast(message,type,options){
   timer=setTimeout(()=>{
    note.classList.add('out')
    timer=setTimeout(close,170)
- },actions?8500:Math.min(12000,Math.max(kind==='error'?5000:3200,msg.length*75)))}
+ },actions?(options.durationMs??8500):Math.min(12000,Math.max(kind==='error'?5000:3200,msg.length*75)))}
  note.onmouseenter=note.onfocusin=()=>{clearTimeout(timer);note.classList.remove('out')}
  note.onmouseleave=start
  note.onfocusout=()=>queueMicrotask(start)

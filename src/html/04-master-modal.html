@@ -10,7 +10,7 @@
       <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-3 text-xs">
         <div class="flex items-center justify-between">
           <span id="formModeTitle" class="font-extrabold text-indigo-900 text-sm">신규 취급 제품 추가</span>
-          <button type="button" onclick="resetMasterForm()" class="text-slate-500 hover:text-slate-800 underline">입력칸 비우기 (신규 등록 모드)</button>
+          <button data-desk-reset="form" title="입력칸 비우기 (신규 등록 모드)" type="button" onclick="resetMasterForm()" class="text-slate-500 hover:text-slate-800 underline">입력 초기화</button>
         </div>
         <input type="hidden" id="editProdId" value="">
         <div class="grid grid-cols-2 md:grid-cols-10 gap-2.5">
@@ -73,7 +73,7 @@
             <button type="button" onclick="exportMasterToExcel()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-lg font-semibold transition">
               📤 현재 제품리스트 엑셀 내보내기
             </button>
-            <button type="button" onclick="resetMasterToDefault()" class="text-slate-500 hover:text-red-600 px-2 py-1 font-semibold">제품리스트 전체 비우기</button>
+            <button data-desk-reset="data" title="제품리스트 전체 비우기" type="button" onclick="resetMasterToDefault()" class="text-slate-500 hover:text-red-600 px-2 py-1 font-semibold">데이터 초기화</button>
           </div>
           <button type="button" onclick="saveMasterProduct()" id="btnSaveMaster" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2 rounded-lg shadow transition">
             신규 제품 저장하기
@@ -83,7 +83,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-1.5">
           <input type="text" id="masterModalSearch" oninput="renderMasterModalTable()" placeholder="모달 내 품목명, 제조사, 품목코드 빠른 검색..." class="border border-slate-300 rounded-lg px-3 py-1.5 w-80 focus:outline-none focus:border-indigo-500">
-          <button type="button" onclick="const el=document.getElementById('masterModalSearch'); if(el){el.value=''; renderMasterModalTable();}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold transition">검색 초기화</button>
+          <button data-desk-reset="filter" title="검색 초기화" type="button" onclick="const el=document.getElementById('masterModalSearch'); if(el){el.value=''; renderMasterModalTable();}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold transition">필터 초기화</button>
         </div>
         <span class="text-slate-500">💡 표의 리드타임(일) 입력칸에서 직접 숫자를 변경하거나 [수정] 버튼을 눌러 손쉽게 변경할 수 있습니다.</span>
       </div>
