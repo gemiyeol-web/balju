@@ -1,6 +1,53 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<style id="desk-reset-controls">/* Shared reset controls. Keep hidden/disabled behavior in the owning app. */
+@layer deskReset {
+  :root {
+    --reset-glass:linear-gradient(155deg,#ffffffed,#eef6ffb8);
+    --reset-edge:#ffffffde;
+    --reset-filter:#175ab3;
+    --reset-data:#be2443;
+    --reset-form:#384f70;
+  }
+  :root:is(.dark,.theme-dark,.zalnet-dark,[data-theme="dark"],:has(>body:is(.dark,.zalnet-dark,[data-theme="dark"]))) {
+    --reset-glass:linear-gradient(155deg,#384f6ff0,#22334de8);
+    --reset-edge:#ffffff42;
+    --reset-filter:#9ecbff;
+    --reset-data:#ffacba;
+    --reset-form:#e1edff;
+  }
+  button[data-desk-reset] {
+    --reset-color:var(--reset-form);
+    box-sizing:border-box!important;
+    width:auto!important; min-width:max-content!important; max-width:none!important;
+    height:34px!important; min-height:34px!important; max-height:none!important;
+    padding:0 12px!important; gap:0!important;
+    align-items:center!important; justify-content:center!important;
+    border:1px solid var(--reset-edge)!important; border-radius:999px!important;
+    background:var(--reset-glass)!important;
+    color:var(--reset-color)!important; -webkit-text-fill-color:currentColor!important;
+    box-shadow:inset 0 1px 1px #ffffff30,0 2px 6px #14356816!important;
+    font:650 12px/1.25 Pretendard,"Malgun Gothic",sans-serif!important;
+    text-align:center!important; white-space:nowrap!important; text-decoration:none!important;letter-spacing:-.2px!important;
+    cursor:pointer!important; transform:none!important;transition:box-shadow .16s,border-color .16s!important;
+  }
+  button[data-desk-reset="filter"] {--reset-color:var(--reset-filter)}
+  button[data-desk-reset="data"] {--reset-color:var(--reset-data)}
+  button[data-desk-reset]::before {
+    content:""!important;position:static!important;display:inline-block!important;
+    width:14px!important;height:14px!important;vertical-align:-2px!important;
+    margin:0 5px 0 0!important;background:currentColor!important;opacity:1!important;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='M3 11a9 9 0 1 1 2.6 7M3 4v7h7'/%3E%3C/svg%3E") center/contain no-repeat!important;
+  }
+  button[data-desk-reset]:enabled:hover {border-color:color-mix(in srgb,currentColor 40%,transparent)!important;box-shadow:inset 0 0 0 30px color-mix(in srgb,currentColor 6%,transparent),0 3px 8px #1435681a!important}
+  button[data-desk-reset]:focus-visible {outline:2px solid currentColor!important;outline-offset:2px!important}
+  button[data-desk-reset]:disabled {opacity:.54!important;cursor:default!important;box-shadow:none!important}
+  .desk-reset-row {display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;width:100%!important;font-size:12px!important;font-weight:600!important}
+  .desk-reset-row+.desk-reset-row {border-top:1px solid #7896b52e!important;padding-top:6px!important}
+}
+</style>
+
 
 <style id="zalnet-series-v910-boot-guard-css">html.zalnet-v910-booting{background-color:#f8fafc}html.zalnet-v910-booting.zalnet-v910-boot-dark{background-color:#0b1120}html.zalnet-v910-booting body{opacity:0;pointer-events:none;animation:zalnetV910FailSafe 0.10s ease-out 0.72s forwards}html.zalnet-v910-revealing body{opacity:1;pointer-events:auto;transition:opacity 0.10s ease-out}@keyframes zalnetV910FailSafe{to{opacity:1;pointer-events:auto}}</style>
 <script id="zalnet-series-v910-boot-guard-js">
@@ -713,7 +760,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
               <option value="2027">2027년</option>
             </select>
 <button class="od-more" aria-controls="odCriteria" aria-expanded="false"><i data-lucide="sliders-horizontal"></i>상세 필터 · 계산 기준<span id="odFilterCount"></span></button>
-<button onclick="resetAllTableFilters()" title="필터 초기화" aria-label="필터 초기화"><i data-lucide="rotate-ccw"></i></button>
+<button data-desk-reset="filter" onclick="resetAllTableFilters()" title="필터 초기화" aria-label="필터 초기화">필터 초기화</button>
 <div class="od-buttons">          <button type="button" onclick="openPoModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow-sm flex items-center gap-1.5 transition">
             <span><i data-lucide="file-spreadsheet"></i> 발주서 다운로드</span>
           </button>
@@ -936,18 +983,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
         <button type="button" onclick="downloadSelfHtml()" class="text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold px-3 py-2 rounded-lg border border-slate-600 transition flex items-center gap-1" title="현재 시스템을 독립 실행 가능한 HTML 파일로 다운로드합니다.">
           <span>HTML 다운로드</span>
         </button></div>
-<details><summary>데이터 초기화</summary><div class="od-buttons">            <button type="button" onclick="resetMasterToDefault()" class="text-[11px] bg-white hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 px-2 py-1 rounded font-semibold transition" title="업로드된 제품리스트 초기화">
-              제품리스트 초기화
-            </button>            <button type="button" onclick="resetUploadedData('out')" class="text-[11px] bg-white hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 px-2 py-1 rounded font-semibold transition" title="업로드된 출고리스트 데이터만 초기화">
-              출고 초기화
-            </button>            <button type="button" onclick="resetUploadedData('stock')" class="text-[11px] bg-white hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 px-2 py-1 rounded font-semibold transition" title="업로드된 잘넷 재고 데이터만 초기화">
-              재고 초기화
-            </button>          <button type="button" onclick="resetUploadedData('both')" class="text-xs bg-red-50 hover:bg-red-100 text-red-700 font-bold px-3 py-2 rounded-lg border border-red-200 transition">
-            출고+잘넷재고 업로드 전체 초기화
-          </button>
-          <button type="button" onclick="resetLocalOrders()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-lg border border-slate-300 transition">
-            발주중 내역 초기화
-          </button></div></details></dialog>
+<details><summary>데이터 초기화</summary><div class="od-buttons">            <div class="desk-reset-row"><span>제품 목록</span><button data-desk-reset="data" type="button" onclick="resetMasterToDefault()" class="text-[11px] bg-white hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 px-2 py-1 rounded font-semibold transition" title="업로드된 제품리스트 초기화">데이터 초기화</button></div>            <div class="desk-reset-row"><span>출고 내역</span><button data-desk-reset="data" type="button" onclick="resetUploadedData('out')" class="text-[11px] bg-white hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 px-2 py-1 rounded font-semibold transition" title="업로드된 출고리스트 데이터만 초기화">데이터 초기화</button></div>            <div class="desk-reset-row"><span>잘넷 재고</span><button data-desk-reset="data" type="button" onclick="resetUploadedData('stock')" class="text-[11px] bg-white hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 px-2 py-1 rounded font-semibold transition" title="업로드된 잘넷 재고 데이터만 초기화">데이터 초기화</button></div>          <div class="desk-reset-row"><span>출고 내역 및 잘넷 재고</span><button data-desk-reset="data" title="출고+잘넷재고 업로드 전체 초기화" type="button" onclick="resetUploadedData('both')" class="text-xs bg-red-50 hover:bg-red-100 text-red-700 font-bold px-3 py-2 rounded-lg border border-red-200 transition">데이터 초기화</button></div>
+          <div class="desk-reset-row"><span>발주 중 내역</span><button data-desk-reset="data" title="발주중 내역 초기화" type="button" onclick="resetLocalOrders()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-lg border border-slate-300 transition">데이터 초기화</button></div></div></details></dialog>
   <div id="masterModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl shadow-2xl max-w-6xl w-full p-6 space-y-4 max-h-[90vh] flex flex-col">
       <div class="flex justify-between items-center border-b pb-3">
@@ -960,7 +997,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-3 text-xs">
         <div class="flex items-center justify-between">
           <span id="formModeTitle" class="font-extrabold text-indigo-900 text-sm">신규 취급 제품 추가</span>
-          <button type="button" onclick="resetMasterForm()" class="text-slate-500 hover:text-slate-800 underline">입력칸 비우기 (신규 등록 모드)</button>
+          <button data-desk-reset="form" title="입력칸 비우기 (신규 등록 모드)" type="button" onclick="resetMasterForm()" class="text-slate-500 hover:text-slate-800 underline">입력 초기화</button>
         </div>
         <input type="hidden" id="editProdId" value="">
         <div class="grid grid-cols-2 md:grid-cols-10 gap-2.5">
@@ -1023,7 +1060,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
             <button type="button" onclick="exportMasterToExcel()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-lg font-semibold transition">
               📤 현재 제품리스트 엑셀 내보내기
             </button>
-            <button type="button" onclick="resetMasterToDefault()" class="text-slate-500 hover:text-red-600 px-2 py-1 font-semibold">제품리스트 전체 비우기</button>
+            <button data-desk-reset="data" title="제품리스트 전체 비우기" type="button" onclick="resetMasterToDefault()" class="text-slate-500 hover:text-red-600 px-2 py-1 font-semibold">데이터 초기화</button>
           </div>
           <button type="button" onclick="saveMasterProduct()" id="btnSaveMaster" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2 rounded-lg shadow transition">
             신규 제품 저장하기
@@ -1033,7 +1070,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-1.5">
           <input type="text" id="masterModalSearch" oninput="renderMasterModalTable()" placeholder="모달 내 품목명, 제조사, 품목코드 빠른 검색..." class="border border-slate-300 rounded-lg px-3 py-1.5 w-80 focus:outline-none focus:border-indigo-500">
-          <button type="button" onclick="const el=document.getElementById('masterModalSearch'); if(el){el.value=''; renderMasterModalTable();}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold transition">검색 초기화</button>
+          <button data-desk-reset="filter" title="검색 초기화" type="button" onclick="const el=document.getElementById('masterModalSearch'); if(el){el.value=''; renderMasterModalTable();}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold transition">필터 초기화</button>
         </div>
         <span class="text-slate-500">💡 표의 리드타임(일) 입력칸에서 직접 숫자를 변경하거나 [수정] 버튼을 눌러 손쉽게 변경할 수 있습니다.</span>
       </div>
@@ -1386,7 +1423,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       <form class="ph-editor" onsubmit="event.preventDefault();savePhHistoryRecord()">
         <div class="ph-form-head">
           <b id="phFormTitle"></b>
-          <button type="button" id="phReset" onclick="resetPhHistoryForm()">입력 초기화</button>
+          <button data-desk-reset="form" type="button" id="phReset" onclick="resetPhHistoryForm()">입력 초기화</button>
         </div>
         <input type="hidden" id="phEditHistoryId">
         <div class="ph-fields">
@@ -1582,6 +1619,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  }
  if(actions){
   note.classList.add('download')
+  if(options.compact)note.style.maxWidth='min(100%,390px)'
   const detail=document.createElement('small')
   detail.textContent=options.detail
   detail.title=options.key
@@ -1608,7 +1646,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   timer=setTimeout(()=>{
    note.classList.add('out')
    timer=setTimeout(close,170)
- },actions?8500:Math.min(12000,Math.max(kind==='error'?5000:3200,msg.length*75)))}
+ },actions?(options.durationMs??8500):Math.min(12000,Math.max(kind==='error'?5000:3200,msg.length*75)))}
  note.onmouseenter=note.onfocusin=()=>{clearTimeout(timer);note.classList.remove('out')}
  note.onmouseleave=start
  note.onfocusout=()=>queueMicrotask(start)
@@ -4944,6 +4982,7 @@ function setHistoryEditor(record){
   $id('phReset').hidden=!code;
   $id('phFormTitle').textContent=record?'발주이력 수정 · '+record.name:code?'발주이력 추가':'새 이력을 추가하려면 조회 품목을 선택하세요.';
   $id('phSaveBtn').textContent=record?'수정 저장':'이력 추가';
+  if(record) delete $id('phReset').dataset.deskReset; else $id('phReset').dataset.deskReset='form';
   $id('phReset').textContent=record?'수정 취소':'입력 초기화';
   onPhStatusSelectChange();
   document.querySelectorAll('#phHistoryTableBody tr[data-id]').forEach(tr=>tr.classList.toggle('ph-editing',tr.dataset.id===record?.id));
